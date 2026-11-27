@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "real_model_attempts": 6,
+  "completed_real_model_attempts": 6,
+  "failed_real_model_attempts": 0,
+  "model_attempts_per_source": 2,
+  "replays_are_not_model_attempts": true,
+  "paired_comparison": [
+    {
+      "sample_id": "slovenia_road",
+      "source_sha256": "a022c1adc52d5693704fd695bf4c66c3b4571229409dc5eaedd3cac3046764b6",
+      "settings_identical": true,
+      "weights_identical": true,
+      "before_events": 9,
+      "after_events": 8,
+      "duration_seconds": 106.04,
+      "inference_frames_per_run": 531,
+      "identical_track_frames": 531,
+      "before_processing_seconds": 106.6,
+      "after_processing_seconds": 100.82,
+      "quality_after": {
+        "status": "limited",
+        "issues": [
+          {
+            "code": "background_unverifiable",
+            "message": "Не удалось надёжно сопоставить фон с опорным кадром: участок не оценивался.",
+            "start_seconds": 45.2,
+            "end_seconds": 45.4
+          }
+        ],
+        "evaluated_seconds": 105.84,
+        "excluded_seconds": 0.2,
+        "reference_seconds": 0.0,
+        "zone_invalid_after_camera_move": false,
+        "sampling_fps": 5.0,
+        "displacement_limit": 0.02,
+        "step_limit": 0.004,
+        "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+      },
+      "analysis_version_after": "0.2.0",
+      "after_code_fingerprint": {
+        "pipeline.py": "a118238ab6079ef3026653bb21004238ece1636d3cfaf47f905db8a7b2bab7eb",
+        "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+        "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+        "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882"
+      }
+    },
+    {
+      "sample_id": "ljubljana_street",
+      "source_sha256": "acfda42b65cd1ccd2d77049122add732b9416d99662b25096b1db84d3ef288d1",
+      "settings_identical": true,
+      "weights_identical": true,
+      "before_events": 0,
+      "after_events": 0,
+      "duration_seconds": 16.32,
+      "inference_frames_per_run": 82,
+      "identical_track_frames": 82,
+      "before_processing_seconds": 16.53,
+      "after_processing_seconds": 16.78,
+      "quality_after": {
+        "status": "limited",
+        "issues": [
+          {
+            "code": "low_visibility",
+            "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+            "start_seconds": 0.0,
+            "end_seconds": 0.4
+          },
+          {
+            "code": "camera_shake",
+            "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+            "start_seconds": 0.8,
+            "end_seconds": 1.6
+          },
+          {
+            "code": "camera_moved",
+            "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+            "start_seconds": 1.6,
+            "end_seconds": 16.32
+          }
+        ],
+        "evaluated_seconds": 0.4,
+        "excluded_seconds": 15.92,
+        "reference_seconds": 0.4,
+        "zone_invalid_after_camera_move": true,
+        "sampling_fps": 5.0,
+        "displacement_limit": 0.02,
+        "step_limit": 0.004,
+        "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+      },
+      "analysis_version_after": "0.2.0",
+      "after_code_fingerprint": {
+        "pipeline.py": "a118238ab6079ef3026653bb21004238ece1636d3cfaf47f905db8a7b2bab7eb",
+        "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+        "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+        "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882"
+      }
+    },
+    {
+      "sample_id": "cologne_night",
+      "source_sha256": "f15a2299b70fe4f43b87e411ccc05641d34e4dd74139c3247acf61f630e3b3c0",
+      "settings_identical": true,
+      "weights_identical": true,
+      "before_events": 0,
+      "after_events": 0,
+      "duration_seconds": 15.5,
+      "inference_frames_per_run": 78,
+      "identical_track_frames": 78,
+      "before_processing_seconds": 19.16,
+      "after_processing_seconds": 19.22,
+      "quality_after": {
+        "status": "limited",
+        "issues": [
+          {
+            "code": "low_visibility",
+            "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+            "start_seconds": 0.0,
+            "end_seconds": 1.208
+          },
+          {
+            "code": "camera_shake",
+            "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+            "start_seconds": 3.208,
+            "end_seconds": 3.417
+          },
+          {
+            "code": "camera_moved",
+            "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+            "start_seconds": 3.417,
+            "end_seconds": 15.5
+          }
+        ],
+        "evaluated_seconds": 2.0,
+        "excluded_seconds": 13.5,
+        "reference_seconds": 1.208,
+        "zone_invalid_after_camera_move": true,
+        "sampling_fps": 5.0,
+        "displacement_limit": 0.02,
+        "step_limit": 0.004,
+        "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+      },
+      "analysis_version_after": "0.2.0",
+      "after_code_fingerprint": {
+        "pipeline.py": "a118238ab6079ef3026653bb21004238ece1636d3cfaf47f905db8a7b2bab7eb",
+        "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+        "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+        "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882"
+      }
+    }
+  ],
+  "independent_human_ground_truth": false,
+  "holdout": false,
+  "note": "Sparse source-first AI visual annotations; this set was used to diagnose and fix defects. No population accuracy or legal-violation labels."
+}

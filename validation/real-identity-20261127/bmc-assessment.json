@@ -1,0 +1,98 @@
+{
+  "case_id": "bmc001_same_bay_replacement",
+  "reviewed_by": "root and event-research/mvp-review visual review; no independent human reviewer",
+  "run": "baseline-bmc/bmc001_replacement",
+  "source_sha256": "5f22213c19a83a58a021bdb54519468b7a7c6f51adfc4326ab0b939a165e7e53",
+  "report_sha256": "475aa3aa11952dcbd0f8a96129426fa91875dcb9f6043ad427438b3bcaf91359",
+  "scenario": "different vehicles replace each other in same bay next to blue bins",
+  "identity_separation": "passed_on_this_pair_with_abstention",
+  "qualified_target_a": {
+    "id": "event-0002",
+    "track_id": 2,
+    "start_seconds": 6.6,
+    "end_seconds": 13.0,
+    "duration_seconds": 6.4,
+    "observed_stationary_seconds": 6.4,
+    "detected_at_seconds": 11.6,
+    "status": "pending",
+    "observation_status": "closed",
+    "closed_reason": "motion_resumed",
+    "reason": "stationary_in_configured_zone",
+    "has_observation_gaps": true,
+    "bbox": [
+      215.2438507080078,
+      141.8024444580078,
+      248.70428466796875,
+      169.17994689941406
+    ],
+    "class_id": 3,
+    "detection_confidence": 0.7603,
+    "ignored_motion_outliers": 0,
+    "thumbnail_path": "thumbnails/event-0002.jpg"
+  },
+  "qualified_target_b": {
+    "id": "event-0082",
+    "track_id": 7,
+    "start_seconds": 643.4,
+    "end_seconds": 669.8,
+    "duration_seconds": 26.4,
+    "observed_stationary_seconds": 26.0,
+    "detected_at_seconds": 648.4,
+    "status": "pending",
+    "observation_status": "closed",
+    "closed_reason": "video_ended",
+    "reason": "stationary_in_configured_zone",
+    "has_observation_gaps": true,
+    "bbox": [
+      215.04833984375,
+      140.27175903320312,
+      246.92153930664062,
+      168.25880432128906
+    ],
+    "class_id": 3,
+    "detection_confidence": 0.86,
+    "ignored_motion_outliers": 1,
+    "thumbnail_path": "thumbnails/event-0082.jpg"
+  },
+  "final_group_a": "event-0002",
+  "final_group_b": "event-0077",
+  "candidate_decision": {
+    "from_event_id": "event-0002",
+    "to_event_id": "event-0082",
+    "accepted": false,
+    "reason": "different_or_unverifiable_appearance",
+    "visible_bridge_frames": 0,
+    "occluded_bridge_frames": 0,
+    "longest_occluded_seconds": 0.0,
+    "endpoint_matching_tiles": 0,
+    "frames": []
+  },
+  "explanation": "Both actual target stops qualified and remain separate; no reliable endpoint gallery for old dark car (confidence>=0.8). This demonstrates refusal to merge, not positive appearance discrimination.",
+  "quality": {
+    "status": "limited",
+    "issues": [
+      {
+        "code": "camera_shake",
+        "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+        "start_seconds": 265.2,
+        "end_seconds": 265.4
+      }
+    ],
+    "evaluated_seconds": 669.8,
+    "excluded_seconds": 0.2,
+    "reference_seconds": 0.0,
+    "zone_invalid_after_camera_move": false,
+    "sampling_fps": 5.0,
+    "displacement_limit": 0.02,
+    "step_limit": 0.004,
+    "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+  },
+  "all_raw_events": 85,
+  "all_final_groups": 80,
+  "limitations": [
+    "85 raw fragments /80 final cards: heavy fragmentation of small occluded vehicles; this is not an overall accuracy pass.",
+    "No same-car return in this source verified.",
+    "Clip670s tested through CLI; exceeds MVP upload limit600s. The contiguous empty interval was not removed to fit limit.",
+    "Case visual labels were written before inference; exact matched event times reviewed afterwards."
+  ]
+}

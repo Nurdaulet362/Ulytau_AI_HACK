@@ -1,0 +1,17 @@
+{
+  "browser": "Codex in-app browser",
+  "review_url": "http://127.0.0.1:8780/outputs/real-identity-20261127/review.html",
+  "checks": [
+    "Four cases and limitations visible in accessibility tree",
+    "Return second-stop seek button jumps to composite05:33.6",
+    "Native H264 video playback visibly advanced from05:33 to05:42.6",
+    "After rebuild/reload, all4 return player clocks labeled Composite input; original cases retain source clocks",
+    "Final screenshot shows real source frame at composite05:33.6 and matching caption",
+    "No captured browser error/warn logs",
+    "Deliverable tab retained"
+  ],
+  "limitations": [
+    "A few initial read-only media-property snapshots reported unready while metadata was loading; verification used native screenshot/AX playback, not those initial values.",
+    "No exhaustive playback of every event clip; all11video resources separately passed HTTP206 range check."
+  ]
+}

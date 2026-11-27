@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-27",
+  "decision": "No exact inter-file source-clock seam established; do not silently drop6frames",
+  "sources": [
+    {
+      "file": "2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+      "fps": 30.0,
+      "frames": 9006,
+      "duration_framecount": 300.2,
+      "container_duration": 300.2,
+      "stream_timebase": "1/30",
+      "stream_start": 0,
+      "first_pts": 1,
+      "first_time": 0.03333333333333333,
+      "codec": "h264",
+      "sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311"
+    },
+    {
+      "file": "2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+      "fps": 30.0,
+      "frames": 9006,
+      "duration_framecount": 300.2,
+      "container_duration": 300.2,
+      "stream_timebase": "1/30",
+      "stream_start": 0,
+      "first_pts": 1,
+      "first_time": 0.03333333333333333,
+      "codec": "h264",
+      "sha256": "f070e3bcfd10b7eb54e7f6b1fd13cf607bbcc4a42b9d6be4489796e117630299"
+    }
+  ],
+  "filename_start_difference_seconds": 300,
+  "declared_media_duration_each_seconds": 300.2,
+  "potential_difference_seconds": 0.2,
+  "difference_meaning": "The0.2s discrepancy does not itself prove duplicate images or overlap. It could involve capture/recording/transcoding timing; no specific cause verified.",
+  "frame_overlap_check": {
+    "method": "Last30 decoded BGR frames of sourceA versus first30 decoded BGR frames of sourceB; exact SHA256 and downsampled grayscale mean absolute difference.",
+    "exact_identical_frame_pairs": 0,
+    "best_mad_range_0_255": [
+      2.95,
+      3.1
+    ],
+    "interpretation": "No exact duplicate boundary sequence detected. Separate encoding, noise and static scenery prevent concluding no temporal overlap or gap. Pixel similarity alone is not a clock."
+  },
+  "author_time_table": {
+    "url": "https://gitlab.kitware.com/meva/meva-data-repo/-/blob/master/metadata/meva-clip-camera-and-time-table.txt",
+    "readme_url": "https://gitlab.kitware.com/meva/meva-data-repo/-/blob/master/metadata/clip-table-readme.md",
+    "camera_set": "3-424",
+    "sourceA_reference": "2018-03-15.15-00-00.15-05-00.school.G424",
+    "sourceB_reference": "2018-03-15.15-05-00.15-10-00.school.G424",
+    "reference_frame_offset_both": -120,
+    "reference_frame_offset_precision_both": 30,
+    "meaning": "Each source has cross-camera reference synchronisation accurate only to±30frames according to the table. This is not an exact adjacent-file seam specification."
+  },
+  "allowed_representation_if_root_concatenates": {
+    "all_source_frames_preserved": true,
+    "sourceA_frames": 9006,
+    "sourceB_frames": 9006,
+    "total_declared_frames": 18012,
+    "derived_media_duration_seconds": 600.4,
+    "seam_after_sourceA_seconds": 300.2,
+    "mapping": "For full untrimmed concatenation, A_review_time=t; B_review_time=300.2+t. This is a constructed media timeline, not verified continuous source wall-clock. If trimming, record exact frame bounds and recompute mapping.",
+    "display_requirements": [
+      "Explicitly mark source-file seam and source name/time.",
+      "State subsecond source-clock join unknown.",
+      "Do not remove6frames merely from the filename-duration difference.",
+      "Do not claim the concatenated input proves unbroken physical identity."
+    ]
+  },
+  "evidence": [
+    "boundary-overview.jpg",
+    "boundary-pixel-comparison.json",
+    "boundary-tail-hashes.json",
+    "boundary-head-hashes.json"
+  ],
+  "local_edits": "No concatenation or source edits made by this reviewer.",
+  "actual_root_composite": {
+    "plan_file": "validation/real-identity-20261127/plan-return-candidate.json",
+    "plan_sha256_at_review": "1d309feac61be20190c5965fe282fa7fbcc46271bb06b3c3e03847e075846756",
+    "file": "data/samples/real-identity/meva_silver_return_candidate_composite.mp4",
+    "sha256": "cf04ea008749c20acd8f391fb00fd044607801b635b554f97c6c389d44e0bfc3",
+    "frame_selection": {
+      "first_zero_based_frames_inclusive": [
+        4049,
+        9005
+      ],
+      "first_frames": 4957,
+      "second_zero_based_frames_inclusive": [
+        0,
+        5848
+      ],
+      "second_frames": 5849,
+      "output_frames": 10806,
+      "output_duration_seconds": 360.2,
+      "pts_note": "Native AVI first PTS1/30s. ffmpeg trim=start=135 selects frame4049 atPTS135; end=195 is exclusive. Mapping measured before inference, no guessed frame deletion."
+    },
+    "seam_seconds": 165.23333333333332,
+    "clock_note": "Часы на странице — шкала составного входа. В покадровых часах AVI (индекс кадра/30): до165.233333с прибавить134.966667с для первого файла; от165.233333с вычесть165.233333с для второго. Это не точные часы реальной съёмки.",
+    "continuous_original": false,
+    "review_status": "Source bounds, arithmetic and explicit uncertainty wording read from the frozen pre-inference plan; no model results reviewed."
+  }
+}

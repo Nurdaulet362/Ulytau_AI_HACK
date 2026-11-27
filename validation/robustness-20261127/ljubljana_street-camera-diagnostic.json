@@ -1,0 +1,533 @@
+{
+  "summary": {
+    "status": "limited",
+    "issues": [
+      {
+        "code": "low_visibility",
+        "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+        "start_seconds": 0.0,
+        "end_seconds": 0.4
+      },
+      {
+        "code": "background_unverifiable",
+        "message": "Не удалось надёжно сопоставить фон с опорным кадром: участок не оценивался.",
+        "start_seconds": 0.8,
+        "end_seconds": 15.8
+      },
+      {
+        "code": "camera_moved",
+        "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+        "start_seconds": 15.8,
+        "end_seconds": 16.32
+      }
+    ],
+    "evaluated_seconds": 0.4,
+    "excluded_seconds": 15.92,
+    "reference_seconds": 0.4,
+    "zone_invalid_after_camera_move": true,
+    "sampling_fps": 5.0,
+    "displacement_limit": 0.02,
+    "step_limit": 0.004,
+    "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+  },
+  "frames": [
+    {
+      "timestamp_seconds": 0.0,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 0.2,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 0.4,
+      "usable": true,
+      "reason": null,
+      "background_points": 250,
+      "displacement": 0.0,
+      "step_displacement": 0.0
+    },
+    {
+      "timestamp_seconds": 0.6,
+      "usable": true,
+      "reason": null,
+      "background_points": 109,
+      "displacement": 0.000984,
+      "step_displacement": 0.000984
+    },
+    {
+      "timestamp_seconds": 0.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 1.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 1.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 1.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 1.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 1.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 2.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 2.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 2.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 2.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 2.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 3.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 3.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 3.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 3.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 3.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.8,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.0,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.2,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.4,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.6,
+      "usable": false,
+      "reason": "background_unverifiable",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.8,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 70,
+      "displacement": 0.052769,
+      "step_displacement": 0.051821
+    },
+    {
+      "timestamp_seconds": 16.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 16.2,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    }
+  ]
+}

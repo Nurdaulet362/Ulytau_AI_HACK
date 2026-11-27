@@ -1,0 +1,54 @@
+{
+  "viewport": "390x844",
+  "observed_by": "CUA actual browser DOM and screenshot",
+  "empty": {
+    "upload_rect": {
+      "x": 16.9978,
+      "y": 406.6462,
+      "width": 356.0045,
+      "height": 82.9967
+    },
+    "overflow": false
+  },
+  "upload": {
+    "actual_file": "slovenia_demo.mp4",
+    "metadata": "1280 × 720 · 00:20",
+    "source": "ВАША ЗАПИСЬ",
+    "overlay_matches_preview": true,
+    "overflow": false
+  },
+  "completed": {
+    "events": 2,
+    "quality": "Видео оценено частично",
+    "coverage": "Оценено105.8с; исключено0.2с",
+    "filter_empty": "В этой группе нет событий",
+    "dialog_width": 357.9967,
+    "segments_visible": 4
+  },
+  "stale": {
+    "after_dwell6": true,
+    "restore_dwell5_clears": true
+  },
+  "partial": {
+    "coverage": "Оценено0.4с; исключено15.9с",
+    "warning_visible": true,
+    "empty": "На оценённой части события не найдены",
+    "overflow": false
+  },
+  "error": {
+    "query": "?job=invalid",
+    "notice_visible": true,
+    "welcome_visible": true,
+    "overflow": false
+  },
+  "sidebar": "Opened as drawer, background inert, Escape closes, New analysis returns to welcome. Initial focus reviewed separately after removing visibility transition.",
+  "sidebar_focus_recheck": {
+    "open_focus": "sidebar-close",
+    "focus_within_sidebar": true,
+    "background_inert": true,
+    "escape_focus": "sidebar-toggle",
+    "escape_background_inert": false,
+    "skiplink_focus": "main-panel",
+    "empty_visible_after_skiplink": true
+  }
+}

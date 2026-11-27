@@ -1,0 +1,87 @@
+[
+  {
+    "sample_id": "meva_g340_replacement",
+    "phase": "baseline-meva-replacement",
+    "source_file": "data/samples/real-identity/meva_g340_replacement_135-225.mp4",
+    "source_sha256": "574f7465467541f29f1822b344480260716acd03b167a4951b27a5b6d373b320",
+    "plan_sha256": "72c64d2b2691956b841fc7e35cdfc2f3edaa579df5133b2ff2a702c3f3e1000c",
+    "config": {
+      "dwell_seconds": 5,
+      "motion_threshold": 0.025,
+      "sample_fps": 5,
+      "detector_confidence": 0.4,
+      "device": "cpu",
+      "polygon": [
+        [
+          0.21,
+          0.035
+        ],
+        [
+          0.36,
+          0.035
+        ],
+        [
+          0.36,
+          0.12
+        ],
+        [
+          0.21,
+          0.12
+        ]
+      ],
+      "lost_grace_seconds": 1.0
+    },
+    "code_fingerprint": {
+      "ylg/__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+      "ylg/api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+      "ylg/association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7",
+      "ylg/detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+      "ylg/engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+      "ylg/pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+      "ylg/quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+      "scripts/evaluate_real_identity.py": "76479cf5d0426556cbbbf9830852becba87a7864710aa3e5a3cf4c098c96c98d",
+      "requirements.lock": "25aa77a32354f1e6dac9847fe6adf7724ed4be5181aedb72ff8064dfa1ba9bc8"
+    },
+    "started_at": "2026-11-27T06:15:33.433300+00:00",
+    "status": "completed",
+    "raw_event_count": 8,
+    "event_count": 8,
+    "processed_frames": 450,
+    "duration_seconds": 90.0,
+    "model": {
+      "name": "RF-DETR Nano",
+      "package": "rfdetr",
+      "version": "1.12.1",
+      "device": "cpu",
+      "classes": {
+        "3": "car",
+        "4": "motorcycle",
+        "6": "bus",
+        "8": "truck"
+      },
+      "weights": "rf-detr-nano.pth",
+      "source": "https://github.com/roboflow/rf-detr",
+      "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "warnings": [],
+    "quality": {
+      "status": "ok",
+      "issues": [],
+      "evaluated_seconds": 90.0,
+      "excluded_seconds": 0.0,
+      "reference_seconds": 0.0,
+      "zone_invalid_after_camera_move": false,
+      "sampling_fps": 5.0,
+      "displacement_limit": 0.02,
+      "step_limit": 0.004,
+      "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+    },
+    "identity_assessment": {
+      "status": "awaiting_manual_target_mapping",
+      "identity_pass": null,
+      "note": "A pass requires two distinct qualified raw episodes matched to the two annotated target stops, plus separate final groups. Counts alone cannot pass."
+    },
+    "finished_at": "2026-11-27T06:17:19.557277+00:00",
+    "wall_seconds": 106.04
+  }
+]

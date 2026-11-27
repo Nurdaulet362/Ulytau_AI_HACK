@@ -1,0 +1,20 @@
+{
+  "offline_model_load_and_predict": "passed",
+  "network_connection_attempts": [],
+  "vehicle_detections": 3,
+  "elapsed_seconds": 6.2,
+  "model": {
+    "name": "RF-DETR Nano",
+    "package": "rfdetr",
+    "version": "1.12.1",
+    "device": "cpu",
+    "classes": {
+      "3": "car",
+      "4": "motorcycle",
+      "6": "bus",
+      "8": "truck"
+    },
+    "weights": "rfdetr-nano.pth",
+    "source": "https://github.com/roboflow/rf-detr"
+  }
+}

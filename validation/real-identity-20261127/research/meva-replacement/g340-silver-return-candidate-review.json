@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-27",
+  "reviewer": "AI assistant event_research; source-pixel review, not independent human-expert identity GT",
+  "decision": "appearance_supported_return_candidate_only; strict_physical_identity_not_verified",
+  "sources": [
+    {
+      "file": "2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+      "fps": 30.0,
+      "frames": 9006,
+      "duration_framecount": 300.2,
+      "container_duration": 300.2,
+      "stream_timebase": "1/30",
+      "stream_start": 0,
+      "first_pts": 1,
+      "first_time": 0.03333333333333333,
+      "codec": "h264",
+      "sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311"
+    },
+    {
+      "file": "2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+      "fps": 30.0,
+      "frames": 9006,
+      "duration_framecount": 300.2,
+      "container_duration": 300.2,
+      "stream_timebase": "1/30",
+      "stream_start": 0,
+      "first_pts": 1,
+      "first_time": 0.03333333333333333,
+      "codec": "h264",
+      "sha256": "f070e3bcfd10b7eb54e7f6b1fd13cf607bbcc4a42b9d6be4489796e117630299"
+    }
+  ],
+  "author": "Kitware Inc. and IARPA",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_urls": [
+    "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+    "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi"
+  ],
+  "timestamp_convention": "All review times are zero-based source frame index /30, relative to the first decoded image. PyAV raw first image PTS is1/30s in both files; add1/30s for raw containerPTS. This constant does not alter measured stop durations.",
+  "stops": [
+    {
+      "source_index": 0,
+      "description": "Silver crossover behind white pickup",
+      "conservative_start_seconds": 151,
+      "conservative_end_seconds": 160,
+      "minimum_duration_seconds": 9,
+      "frames_zero_based": [
+        4530,
+        4800
+      ]
+    },
+    {
+      "source_index": 1,
+      "description": "Visually matching silver crossover behind same white pickup, slightly farther image-right and more occluded",
+      "conservative_start_seconds": 169,
+      "conservative_end_seconds": 181,
+      "minimum_duration_seconds": 12,
+      "frames_zero_based": [
+        5070,
+        5430
+      ]
+    }
+  ],
+  "identity_evidence": {
+    "supports_same_vehicle": [
+      "Matching silver body colour and crossover silhouette.",
+      "Matching black side-window shape, rear quarter window and dark roof/roof-line.",
+      "Matching wheel-spoke appearance and dark lower side trim in unoccluded approach frames A149s andB165s.",
+      "Same camera and same collection date, five-minute adjacent source filenames."
+    ],
+    "does_not_establish_identity": [
+      "No readable licence plate, unique damage, sticker or other individualising mark visible in compared source pixels.",
+      "A continuous visible path between the two stops has not been established; the candidate is not continuously observable through intervening footage.",
+      "These features can match another vehicle of the same model/colour/trim. No probability or certainty score is assigned.",
+      "Action-specific track IDs do not supply a verified cross-clip global vehicle identity."
+    ]
+  },
+  "within_second_clip": "The earlier long stop at93–105s in sourceB is a dark burgundy SUV, not the silver crossover. It must not be labelled a same-car return relative to the silver stop at169–181s.",
+  "viewed_evidence": [
+    "silver-identity-pair.jpg",
+    "g340-silver-stop.jpg",
+    "g340-1505-stop2.jpg",
+    "silver-route-a.jpg",
+    "silver-route-b.jpg",
+    "g340-1505-full-overview.jpg"
+  ],
+  "global_identity_metadata_check": {
+    "KPF": "Official KPF v4 schema defines id1 as track-id in geometry and activity actors. No inspected metadata assigns a persistent cross-clip physical vehicle identity to this silver crossover.",
+    "MEVID": "Official Kitware MEVID project adds global identities for people, not vehicles: https://github.com/Kitware/MEVID",
+    "GPS": "Official MEVA GPS metadata describes actor/personnel loggers with consistent person logger IDs, every10s; it is not a verified vehicle identity map.",
+    "checked_local_primary_docs": [
+      "KPF-specification-v4.txt",
+      "metadata_gps_README.md",
+      "metadata_README.md",
+      "metadata_clip-table-readme.md"
+    ]
+  },
+  "recommended_claim": "Two separate stops of visually matching silver crossovers, with a visible departure and later reappearance; candidate return, not a strict verified same-vehicle identity test.",
+  "inference_used": false,
+  "input_files_modified": false
+}

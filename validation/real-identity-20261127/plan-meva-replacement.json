@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "study": "real-identity-20261127",
+  "annotations_origin": "AI-agent visual review BEFORE inference, no independent human labels",
+  "settings": {
+    "dwell_seconds": 5,
+    "motion_threshold": 0.025,
+    "sample_fps": 5,
+    "detector_confidence": 0.4,
+    "device": "cpu"
+  },
+  "run_budget": {
+    "initial_full_runs": 4,
+    "repair_full_runs_max": 4,
+    "note": "Each attempt immutable; no reruns to select a good seed."
+  },
+  "samples": [
+    {
+      "id": "meva_g340_replacement",
+      "file": "data/samples/real-identity/meva_g340_replacement_135-225.mp4",
+      "sha256": "574f7465467541f29f1822b344480260716acd03b167a4951b27a5b6d373b320",
+      "polygon": [
+        [
+          0.21,
+          0.035
+        ],
+        [
+          0.36,
+          0.035
+        ],
+        [
+          0.36,
+          0.12
+        ],
+        [
+          0.21,
+          0.12
+        ]
+      ],
+      "source": {
+        "page": "https://mevadata.org/",
+        "download_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "original_file": "data/candidate-videos/meva/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "original_sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311",
+        "native_container_fps": 30,
+        "clip_start_seconds": 135,
+        "clip_end_seconds": 225,
+        "transform": "Contiguous original r13 frames135..225 seconds, H264 CRF16, original1920x1080 at30fps; no internal splice, speed change or audio.",
+        "usage": "CC BY4.0, Kitware Inc. and IARPA; Corona et al., MEVA: A Large-Scale Multiview, Multimodal Video Dataset for Activity Detection, WACV2021. Real filmed, partially scripted activities, not natural pilot.",
+        "license_url": "https://mevadata.org/resources/MEVA-data-license.txt"
+      },
+      "scenarios": [
+        {
+          "id": "meva_same_area_different_cars",
+          "kind": "replacement",
+          "expected_relation": "must_not_link",
+          "target_a": {
+            "description": "Silver crossover behind white pickup, facing right",
+            "stationary_window_seconds": [
+              15,
+              24
+            ],
+            "bbox_approx_pixels": [
+              525,
+              60,
+              624,
+              105
+            ]
+          },
+          "departure_window_seconds": [
+            26,
+            31
+          ],
+          "vacancy_check_seconds": [
+            35,
+            40,
+            45
+          ],
+          "arrival_window_seconds": [
+            48,
+            53
+          ],
+          "target_b": {
+            "description": "Dark sedan behind same pickup; different body shape and colour",
+            "stationary_window_seconds": [
+              53,
+              59
+            ],
+            "bbox_approx_pixels": [
+              537,
+              66,
+              642,
+              107
+            ]
+          },
+          "annotation_basis": "Root viewed native source154 and unmodified source crops147..212; independent agent checked dense1sec frames before inference. Author activity IDs are not physical identity.",
+          "must_have_qualified_events_for_both": true,
+          "limit": "Locations overlap but annotation bboxIoU~0.63, below0.85 association candidate gate; cannot claim appearance classifier stress if excluded geometrically."
+        },
+        {
+          "id": "meva_dark_car_second_stop",
+          "kind": "repeat_stop_different_position",
+          "expected_relation": "must_not_link",
+          "target_a": {
+            "description": "Dark sedan first stop behind pickup",
+            "stationary_window_seconds": [
+              53,
+              59
+            ],
+            "bbox_approx_pixels": [
+              537,
+              66,
+              642,
+              107
+            ]
+          },
+          "target_b": {
+            "description": "Dark sedan after visible motion/turn, stops to left near burgundy SUV",
+            "stationary_window_seconds": [
+              69,
+              77
+            ],
+            "bbox_approx_pixels": [
+              428,
+              58,
+              548,
+              108
+            ]
+          },
+          "annotation_basis": "Visually continuous motion is reviewed in dense source frames; two stops in different positions. This is NOT return to the same place.",
+          "must_have_qualified_events_for_both": true,
+          "limit": "Different positions, weaker auxiliary repeated-stop test, does not fulfill strict same-place-return test."
+        }
+      ]
+    }
+  ]
+}

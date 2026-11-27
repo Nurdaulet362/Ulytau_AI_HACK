@@ -1,0 +1,533 @@
+{
+  "summary": {
+    "status": "limited",
+    "issues": [
+      {
+        "code": "low_visibility",
+        "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+        "start_seconds": 0.0,
+        "end_seconds": 1.208
+      },
+      {
+        "code": "camera_shake",
+        "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+        "start_seconds": 2.833,
+        "end_seconds": 3.0
+      },
+      {
+        "code": "camera_shake",
+        "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+        "start_seconds": 3.208,
+        "end_seconds": 3.417
+      },
+      {
+        "code": "camera_moved",
+        "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+        "start_seconds": 3.417,
+        "end_seconds": 15.5
+      }
+    ],
+    "evaluated_seconds": 1.833,
+    "excluded_seconds": 13.667,
+    "reference_seconds": 1.208,
+    "zone_invalid_after_camera_move": true,
+    "sampling_fps": 5.0,
+    "displacement_limit": 0.02,
+    "step_limit": 0.004,
+    "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+  },
+  "frames": [
+    {
+      "timestamp_seconds": 0.0,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 0.208,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 0.417,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 0.625,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 0.833,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 1.0,
+      "usable": false,
+      "reason": "low_visibility",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 1.208,
+      "usable": true,
+      "reason": null,
+      "background_points": 106,
+      "displacement": 0.0,
+      "step_displacement": 0.0
+    },
+    {
+      "timestamp_seconds": 1.417,
+      "usable": true,
+      "reason": null,
+      "background_points": 69,
+      "displacement": 0.000287,
+      "step_displacement": 0.000287
+    },
+    {
+      "timestamp_seconds": 1.625,
+      "usable": true,
+      "reason": null,
+      "background_points": 51,
+      "displacement": 0.000497,
+      "step_displacement": 0.000753
+    },
+    {
+      "timestamp_seconds": 1.833,
+      "usable": true,
+      "reason": null,
+      "background_points": 41,
+      "displacement": 0.001031,
+      "step_displacement": 0.000618
+    },
+    {
+      "timestamp_seconds": 2.0,
+      "usable": true,
+      "reason": null,
+      "background_points": 48,
+      "displacement": 0.001736,
+      "step_displacement": 0.000722
+    },
+    {
+      "timestamp_seconds": 2.208,
+      "usable": true,
+      "reason": null,
+      "background_points": 41,
+      "displacement": 0.003328,
+      "step_displacement": 0.001768
+    },
+    {
+      "timestamp_seconds": 2.417,
+      "usable": true,
+      "reason": null,
+      "background_points": 41,
+      "displacement": 0.006129,
+      "step_displacement": 0.002818
+    },
+    {
+      "timestamp_seconds": 2.625,
+      "usable": true,
+      "reason": null,
+      "background_points": 39,
+      "displacement": 0.009284,
+      "step_displacement": 0.003169
+    },
+    {
+      "timestamp_seconds": 2.833,
+      "usable": false,
+      "reason": "camera_shake",
+      "background_points": 35,
+      "displacement": 0.012776,
+      "step_displacement": 0.006578
+    },
+    {
+      "timestamp_seconds": 3.0,
+      "usable": true,
+      "reason": null,
+      "background_points": 32,
+      "displacement": 0.015449,
+      "step_displacement": 0.002709
+    },
+    {
+      "timestamp_seconds": 3.208,
+      "usable": false,
+      "reason": "camera_shake",
+      "background_points": 35,
+      "displacement": 0.016685,
+      "step_displacement": 0.004583
+    },
+    {
+      "timestamp_seconds": 3.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 31,
+      "displacement": 0.021338,
+      "step_displacement": 0.006487
+    },
+    {
+      "timestamp_seconds": 3.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 3.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 4.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 5.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 6.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 7.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 8.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 9.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 10.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 11.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 12.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 13.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.625,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 14.833,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.0,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.208,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    },
+    {
+      "timestamp_seconds": 15.417,
+      "usable": false,
+      "reason": "camera_moved",
+      "background_points": 0
+    }
+  ]
+}

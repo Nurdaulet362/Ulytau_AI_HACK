@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "analysis_version": "0.3.0",
+  "app_url": "http://127.0.0.1:8780/?job=7dd1487493d741e72fb7a999cb32b420",
+  "review_url": "http://127.0.0.1:8780/outputs/robustness-20261127/review.html#slovenia_road",
+  "real_model_runs_added_by_browser_qa": 0,
+  "python_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 98,
+    "executed_by": "root before final three model runs"
+  },
+  "browser_checks": [
+    "Actual Slovenia job: analysis0.3.0, 2 cards, 8 original episodes; each group has 4 segments.",
+    "Card and dialog preserve raw event IDs, track ID0, segment times and uncredited observation gaps.",
+    "Observed stationary sums86/81 seconds distinct from spans98.8/93.6.",
+    "Both original-source clips readyState4, no errors, durations101/95.8 seconds; annotated full video106.04 seconds.",
+    "Twelve review videos readyState4, no errors, nine completed real runs and three source excerpts.",
+    "Slovenia synchronization at source37.6 seconds: source excerpt3.6 seconds, all three full versions37.6 seconds.",
+    "Review exposes before/after-camera/after-association counts and existing association.json/raw-events.json links.",
+    "At narrow320px viewport dialog scrolls internally; close control and segment details are available."
+  ],
+  "http_checks": [
+    "All three new saved jobs completed with analysis0.3.0, events2/0/0.",
+    "Both grouped Slovenia clips respond206 to Range requests."
+  ],
+  "frontend_fingerprint": {
+    "static/app.js": "127a2edcb5788eb20258302cf05a05e9a364d4be5961dc7e73b3cc0fae8c7a9b",
+    "static/index.html": "c3686df23b1394844d5a98bba21d4f8d1b123d0b09ebf402b052ea2687c538f6",
+    "static/styles.css": "581ce46dffd7316444d591152dabc844e42c9eb813d08a7e6218079228ad06d5",
+    "scripts/build_robustness_review.py": "b1647debd72ea44376162880b1efea17ac45be0f6434aa7b6b9872f6d0fa9b31"
+  },
+  "runtime_code_matches_all_three_actual_reports": true,
+  "limitations": [
+    "Agent-operated UI checks, not independent operator validation.",
+    "No held-out identity or detection accuracy measurement."
+  ]
+}

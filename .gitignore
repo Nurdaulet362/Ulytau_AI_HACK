@@ -1,0 +1,51 @@
+# Local environments and caches
+.venv/
+.bootstrap/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+.coverage
+htmlcov/
+*.egg-info/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Downloaded source material, uploads and generated results stay local.
+# Only the lightweight sample catalogue and attribution are published.
+/data/*
+!/data/samples/
+/data/samples/**
+!/data/samples/SOURCES.md
+!/data/samples/sources.json
+
+# Model weights and downloaded archives (including nested directories)
+*.pth
+*.pt
+*.onnx
+*.safetensors
+*.ckpt
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.xz
+*.7z
+*.rar
+
+# Raw recordings are obtained through the documented download scripts.
+*.mp4
+*.webm
+*.mov
+*.avi
+*.mkv
+
+# Private run logs and generated artifacts
+*.log
+artifacts/

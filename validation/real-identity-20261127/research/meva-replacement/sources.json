@@ -1,0 +1,44 @@
+[
+  {
+    "id": "2018-03-07.16-50-01.16-55-01.school.G328",
+    "file": "2018-03-07.16-50-01.16-55-01.school.G328.r13.avi",
+    "bytes": 94467500,
+    "sha256": "722e6636c3f859b2855b796cdc91899cb8c80284cf4f0b7e5c95ef06bf3c2c41",
+    "url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/16/2018-03-07.16-50-01.16-55-01.school.G328.r13.avi",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "primary_license": "https://mevadata.org/resources/MEVA-data-license.txt",
+    "author": "Kitware Inc. and IARPA",
+    "source_is_real_actor_footage": true,
+    "processing_by_source": "r13 author-transcoded ground camera recording; not original camera bitstream",
+    "local_changes": "None to downloaded AVI. Review contact sheets may resize/crop and label source timestamps."
+  },
+  {
+    "id": "2018-03-11.16-20-04.16-25-04.school.G300",
+    "file": "2018-03-11.16-20-04.16-25-04.school.G300.r13.avi",
+    "bytes": 152442298,
+    "sha256": "3e9844b217ffa3795ad5798eacb1d6f967485e17ea4fa1418281e57d622d266c",
+    "url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/16/2018-03-11.16-20-04.16-25-04.school.G300.r13.avi",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "primary_license": "https://mevadata.org/resources/MEVA-data-license.txt",
+    "author": "Kitware Inc. and IARPA",
+    "source_is_real_actor_footage": true,
+    "processing_by_source": "r13 author-transcoded ground camera recording; not original camera bitstream",
+    "local_changes": "None to downloaded AVI. Review contact sheets may resize/crop and label source timestamps."
+  },
+  {
+    "id": "2018-03-11.11-30-04.11-35-04.school.G300",
+    "file": "2018-03-11.11-30-04.11-35-04.school.G300.r13.avi",
+    "bytes": 188003514,
+    "sha256": "927d8469553809fa899ec27b467eb91137b5976b0da048d9f4194e13cfa5921f",
+    "url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/11/2018-03-11.11-30-04.11-35-04.school.G300.r13.avi",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "primary_license": "https://mevadata.org/resources/MEVA-data-license.txt",
+    "author": "Kitware Inc. and IARPA",
+    "source_is_real_actor_footage": true,
+    "processing_by_source": "r13 author-transcoded ground camera recording; not original camera bitstream",
+    "local_changes": "None to downloaded AVI; review sheets crop/resize and label original source times."
+  }
+]

@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-11-27T06:22:28.069493+00:00",
+  "reviewer": "repo_research independent AI-agent audit; no independent human labels",
+  "phase": "baseline-meva-replacement",
+  "sample_id": "meva_g340_replacement",
+  "run_status": "completed",
+  "scope": "Read-only inspection of saved report, raw events, observations, frozen plan and existing source/thumbnail images. No inference, replay, parameter change or annotation rewrite.",
+  "provenance": {
+    "source_file": "data/samples/real-identity/meva_g340_replacement_135-225.mp4",
+    "source_sha256": "574f7465467541f29f1822b344480260716acd03b167a4951b27a5b6d373b320",
+    "source_hash_matches_run": true,
+    "source_clock_offset_seconds": 135,
+    "native_fps": 30,
+    "report_sha256": "80b9b884913a33e6cb37944a55b1399248a91fe081c140c51ab315918817d3f1",
+    "observations_sha256": "4c2708bd60e02f7f00d63f2228269afb5790910a349558990ac9757b3edaf77d",
+    "association_sha256": "454fb1dd724478d520a739b7fb3f18d81274f868a5ba819259e19c256f572f22",
+    "frozen_plan_sha256": "72c64d2b2691956b841fc7e35cdfc2f3edaa579df5133b2ff2a702c3f3e1000c",
+    "plan_hash_matches_attempt": true,
+    "annotation_correction_file": "validation/real-identity-20261127/meva-annotation-correction.json",
+    "annotation_correction_sha256": "4235bd135a6c1d9f17b28ca67f1fbdc394f9977cab5d4f7c39c26d473b5275e6",
+    "pipeline_gate_matches_run_code": true
+  },
+  "conclusion": {
+    "status": "inconclusive_upstream_target_miss",
+    "identity_test_pass": null,
+    "qualified_target_a_raw_events": 0,
+    "qualified_target_b_raw_events": 0,
+    "summary_ru": "Обе целевые остановки не дошли до списка исходных событий. Все восемь событий относятся к стоящему белому пикапу. Поэтому разделение целевой пары и качество ассоциации на этой паре не оценены; восемь карточек не являются успешным тестом.",
+    "upstream_stage": "target A: confidence-filtered and unstable tracking/dwell evidence; target B: low-confidence unassigned detection proposals. This failure precedes event association."
+  },
+  "run_counts": {
+    "sampled_frames": 450,
+    "raw_events": 8,
+    "final_groups": 8,
+    "raw_track_ids": [
+      9,
+      11
+    ],
+    "quality_status": "ok",
+    "excluded_seconds": 0.0
+  },
+  "target_a": {
+    "description": "Silver crossover partly behind white pickup",
+    "annotation_bbox": [
+      525,
+      60,
+      624,
+      105
+    ],
+    "input_stationary_window_seconds": [
+      15,
+      24
+    ],
+    "source_stationary_window_seconds": [
+      150,
+      159
+    ],
+    "sampled_frames": 46,
+    "quality_usable_frames": 46,
+    "track_id_during_target_window": 8,
+    "track_records": 46,
+    "records_meeting_pipeline_confidence_0_4": 26,
+    "below_confidence_gate": 20,
+    "confidence_range": [
+      0.32040199637413025,
+      0.5407770872116089
+    ],
+    "largest_closed_observed_stationary_seconds": 2.2,
+    "closed_observations": [
+      {
+        "track_id": 8,
+        "start_seconds": 14.8,
+        "end_seconds": 15.0,
+        "observed_stationary_seconds": 0.2,
+        "observation_status": "closed",
+        "closed_reason": "motion_resumed",
+        "event_id": null
+      },
+      {
+        "track_id": 8,
+        "start_seconds": 16.2,
+        "end_seconds": 17.0,
+        "observed_stationary_seconds": 0.0,
+        "observation_status": "uncertain",
+        "closed_reason": "observation_gap",
+        "event_id": null
+      },
+      {
+        "track_id": 8,
+        "start_seconds": 18.2,
+        "end_seconds": 22.4,
+        "observed_stationary_seconds": 2.2,
+        "observation_status": "closed",
+        "closed_reason": "motion_resumed",
+        "event_id": null
+      },
+      {
+        "track_id": 8,
+        "start_seconds": 24.0,
+        "end_seconds": 24.0,
+        "observed_stationary_seconds": 0.0,
+        "observation_status": "uncertain",
+        "closed_reason": "observation_gap",
+        "event_id": null
+      }
+    ],
+    "qualified_raw_events_in_window": [],
+    "summary_ru": "Полного отсутствия детекции A нет: track 8 присутствует во всех 46 выборках окна, но только 26 проходят порог 0,4. Самый длинный сохранённый кандидат неподвижности содержит 2,2 с наблюдений (18,2–22,4 с входа), меньше требуемых 5 с. Закрытия observation_gap и motion_resumed подтверждают пропуск до этапа ассоциации.",
+    "caution": "Track 8 is a local tracking label, not physical identity; earlier in the recording it covered another location. Approximate annotation includes occluded extent; exact stop boundaries were not re-estimated in this audit.",
+    "sample_records": [
+      {
+        "input_seconds": 15.0,
+        "source_seconds": 150.0,
+        "track_id": 8,
+        "bbox": [
+          505.3266906738281,
+          61.804195404052734,
+          592.371337890625,
+          103.9075927734375
+        ],
+        "confidence": 0.5086097717285156,
+        "class_id": 3
+      },
+      {
+        "input_seconds": 18.0,
+        "source_seconds": 153.0,
+        "track_id": 8,
+        "bbox": [
+          512.0590209960938,
+          63.00851058959961,
+          592.7542724609375,
+          102.58661651611328
+        ],
+        "confidence": 0.3995734453201294,
+        "class_id": 3
+      },
+      {
+        "input_seconds": 21.0,
+        "source_seconds": 156.0,
+        "track_id": 8,
+        "bbox": [
+          511.51873779296875,
+          63.09760284423828,
+          591.9700317382812,
+          102.46138000488281
+        ],
+        "confidence": 0.4049984812736511,
+        "class_id": 3
+      },
+      {
+        "input_seconds": 24.0,
+        "source_seconds": 159.0,
+        "track_id": 8,
+        "bbox": [
+          512.9135131835938,
+          65.20630645751953,
+          588.1439819335938,
+          102.74256896972656
+        ],
+        "confidence": 0.40370866656303406,
+        "class_id": 3
+      }
+    ]
+  },
+  "target_b": {
+    "description": "Burgundy/dark sedan partly behind the same white pickup",
+    "annotation_bbox": [
+      537,
+      66,
+      642,
+      107
+    ],
+    "input_stationary_window_seconds": [
+      53,
+      59
+    ],
+    "source_stationary_window_seconds": [
+      188,
+      194
+    ],
+    "sampled_frames": 31,
+    "quality_usable_frames": 31,
+    "audit_matching_method": "Saved proposal IoU >=0.45 against the frozen approximate box, checked against source imagery. This is an audit selection heuristic, not a benchmark accuracy metric. At stricter IoU>=0.5: 18/31 frames.",
+    "proposal_records": 31,
+    "frames_with_matching_proposal": 31,
+    "proposal_track_ids": [
+      -1
+    ],
+    "confidence_range": [
+      0.15661172568798065,
+      0.23550131916999817
+    ],
+    "accepted_engine_observations": 0,
+    "max_iou_of_pickup_tracks_to_B_annotation_in_window": 0.39584057215915,
+    "qualified_target_raw_events": [],
+    "summary_ru": "В каждой из 31 выборок есть слабая рамка седана: уверенность 0,157–0,236, ID -1. Ни одна не удовлетворяет условиям передачи в dwell engine (ID >=0 и confidence >=0,4). События 4 и 5, пересекающие окно B по времени, охватывают белый пикап.",
+    "sample_records": [
+      {
+        "input_seconds": 53.0,
+        "source_seconds": 188.0,
+        "iou_to_approximate_annotation": 0.613608,
+        "track_id": -1,
+        "bbox": [
+          539.6215209960938,
+          66.77042388916016,
+          605.6098022460938,
+          107.323486328125
+        ],
+        "confidence": 0.15661172568798065,
+        "class_id": 3
+      },
+      {
+        "input_seconds": 56.0,
+        "source_seconds": 191.0,
+        "iou_to_approximate_annotation": 0.516503,
+        "track_id": -1,
+        "bbox": [
+          537.8778686523438,
+          69.16061401367188,
+          597.7733764648438,
+          108.3855209350586
+        ],
+        "confidence": 0.21671105921268463,
+        "class_id": 3
+      },
+      {
+        "input_seconds": 59.0,
+        "source_seconds": 194.0,
+        "iou_to_approximate_annotation": 0.493148,
+        "track_id": -1,
+        "bbox": [
+          536.5061645507812,
+          69.53639221191406,
+          594.2862548828125,
+          107.4921875
+        ],
+        "confidence": 0.22236095368862152,
+        "class_id": 3
+      }
+    ]
+  },
+  "all_raw_events_review": [
+    {
+      "raw_event_id": "event-0001",
+      "final_group_ids": [
+        "event-0001"
+      ],
+      "track_id": 9,
+      "class_id": 8,
+      "bbox": [
+        572.046630859375,
+        56.78569030761719,
+        689.418212890625,
+        116.45527648925781
+      ],
+      "input_interval_seconds": [
+        0.2,
+        13.2
+      ],
+      "observed_stationary_seconds": 12.2,
+      "reviewed_object": "white parked pickup, not target A or B"
+    },
+    {
+      "raw_event_id": "event-0002",
+      "final_group_ids": [
+        "event-0002"
+      ],
+      "track_id": 9,
+      "class_id": 8,
+      "bbox": [
+        572.2987060546875,
+        58.83244705200195,
+        689.3123779296875,
+        116.2141342163086
+      ],
+      "input_interval_seconds": [
+        29.6,
+        47.8
+      ],
+      "observed_stationary_seconds": 17.8,
+      "reviewed_object": "white parked pickup, not target A or B"
+    },
+    {
+      "raw_event_id": "event-0003",
+      "final_group_ids": [
+        "event-0003"
+      ],
+      "track_id": 11,
+      "class_id": 3,
+      "bbox": [
+        572.2987060546875,
+        58.83244705200195,
+        689.3123779296875,
+        116.2141342163086
+      ],
+      "input_interval_seconds": [
+        29.6,
+        41.4
+      ],
+      "observed_stationary_seconds": 11.0,
+      "reviewed_object": "white parked pickup, not target A or B"
+    },
+    {
+      "raw_event_id": "event-0004",
+      "final_group_ids": [
+        "event-0004"
+      ],
+      "track_id": 9,
+      "class_id": 3,
+      "bbox": [
+        566.5276489257812,
+        57.78135681152344,
+        693.535888671875,
+        115.46873474121094
+      ],
+      "input_interval_seconds": [
+        50.2,
+        62.0
+      ],
+      "observed_stationary_seconds": 10.6,
+      "reviewed_object": "white parked pickup, not target A or B"
+    },
+    {
+      "raw_event_id": "event-0005",
+      "final_group_ids": [
+        "event-0005"
+      ],
+      "track_id": 11,
+      "class_id": 8,
+      "bbox": [
+        565.009033203125,
+        58.49908447265625,
+        693.0624389648438,
+        115.55001068115234
+      ],
+      "input_interval_seconds": [
+        53.8,
+        61.2
+      ],
+      "observed_stationary_seconds": 7.0,
+      "reviewed_object": "white parked pickup, not target A or B"
+    },
+    {
+      "raw_event_id": "event-0006",
+      "final_group_ids": [
+        "event-0007"
+      ],
+      "track_id": 9,
+      "class_id": 8,
+      "bbox": [
+        572.6793212890625,
+        58.15165328979492,
+        687.1690673828125,
+        115.71717834472656
+      ],
+      "input_interval_seconds": [
+        62.6,
+        69.0
+      ],
+      "observed_stationary_seconds": 6.0,
+      "reviewed_object": "white parked pickup, not target A or B"
+    },
+    {
+      "raw_event_id": "event-0007",
+      "final_group_ids": [
+        "event-0006"
+      ],
+      "track_id": 11,
+      "class_id": 3,
+      "bbox": [
+        572.6793212890625,
+        58.15165328979492,
+        687.1690673828125,
+        115.71717834472656
+      ],
+      "input_interval_seconds": [
+        61.6,
+        69.4
+      ],
+      "observed_stationary_seconds": 6.4,
+      "reviewed_object": "white parked pickup, not target A or B"
+    },
+    {
+      "raw_event_id": "event-0008",
+      "final_group_ids": [
+        "event-0008"
+      ],
+      "track_id": 9,
+      "class_id": 3,
+      "bbox": [
+        572.1226196289062,
+        60.645484924316406,
+        685.6341552734375,
+        115.46528625488281
+      ],
+      "input_interval_seconds": [
+        71.0,
+        80.2
+      ],
+      "observed_stationary_seconds": 9.2,
+      "reviewed_object": "white parked pickup, not target A or B"
+    }
+  ],
+  "duplicate_observation_evidence": {
+    "summary_ru": "Для белого пикапа одновременно существуют track 9 и track 11 с категориями car/truck. Это дополнительные дубли/фрагменты одного нецелевого объекта, а не восемь доказанных разных автомобилей.",
+    "identical_bbox_raw_pairs": [
+      [
+        "event-0002",
+        "event-0003"
+      ],
+      [
+        "event-0006",
+        "event-0007"
+      ]
+    ],
+    "note": "Same bbox and detection time are present in both pairs; cross-class duplicate proposals are visible in the saved observations. No detector change is inferred or applied."
+  },
+  "annotation_correction_applied": {
+    "withdrawn_scenario": "meva_dark_car_second_stop",
+    "summary_ru": "Кадры исходника 194–210 с показывают уход бордового седана и прибытие другого тёмного SUV. Гипотеза второй остановки той же машины отозвана; этот материал не считается тестом возврата.",
+    "frozen_plan_preserved": true
+  },
+  "source_visual_evidence": [
+    {
+      "file": "data/candidate-videos/meva/source154.jpg",
+      "use": "source 154s: silver crossover and separate white pickup"
+    },
+    {
+      "file": "data/candidate-videos/meva/dark-transition-194-210.jpg",
+      "use": "source 194s: dark sedan behind pickup; 197–199 sedan departure; 200–203 distinct dark SUV arrival"
+    },
+    {
+      "file": "data/outputs/real-identity-20261127/baseline-meva-replacement/meva_g340_replacement/thumbnails/event-0001.jpg",
+      "use": "saved annotated frame at input 5.2s: event bbox is the white pickup"
+    },
+    {
+      "file": "data/outputs/real-identity-20261127/baseline-meva-replacement/meva_g340_replacement/thumbnails/event-0004.jpg",
+      "use": "saved annotated frame at input 55.6s: accepted event bbox is the white pickup while target sedan is partly occluded"
+    }
+  ],
+  "limits": [
+    "Saved observation log retains proposals after tracker processing, not every unfiltered neural-model output; absence from this log is not proof of no internal proposal.",
+    "The 0.45 IoU audit threshold only selects partial-occlusion proposals; no precision/recall claim.",
+    "No independent human annotation, plate identity, same-place return, or full-scene accuracy pass is established.",
+    "All eight cards are non-target pickup episodes; calling all of them false positives would be inaccurate because the pickup is genuinely stationary inside the configured area.",
+    "No runtime, runner, assessment.json, model weights or frozen plans changed."
+  ]
+}

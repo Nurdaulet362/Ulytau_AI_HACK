@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-11-26",
+  "notice": "Open licensed educational recordings; configured zones are simulated. These videos are not evidence of offences and do not validate deployment in Kazakhstan. Licenses apply to the media, independently of application code or model licenses.",
+  "samples": [
+    {
+      "id": "slovenia_demo",
+      "name": "Словения: стоящие и движущиеся машины (20 с)",
+      "filename": "slovenia_demo.mp4",
+      "description": "Основной пример: неподвижная камера, два припаркованных автомобиля слева; грузовик, фургон и легковой автомобиль проезжают через кадр. Размечаемая зона является симуляцией, а не реальной запрещающей разметкой.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Road_traffic_%E2%80%93_cobblestone_road.webm",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "author": "Sounds of Changes; video: Barbara Rezar Grilc; sound: Boštjan Troha; photo credit in source: Dušan Oblak",
+      "download_url": null,
+      "source_id": "slovenia_road",
+      "source_start_seconds": 40,
+      "source_end_seconds": 60,
+      "changes": [
+        "Excerpt from 40 to 60 seconds of the source video",
+        "Resized from 1920x1080 to 1280x720",
+        "Re-encoded to H.264 / yuv420p in MP4",
+        "Removed audio"
+      ],
+      "default": true,
+      "recommended": true,
+      "default_polygon": [
+        [
+          0.0,
+          0.47
+        ],
+        [
+          0.76,
+          0.45
+        ],
+        [
+          0.86,
+          0.95
+        ],
+        [
+          0.0,
+          0.95
+        ]
+      ],
+      "simulation": true,
+      "ground_truth": "Manual visual inspection: two stationary cars at left; moving vehicles cross the foreground. No legal violation labels or measured model accuracy are supplied.",
+      "size_bytes": 5566532,
+      "sha256": "b00c02724b94d4e6a1e5ade81ef2d1bfe1d404909fb2d8dc800d080ea655ef49",
+      "fps": 25.0,
+      "frame_count": 500,
+      "duration_seconds": 20.0,
+      "width": 1280,
+      "height": 720,
+      "verified_on": "2026-11-26",
+      "local_status": "derived",
+      "validation": {
+        "decoded_all_frames": true,
+        "decoded_frame_count": 500
+      }
+    },
+    {
+      "id": "slovenia_road",
+      "name": "Словения: исходная запись (106 с)",
+      "filename": "slovenia_road.webm",
+      "description": "Исходная неподвижная камера у Technical Museum of Slovenia. Две машины стоят слева; транспорт движется в обоих направлениях через арку. Основной источник для короткого демо.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Road_traffic_%E2%80%93_cobblestone_road.webm",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "author": "Sounds of Changes; video: Barbara Rezar Grilc; sound: Boštjan Troha; photo credit in source: Dušan Oblak",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Road_traffic_%E2%80%93_cobblestone_road.webm",
+      "original_source_url": "https://www.youtube.com/watch?v=GsZ0hMhzKgg",
+      "changes": [],
+      "default": false,
+      "recommended": true,
+      "license_evidence": "Commons Licensing section explicitly CC BY 3.0; YouTubeReviewBot confirmation dated 2020-02-13 and manual review by MZaplotnik. Summary separately lists CC-BY 4.0; use the explicit reviewed CC BY 3.0 grant.",
+      "simulation": true,
+      "size_bytes": 54148432,
+      "sha256": "a022c1adc52d5693704fd695bf4c66c3b4571229409dc5eaedd3cac3046764b6",
+      "fps": 25.0,
+      "frame_count": 2652,
+      "duration_seconds": 106.08,
+      "width": 1920,
+      "height": 1080,
+      "verified_on": "2026-11-26",
+      "local_status": "downloaded"
+    },
+    {
+      "id": "ljubljana_street",
+      "name": "Любляна: улица с парковкой (сложный пример)",
+      "filename": "ljubljana_street.webm",
+      "description": "Припаркованные и проезжающие автомобили. Камера заметно дрожит/слегка смещается; есть затемнение в начале и конце. Только проверка ограничений при движении камеры, не основной пример неподвижной камеры.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Traffic_on_a_cobbled_street_-_soundscape.webm",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "author": "Sounds of Changes",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Traffic_on_a_cobbled_street_-_soundscape.webm",
+      "original_source_url": "https://www.youtube.com/watch?v=LV9FgVv_J3w",
+      "changes": [],
+      "default": false,
+      "recommended": false,
+      "hard_sample_reason": "Camera shake and slight view movement; fade-in and fade-out",
+      "license_evidence": "Commons Licensing section CC BY 3.0; YouTubeReviewBot confirmation dated 2020-02-13.",
+      "simulation": true,
+      "size_bytes": 12407377,
+      "sha256": "acfda42b65cd1ccd2d77049122add732b9416d99662b25096b1db84d3ef288d1",
+      "fps": 25.0,
+      "frame_count": 409,
+      "duration_seconds": 16.36,
+      "width": 1920,
+      "height": 1080,
+      "verified_on": "2026-11-26",
+      "local_status": "downloaded"
+    },
+    {
+      "id": "cologne_night",
+      "name": "Кёльн: ночь и поворот камеры (сложный пример)",
+      "filename": "cologne_night.webm",
+      "description": "Ночная улица с проезжающими машинами и остановкой у светофора. Внутри ролика камера поворачивается; фиксированная зона невалидна после смены ракурса. Не считать остановку у светофора нарушением.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cars_Passing_by_at_Night.webm",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "Maximilian Schönherr",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cars_Passing_by_at_Night.webm",
+      "changes": [],
+      "default": false,
+      "recommended": false,
+      "hard_sample_reason": "Low light, headlight glare, camera pan and traffic-light stops",
+      "license_evidence": "Uploaded as own work by Maximilian Schönherr; Commons Licensing section CC BY-SA 4.0.",
+      "simulation": true,
+      "size_bytes": 3827853,
+      "sha256": "f15a2299b70fe4f43b87e411ccc05641d34e4dd74139c3247acf61f630e3b3c0",
+      "fps": 24.0,
+      "frame_count": 372,
+      "duration_seconds": 15.5,
+      "width": 3840,
+      "height": 2160,
+      "verified_on": "2026-11-26",
+      "local_status": "downloaded"
+    }
+  ]
+}

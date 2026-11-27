@@ -1,0 +1,927 @@
+{
+  "schema_version": "1.0",
+  "annotation_date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "annotator": {
+    "type": "AI agent visual assessment",
+    "agent_role": "independent source-video reviewer",
+    "independent_human_expert": false,
+    "human_annotation": false
+  },
+  "protocol": {
+    "model_outputs_consulted": false,
+    "model_inference_run_by_annotator": false,
+    "labels_derived_from_detections": false,
+    "method": "Visual inspection of raw-source contact sheets; Slovenia overview every3s plus selected1s sequences, Ljubljana1s, Cologne1s plus0.5s pan details. No model-generated boxes were shown.",
+    "scope": "Sparse qualitative reference annotations, not full frame-level ground truth; object list is not exhaustive.",
+    "timestamp_basis": "Original source video seconds from OpenCV decoding; approximate interval boundaries, not model inference time.",
+    "cross_validation_limit": "Sources already selected for the project; this is a robustness/regression set, not a blind external benchmark. The 20s Slovenia demo overlaps40–60s of the long source and is not an independent scenario."
+  },
+  "global_limits": [
+    "All polygons are synthetic technical zones. No real prohibited yellow-line zone is identified.",
+    "No legal offence, fine, number plate identity or duration behind complete occlusion is certified.",
+    "Parked world-state can coexist with image-space motion from a handheld camera.",
+    "Moving-interval negatives identify visibly moving portions; presence spans do not assert continuous motion through tiny/dark/occluded regions.",
+    "Cannot compute population precision/recall or exact event-count accuracy from these sparse, AI-authored annotations.",
+    "Independent human review and local-camera data remain necessary."
+  ],
+  "samples": [
+    {
+      "sample_id": "slovenia_road",
+      "source_file": "data/samples/slovenia_road.webm",
+      "duration_seconds": 106.08,
+      "fps_metadata": 25.0,
+      "polygon": [
+        [
+          0.0,
+          0.47
+        ],
+        [
+          0.76,
+          0.45
+        ],
+        [
+          0.86,
+          0.95
+        ],
+        [
+          0.0,
+          0.95
+        ]
+      ],
+      "polygon_role": "simulated_technical_zone_for_stationarity_testing",
+      "polygon_reference_seconds": 40,
+      "camera_assessment": {
+        "fixed_camera_usable": true,
+        "confidence": "high",
+        "interval_seconds": [
+          0,
+          106.08
+        ],
+        "notes_ru": "Кадрирование неподвижно во всех осмотренных последовательностях; ветви и тени меняются, транспорт перекрывает фон. Монтажного перехода или fade не видно. Не выполнен количественный тест микровибраций."
+      },
+      "scene_intervals": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 106.08,
+          "zone_validity": "same_image_geometry_in_inspected_frames",
+          "polygon": [
+            [
+              0.0,
+              0.47
+            ],
+            [
+              0.76,
+              0.45
+            ],
+            [
+              0.86,
+              0.95
+            ],
+            [
+              0.0,
+              0.95
+            ]
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "annotation_object_id": "sl-parked-left-green",
+          "description_ru": "Зеленовато-серый седан слева у края кадра; передняя часть обрезана границей изображения.",
+          "visible_world_state": "parked_stationary",
+          "approx_presence_span_seconds": [
+            0,
+            106.08
+          ],
+          "reference_seconds": [
+            0,
+            3,
+            12,
+            21,
+            30,
+            40,
+            47,
+            60,
+            75,
+            87,
+            105
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Одинаковое положение относительно дороги и второго седана в осмотренных кадрах. Временно перекрывается проезжающим транспортом; скрытые интервалы не удостоверены как непрерывное наблюдение.",
+          "reference_bbox_normalized": {
+            "at_seconds": 40,
+            "xyxy": [
+              0.0,
+              0.36,
+              0.19,
+              0.54
+            ],
+            "approximate": true
+          }
+        },
+        {
+          "annotation_object_id": "sl-parked-left-silver",
+          "description_ru": "Серебристый седан справа от первого стоящего автомобиля, у зелёной изгороди.",
+          "visible_world_state": "parked_stationary",
+          "approx_presence_span_seconds": [
+            0,
+            106.08
+          ],
+          "reference_seconds": [
+            0,
+            3,
+            12,
+            21,
+            30,
+            40,
+            47,
+            60,
+            75,
+            87,
+            105
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Положение относительно обочины неизменно в осмотренных кадрах; бывают частичные перекрытия передним планом.",
+          "reference_bbox_normalized": {
+            "at_seconds": 40,
+            "xyxy": [
+              0.18,
+              0.38,
+              0.34,
+              0.515
+            ],
+            "approximate": true
+          }
+        },
+        {
+          "annotation_object_id": "sl-moving-dark-sedan",
+          "description_ru": "Тёмный старый седан проезжает из левого переднего плана к арке.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            5.5,
+            14
+          ],
+          "reference_seconds": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Дальше в арке слишком мал для точного stop/move-эталона; негативный пример относится к явно движущемуся переднему плану.",
+          "clearly_moving_intervals_seconds": [
+            [
+              6,
+              9
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-silver-mpv",
+          "description_ru": "Серебристый высокий легковой автомобиль/MPV выходит из арки к левому переднему плану.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            32,
+            38.8
+          ],
+          "reference_seconds": [
+            32,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              35,
+              38
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-orange-truck",
+          "description_ru": "Оранжевый грузовик пересекает передний план и уезжает в арку.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            44.5,
+            54
+          ],
+          "reference_seconds": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "На45–46с закрывает стоящие автомобили; неподвижность за этим перекрытием не размечена.",
+          "clearly_moving_intervals_seconds": [
+            [
+              45,
+              50
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-white-small-van",
+          "description_ru": "Небольшой белый фургон следует за оранжевым грузовиком.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            47.8,
+            59
+          ],
+          "reference_seconds": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            57
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              48,
+              53
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-white-suv",
+          "description_ru": "Белый SUV/кроссовер проезжает из левого переднего плана к арке.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            52.5,
+            64
+          ],
+          "reference_seconds": [
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            60,
+            63
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "В районе арки видимое замедление возможно; не утверждается отсутствие краткой остановки между осмотренными кадрами.",
+          "clearly_moving_intervals_seconds": [
+            [
+              53,
+              57
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-light-compact",
+          "description_ru": "Светлый компактный легковой автомобиль выезжает из арки к левой границе.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            85,
+            91.8
+          ],
+          "reference_seconds": [
+            85,
+            87,
+            88,
+            89,
+            90,
+            91
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              88,
+              91
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-white-van-a",
+          "description_ru": "Первый из двух поздних белых фургонов выезжает из арки к левому переднему плану.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            90,
+            95.5
+          ],
+          "reference_seconds": [
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              92,
+              94.5
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-white-van-b",
+          "description_ru": "Второй поздний белый фургон выезжает из арки.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            95,
+            100.3
+          ],
+          "reference_seconds": [
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              97,
+              99.5
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "sl-moving-red-van",
+          "description_ru": "Красный фургон выезжает из арки и пересекает передний план справа налево.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            98,
+            102.8
+          ],
+          "reference_seconds": [
+            98,
+            99,
+            100,
+            101,
+            102,
+            103
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              100,
+              102
+            ]
+          ]
+        }
+      ],
+      "uncertainty_regions": [
+        {
+          "region_ru": "Арка и дальний план",
+          "reason_ru": "Малые объекты, затенение и возможное ожидание встречного движения; не использовать как точную разметку непрерывной неподвижности/отсутствия остановки."
+        }
+      ],
+      "expected_technical_checks": [
+        "Сохранять кандидатов двух наблюдаемых неподвижных машин при качественной детекции.",
+        "Явно движущиеся отрезки не должны становиться событиями неподвижности.",
+        "Не начислять наблюдённое время за полные перекрытия.",
+        "Не обещать ровно два event-ID: трек может прерываться и переоткрываться."
+      ],
+      "visual_artifacts": [
+        "data/outputs/robustness-20261127/visual/slovenia_road_sheet_1.jpg",
+        "data/outputs/robustness-20261127/visual/slovenia_road_sheet_2.jpg",
+        "data/outputs/robustness-20261127/visual/slovenia_road_passing1.jpg",
+        "data/outputs/robustness-20261127/visual/slovenia_road_passing2.jpg",
+        "data/outputs/robustness-20261127/visual/slovenia_road_passing3.jpg"
+      ],
+      "source_sha256": "a022c1adc52d5693704fd695bf4c66c3b4571229409dc5eaedd3cac3046764b6",
+      "source_size_bytes": 54148432
+    },
+    {
+      "sample_id": "ljubljana_street",
+      "source_file": "data/samples/ljubljana_street.webm",
+      "duration_seconds": 16.36,
+      "fps_metadata": 25.0,
+      "polygon": [
+        [
+          0.02,
+          0.42
+        ],
+        [
+          0.98,
+          0.42
+        ],
+        [
+          0.98,
+          0.98
+        ],
+        [
+          0.02,
+          0.98
+        ]
+      ],
+      "polygon_role": "broad_simulated_zone_for_camera_motion_stress_test",
+      "polygon_reference_seconds": 3,
+      "camera_assessment": {
+        "fixed_camera_usable": false,
+        "confidence": "high",
+        "notes_ru": "Ручная камера: заметное смещение/дрожание всей сцены, особенно1–3с, сохраняются небольшие изменения кадрирования позже. Статичная пиксельная зона не гарантирует одну физическую область на всём ролике."
+      },
+      "scene_intervals": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 2,
+          "kind": "fade_in_and_camera_settling",
+          "boundary_uncertainty_seconds": 0.7,
+          "zone_validity": "unreliable"
+        },
+        {
+          "start_seconds": 2,
+          "end_seconds": 14,
+          "kind": "same_scene_with_handheld_motion",
+          "zone_validity": "image_space_stress_test_only",
+          "polygon": [
+            [
+              0.02,
+              0.42
+            ],
+            [
+              0.98,
+              0.42
+            ],
+            [
+              0.98,
+              0.98
+            ],
+            [
+              0.02,
+              0.98
+            ]
+          ]
+        },
+        {
+          "start_seconds": 14,
+          "end_seconds": 16.36,
+          "kind": "fade_out",
+          "boundary_uncertainty_seconds": 0.7,
+          "zone_validity": "unreliable"
+        }
+      ],
+      "objects": [
+        {
+          "annotation_object_id": "lj-parked-black-right",
+          "description_ru": "Чёрный хэтчбек справа возле кафе, внутри белой разметки парковочного места.",
+          "visible_world_state": "parked_stationary",
+          "approx_presence_span_seconds": [
+            1,
+            16
+          ],
+          "reference_seconds": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Положение относительно парковочной разметки и кафе одинаковое; изображение автомобиля смещается при движении камеры. На9–11с часть кузова закрывает бело-жёлтый фургон. Это технический stationary-positive, но не правонарушение.",
+          "reference_bbox_normalized": {
+            "at_seconds": 3,
+            "xyxy": [
+              0.57,
+              0.49,
+              0.93,
+              0.87
+            ],
+            "approximate": true
+          }
+        },
+        {
+          "annotation_object_id": "lj-parked-left-row",
+          "description_ru": "Ряд припаркованных автомобилей вдоль левого края, включая близкий серебристый универсал; самый близкий кузов частично вне кадра.",
+          "visible_world_state": "parked_stationary_group",
+          "approx_presence_span_seconds": [
+            1,
+            16
+          ],
+          "reference_seconds": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            12,
+            13,
+            14
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Это группа видимых stationary-positive, не точное число экземпляров. Частичное перекрытие и обрезка; не использовать для instance-count precision."
+        },
+        {
+          "annotation_object_id": "lj-moving-silver-hatchback",
+          "description_ru": "Серебристый хэтчбек появляется справа в переднем плане и удаляется по улице.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            4.2,
+            9.3
+          ],
+          "reference_seconds": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              5,
+              8
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "lj-moving-yellow-white-van",
+          "description_ru": "Бело-жёлтый фургон появляется справа и удаляется по центру улицы, перекрывая припаркованный чёрный автомобиль.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            8.8,
+            14.5
+          ],
+          "reference_seconds": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              9,
+              13.5
+            ]
+          ]
+        }
+      ],
+      "expected_technical_checks": [
+        "Не принимать экранный сдвиг неподвижной машины за надёжный world-motion при движении камеры.",
+        "Явно маркировать непригодность/неопределённость статичной зоны для handheld исходника.",
+        "Не выдавать проезжающие хэтчбек и фургон за стоящие.",
+        "Fade и перекрытие не доказывают исчезновение или продолжительность остановки."
+      ],
+      "visual_artifacts": [
+        "data/outputs/robustness-20261127/visual/ljubljana_street_sheet_1.jpg"
+      ],
+      "source_sha256": "acfda42b65cd1ccd2d77049122add732b9416d99662b25096b1db84d3ef288d1",
+      "source_size_bytes": 12407377
+    },
+    {
+      "sample_id": "cologne_night",
+      "source_file": "data/samples/cologne_night.webm",
+      "duration_seconds": 15.5,
+      "fps_metadata": 24.0,
+      "polygon": [
+        [
+          0.02,
+          0.3
+        ],
+        [
+          0.98,
+          0.3
+        ],
+        [
+          0.98,
+          0.98
+        ],
+        [
+          0.02,
+          0.98
+        ]
+      ],
+      "polygon_role": "whole_file_synthetic_stress_polygon_not_one_physical_zone",
+      "polygon_reference_seconds": null,
+      "camera_assessment": {
+        "fixed_camera_usable": false,
+        "confidence": "high",
+        "notes_ru": "Ночная ручная камера. Сильное панорамирование вслед за движущимся чёрным автомобилем приблизительно6.5–9.5с, после него вид в противоположную сторону улицы. Это поворот камеры, а не подтверждённая монтажная склейка. Позже сохраняется дрожание/наклон; ни одна пиксельная зона не описывает одну физическую область на всём ролике."
+      },
+      "scene_intervals": [
+        {
+          "start_seconds": 0,
+          "end_seconds": 1.5,
+          "kind": "fade_in_darkness",
+          "boundary_uncertainty_seconds": 0.5,
+          "zone_validity": "unreliable"
+        },
+        {
+          "start_seconds": 1.5,
+          "end_seconds": 6.5,
+          "kind": "view_a_with_handheld_motion",
+          "boundary_uncertainty_seconds": 0.5,
+          "polygon": [
+            [
+              0.35,
+              0.37
+            ],
+            [
+              0.75,
+              0.37
+            ],
+            [
+              1.0,
+              0.7
+            ],
+            [
+              1.0,
+              0.98
+            ],
+            [
+              0.45,
+              0.98
+            ]
+          ],
+          "zone_validity": "scene_specific_image_space_only"
+        },
+        {
+          "start_seconds": 6.5,
+          "end_seconds": 9.5,
+          "kind": "large_camera_pan_tracking_a_moving_vehicle",
+          "boundary_uncertainty_seconds": 0.5,
+          "zone_validity": "invalid_for_fixed_camera_stationarity"
+        },
+        {
+          "start_seconds": 9.5,
+          "end_seconds": 14,
+          "kind": "view_b_red_traffic_light_and_parked_cars",
+          "boundary_uncertainty_seconds": 0.5,
+          "polygon": [
+            [
+              0.02,
+              0.36
+            ],
+            [
+              0.92,
+              0.36
+            ],
+            [
+              0.98,
+              0.98
+            ],
+            [
+              0.02,
+              0.98
+            ]
+          ],
+          "zone_validity": "new_scene_only_still_handheld"
+        },
+        {
+          "start_seconds": 14,
+          "end_seconds": 15.5,
+          "kind": "fade_out_to_black",
+          "boundary_uncertainty_seconds": 0.5,
+          "zone_validity": "unreliable"
+        }
+      ],
+      "objects": [
+        {
+          "annotation_object_id": "co-moving-early-light-car",
+          "description_ru": "Светлый легковой автомобиль с фарами в первом направлении камеры; приближается и уходит вправо.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            1.8,
+            3.6
+          ],
+          "reference_seconds": [
+            2,
+            3
+          ],
+          "visual_confidence": "medium",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "co-moving-followed-black-hatchback",
+          "description_ru": "Чёрный хэтчбек: сначала приближается, затем оператор поворачивает камеру вслед за ним; автомобиль едет по улице, хотя некоторое время остаётся около центра изображения.",
+          "visible_world_state": "moving_then_possible_signal_queue",
+          "approx_presence_span_seconds": [
+            4.5,
+            14
+          ],
+          "reference_seconds": [
+            5,
+            6,
+            6.5,
+            7,
+            7.5,
+            8,
+            8.5,
+            9,
+            9.5,
+            10,
+            11,
+            12,
+            13
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "С6.5–9.5с особенно важный negative: экранная неподвижность из-за сопровождения камерой не означает остановку в мире. Позже замедление/ожидание у красного возможно, точный onset остановки не размечен.",
+          "clearly_moving_intervals_seconds": [
+            [
+              5,
+              10
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "co-parked-right-light-car",
+          "description_ru": "Светлая задняя часть автомобиля у правого бордюра; частично закрыта велосипедами/грузовым велосипедом на тротуаре.",
+          "visible_world_state": "parked_stationary",
+          "approx_presence_span_seconds": [
+            9.5,
+            14.5
+          ],
+          "reference_seconds": [
+            10,
+            10.5,
+            11,
+            11.5,
+            12,
+            13,
+            14
+          ],
+          "visual_confidence": "medium",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Положение относительно бордюра постоянно в осмотренных кадрах, но камера смещается; точная рамка затруднена частичным перекрытием и темнотой.",
+          "reference_bbox_normalized": {
+            "at_seconds": 11,
+            "xyxy": [
+              0.68,
+              0.39,
+              0.89,
+              0.7
+            ],
+            "approximate": true
+          }
+        },
+        {
+          "annotation_object_id": "co-parked-right-row",
+          "description_ru": "Дальнейшие машины припаркованы в ряд справа после поворота камеры.",
+          "visible_world_state": "parked_stationary_group",
+          "approx_presence_span_seconds": [
+            9.5,
+            14.5
+          ],
+          "reference_seconds": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "visual_confidence": "medium",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Группа без точного instance-count; тёмные частично видимые кузова."
+        },
+        {
+          "annotation_object_id": "co-white-car-at-red-light",
+          "description_ru": "Белый/светлый автомобиль впереди в проезжей части под красным сигналом.",
+          "visible_world_state": "moving_or_waiting_for_signal_uncertain",
+          "approx_presence_span_seconds": [
+            9,
+            14
+          ],
+          "reference_seconds": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "visual_confidence": "medium",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Сигнал красный ясно виден. Автомобиль замедляется/может ожидать, однако sparse frames с камерой не дают надёжную длительность остановки. Не использовать как нарушение парковки или точный stationary/moving negative."
+        },
+        {
+          "annotation_object_id": "co-moving-dark-van",
+          "description_ru": "Тёмный фургон проезжает из левого переднего плана к светофору.",
+          "visible_world_state": "moving",
+          "approx_presence_span_seconds": [
+            12.6,
+            14.6
+          ],
+          "reference_seconds": [
+            13,
+            14
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "clearly_moving_intervals_seconds": [
+            [
+              13,
+              14
+            ]
+          ]
+        },
+        {
+          "annotation_object_id": "co-moving-cyclist",
+          "description_ru": "Велосипедист с жёлтым/оранжевым рюкзаком движется по дороге после поворота камеры.",
+          "visible_world_state": "moving_non_vehicle_target",
+          "approx_presence_span_seconds": [
+            9.8,
+            13.5
+          ],
+          "reference_seconds": [
+            10,
+            10.5,
+            11,
+            11.5,
+            12,
+            13
+          ],
+          "visual_confidence": "high",
+          "interval_boundary_uncertainty_seconds": 1.0,
+          "continuity_certified": false,
+          "notes_ru": "Контекстный нетаргет для набора классов car/motorcycle/bus/truck; не автомобиль и не positive нарушения."
+        }
+      ],
+      "traffic_controls": [
+        {
+          "kind": "red_traffic_light",
+          "visible_interval_approx_seconds": [
+            9,
+            14.5
+          ],
+          "visual_confidence": "high",
+          "legal_label": "none",
+          "note_ru": "Фиксация сигнала и очереди — контекст, а не правовое заключение. Ожидание организованного движения нельзя автоматически назвать незаконной стоянкой."
+        }
+      ],
+      "expected_technical_checks": [
+        "Whole-file fixed-camera analysis should warn or withhold confident stationary conclusions during camera motion.",
+        "The followed black car is a moving hard negative during the pan, even if its image centre stays almost fixed.",
+        "Do not bridge a stationary timer across the large camera pan/fades.",
+        "Preserve uncertainty around traffic-light waiting; no parking-offence label.",
+        "Nighttime detections and partly hidden parked cars remain visually uncertain."
+      ],
+      "visual_artifacts": [
+        "data/outputs/robustness-20261127/visual/cologne_night_sheet_1.jpg",
+        "data/outputs/robustness-20261127/visual/cologne_night_pan.jpg",
+        "data/outputs/robustness-20261127/visual/cologne_night_late.jpg"
+      ],
+      "source_sha256": "f15a2299b70fe4f43b87e411ccc05641d34e4dd74139c3247acf61f630e3b3c0",
+      "source_size_bytes": 3827853
+    }
+  ]
+}

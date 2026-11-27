@@ -1,0 +1,43 @@
+{
+  "runs": 4,
+  "completed": 4,
+  "wall_seconds": 733.1,
+  "processed_frames": 6051,
+  "runtime_changed": false,
+  "tests_passed": 104,
+  "strict_same_vehicle_return_verified": false,
+  "attempts": [
+    {
+      "phase": "baseline-bmc",
+      "sample": "bmc001_replacement",
+      "raw_events": 85,
+      "final_events": 80,
+      "wall_seconds": 366.08,
+      "source_sha256": "5f22213c19a83a58a021bdb54519468b7a7c6f51adfc4326ab0b939a165e7e53"
+    },
+    {
+      "phase": "baseline-meva-replacement",
+      "sample": "meva_g340_replacement",
+      "raw_events": 8,
+      "final_events": 8,
+      "wall_seconds": 106.04,
+      "source_sha256": "574f7465467541f29f1822b344480260716acd03b167a4951b27a5b6d373b320"
+    },
+    {
+      "phase": "diagnostic-meva-crop",
+      "sample": "meva_g340_replacement_crop",
+      "raw_events": 17,
+      "final_events": 17,
+      "wall_seconds": 60.8,
+      "source_sha256": "81d9e5b09de2c453918d3ebcb64d0f0fd2f130b561af531966d23e7108c597f0"
+    },
+    {
+      "phase": "return-candidate-composite",
+      "sample": "meva_silver_return_candidate",
+      "raw_events": 45,
+      "final_events": 44,
+      "wall_seconds": 200.18,
+      "source_sha256": "cf04ea008749c20acd8f391fb00fd044607801b635b554f97c6c389d44e0bfc3"
+    }
+  ]
+}

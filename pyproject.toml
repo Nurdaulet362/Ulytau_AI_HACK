@@ -1,0 +1,14 @@
+[project]
+name = "yellow-line-guard"
+version = "0.1.0"
+description = "Local video review prototype for stationary vehicles in configured zones"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.165.0", "uvicorn==0.54.0", "python-multipart==0.0.34",
+  "rfdetr==1.12.1", "supervision==0.32.3", "trackers==2.6.0",
+  "opencv-python==5.1.0.95", "imageio-ffmpeg==0.8.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

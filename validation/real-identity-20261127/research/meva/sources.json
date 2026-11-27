@@ -1,0 +1,168 @@
+{
+  "retrieved_date": "2026-11-27",
+  "dataset": "MEVA KF1",
+  "publisher": "Kitware Inc. and IARPA",
+  "official_page": "https://mevadata.org/",
+  "official_download_readme": "https://mevadata.org/resources/README-meva-kf1-data.html",
+  "license": "CC BY 4.0",
+  "license_url": "https://mevadata.org/resources/MEVA-data-license.txt",
+  "license_file": "LICENSE-MEVA-dataset.txt",
+  "collection_context": "Real actors and vehicles; dataset includes scripted and nonscripted activity. Not ordinary unprompted municipal surveillance.",
+  "inspection": "Contact sheets and manual geometric summaries only; no AI inference performed by this research task.",
+  "sources": [
+    {
+      "file": "2018-03-12.10-40-01.10-45-01.school.G328.r13.avi",
+      "source_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-12/10/2018-03-12.10-40-01.10-45-01.school.G328.r13.avi",
+      "sha256": "aa62d81b869df5fd1671dcb043e282463f90839881180b860fde5bd06d22c387",
+      "bytes": 140454178,
+      "width": 1920,
+      "height": 1072,
+      "fps": 30.0,
+      "frame_count": 9001,
+      "duration_seconds": 300.03333333333336,
+      "format_note": "Official MEVA r13 ground-camera transcode; original five-minute sequence, no edits by this project.",
+      "annotations": [
+        {
+          "file": "kitware-meva-training-2018-03-12.10-40-01.10-45-01.school.G328.activities.yml",
+          "sha256": "04ae3fe163436e9d957c5caf8628a0c95da2302b033079a8206a3df842b208ed",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-12/10/2018-03-12.10-40-01.10-45-01.school.G328.activities.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        }
+      ]
+    },
+    {
+      "file": "2018-03-13.17-30-05.17-35-05.bus.G340.r13.avi",
+      "source_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-13/17/2018-03-13.17-30-05.17-35-05.bus.G340.r13.avi",
+      "sha256": "1de831d7528a1660db5334eef3f4d1d13a22100469fdcaa24512fbebd5679c5f",
+      "bytes": 142995850,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frame_count": 9006,
+      "duration_seconds": 300.2,
+      "format_note": "Official MEVA r13 ground-camera transcode; original five-minute sequence, no edits by this project.",
+      "annotations": [
+        {
+          "file": "kitware-meva-training-2018-03-13.17-30-05.17-35-05.bus.G340.activities.yml",
+          "sha256": "4f4ffbae1572b1b98bb48a35db083b2ce4168878ea738b16478a55642861be30",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-13/17/2018-03-13.17-30-05.17-35-05.bus.G340.activities.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        }
+      ]
+    },
+    {
+      "file": "2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+      "source_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+      "sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311",
+      "bytes": 135565674,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frame_count": 9006,
+      "duration_seconds": 300.2,
+      "format_note": "Official MEVA r13 ground-camera transcode; original five-minute sequence, no edits by this project.",
+      "annotations": [
+        {
+          "file": "g340-metadata/2018-03-15.15-00-04.15-05-04.bus.G340.activities.yml",
+          "sha256": "56dab969e826a84f48f57f7337aaedfeba8e4b15dcdc943a8820937db39aec04",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.activities.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        },
+        {
+          "file": "g340-metadata/2018-03-15.15-00-04.15-05-04.bus.G340.geom.yml",
+          "sha256": "2df8cb20d9bd6a261ab1a0f453b209cffc0bf10fce40187434572beb2fb5e8f4",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.geom.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        }
+      ]
+    },
+    {
+      "file": "2018-03-07.17-00-00.17-05-00.bus.G340.r13.avi",
+      "source_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-00-00.17-05-00.bus.G340.r13.avi",
+      "sha256": "3623d95cac597ebc0eb15632a4b8fb257607202b76c4d80ed90cefe234f60383",
+      "bytes": 141840044,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frame_count": 9000,
+      "duration_seconds": 300.0,
+      "format_note": "Official MEVA r13 ground-camera transcode; original five-minute sequence, no edits by this project.",
+      "annotations": [
+        {
+          "file": "g340-training-metadata/2018-03-07.17-00-00.17-05-00.bus.G340.activities.yml",
+          "sha256": "2cd752e35b26172dc851376df06b84a9a811872bcfc7db482999bd4e3845d8b8",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-07/17/2018-03-07.17-00-00.17-05-00.bus.G340.activities.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        },
+        {
+          "file": "g340-training-metadata/2018-03-07.17-00-00.17-05-00.bus.G340.geom.yml",
+          "sha256": "83f0a45358c65e6fa81f80e3238be9e7754d067583539b35ccec3bb502beab5b",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-07/17/2018-03-07.17-00-00.17-05-00.bus.G340.geom.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        }
+      ]
+    },
+    {
+      "file": "2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+      "source_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+      "sha256": "f070e3bcfd10b7eb54e7f6b1fd13cf607bbcc4a42b9d6be4489796e117630299",
+      "bytes": 135150592,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frame_count": 9006,
+      "duration_seconds": 300.2,
+      "format_note": "Official MEVA r13 ground-camera transcode; original five-minute sequence, no edits by this project.",
+      "annotations": [
+        {
+          "file": "g340-training-metadata/2018-03-15.15-05-04.15-10-04.bus.G340.activities.yml",
+          "sha256": "465e0a3460e5eb13d77269c976054408fa6765f8eaa5fe4610d0f7d6a083c5f2",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-05-04.15-10-04.bus.G340.activities.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        },
+        {
+          "file": "g340-training-metadata/2018-03-15.15-05-04.15-10-04.bus.G340.geom.yml",
+          "sha256": "7ce29efd23c80fade4615ff6cbda39afc248f531637b415abb4c7f063a33feb7",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-05-04.15-10-04.bus.G340.geom.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        }
+      ]
+    },
+    {
+      "file": "2018-03-15.15-30-04.15-35-04.bus.G340.r13.avi",
+      "source_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-30-04.15-35-04.bus.G340.r13.avi",
+      "sha256": "651ff3e33f8d66a628ae39b8f3487a001a59fbd457f8b406c7b4e4d8a697eaba",
+      "bytes": 132323892,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "frame_count": 9007,
+      "duration_seconds": 300.23333333333335,
+      "format_note": "Official MEVA r13 ground-camera transcode; original five-minute sequence, no edits by this project.",
+      "annotations": [
+        {
+          "file": "g340-training-metadata/2018-03-15.15-30-04.15-35-04.bus.G340.activities.yml",
+          "sha256": "933bf85490b73154a0243694d4d4a8af84f3004d6712158f02b5faeffb8ca935",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-30-04.15-35-04.bus.G340.activities.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        },
+        {
+          "file": "g340-training-metadata/2018-03-15.15-30-04.15-35-04.bus.G340.geom.yml",
+          "sha256": "a745d70ef319c4eb53d4f7260ec25aa6890a22c6c455f1bfc9b97aae60c7e689",
+          "repository_path": "annotation/DIVA-phase-2/MEVA/kitware-meva-training/2018-03-15/15/2018-03-15.15-30-04.15-35-04.bus.G340.geom.yml",
+          "download_ref": "master",
+          "repository_commit_observed": "421841a75577b697c314e952e585aecbb1b99e17"
+        }
+      ]
+    }
+  ]
+}

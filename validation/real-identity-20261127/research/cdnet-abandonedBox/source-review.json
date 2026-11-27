@@ -1,0 +1,20 @@
+{
+  "name": "abandonedBox",
+  "checked_date": "2026-11-27",
+  "source_url": "https://changedetection.vitalab.usherbrooke.ca/dataset2014/",
+  "download_url": "https://changedetection.vitalab.usherbrooke.ca/static/dataset/intermittentObjectMotion/abandonedBox.zip",
+  "dataset_description_url": "https://changedetection.vitalab.usherbrooke.ca/datasetOverview/",
+  "archive_sha256": "e2253e16bf8813655899be22dbabd32e82cac3f0908dce7c42775911de6c2553",
+  "archive_bytes": 129460008,
+  "original_input_frame_count": 4500,
+  "original_fps": null,
+  "seconds_verified": false,
+  "metadata_files": [
+    "abandonedBox/temporalROI.txt"
+  ],
+  "decision": "not_verified_for_departure_and_return",
+  "visual_observation": "Overview sampling of frames 1..4500 shows a fixed urban intersection and successive different vehicles stopping at a traffic signal. No visually supported same-vehicle return was established. This is a candidate rejection, not an exhaustive identity annotation.",
+  "timing_limitation": "No original FPS/timestamps are provided in the downloaded archive; no seconds were invented and no video was reconstructed.",
+  "usage": "Official site invites academic and industry researchers to benchmark and asks users to acknowledge changedetection.net and cite the CDnet overview paper. No explicit standard license or unrestricted redistribution grant was found on inspected official pages or in this archive.",
+  "evidence": "overview-frames.jpg contains selected, ordered, unmodified source frames resized only by original dimensions plus frame labels; it is a review sheet, not a test recording."
+}

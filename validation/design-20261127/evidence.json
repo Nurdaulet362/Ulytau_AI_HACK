@@ -1,0 +1,53 @@
+{
+  "contract": "CONTRACT.md — provided ChatGPT screenshot, neutral near-black layout, small bright violet accents, real existing workflows and jobs only.",
+  "targetViewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard polygon3points/close enablesanalysis; visiblevioletfocus; mobile openfocus sidebar-close, Escape returns sidebar-toggle and releasesinert; skiplink reachesmain-panel inempty. Primary white/purple5.01:1, hover4.67:1, quiettext/panel5.44:1. Reduced-motion CSS disablestransitions/animation; user preference wasnotchanged."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Verified actual CSS innerWidth/innerHeight1440x900 and390x844 after compensating existing browser1.4scale. No horizontal overflow onempty/upload/result/partial/error. Preview/SVG rectanglesmatch; mobilemodalwidth357.997within390."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Real sample andactualMP4 upload showed preparationstatus, disablednewanalysis/upload/example; thenrealpreview appeared."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Newanalysis resetscurrentdraft andURL, retainsrealrecentjoblinks; centeredupload/examples andfixedfooter render atbothsizes."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Invalidjob URL visiblyshows specificnotice plusworkingwelcomescreen, nooverflow."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "ExistingLjubljana job displays0.4sevaluated/15.9sexcluded and explicit limited-coveragezero wording, warningvisible at390."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "ExistingSlovenia job restores2realcards withoutinference, filterswork, clipdialogshows4rawsegments, parameterchange showsstalewarning andrestoreclearsit."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "No newpermission/account/networksharing UI. Standardfilepicker tested againstlocalproject sample; uploadstays on127.0.0.1."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop-render.json",
+      "observation": "ActualbrowserDOMbounds and screenshotinspection: neutralsidebar, centeredpurpleupload, workspacevideo+inspector, keyboardpolygon."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-render.json",
+      "observation": "ActualbrowserDOM and screenshotinspection: mobilewelcomescreen, offcanvasdrawer, equalvideo/overlaybounds, realcards/dialog, partial/errorstates."
+    }
+  ]
+}

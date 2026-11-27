@@ -1,0 +1,28 @@
+{
+  "source_url": "https://github.com/intel-iot-devkit/sample-videos",
+  "commit": "57978890822836f2b4743852f04f62fc511757e4",
+  "license": "CC BY 4.0 repository media license",
+  "license_url": "https://github.com/intel-iot-devkit/sample-videos/blob/57978890822836f2b4743852f04f62fc511757e4/LICENSE",
+  "review": "car-detection (30.16s, 12.5fps container) and person-bicycle-car-detection (53.92s, 12fps container) are fixed-camera parking-area passages. Sampled frames show cars moving through and leaving in short intervals, not two >=5-second stops. Useful candidate negatives, but not evidence for the requested positive return scenario.",
+  "decision": "reject_for_positive_return_test",
+  "evidence": [
+    "car-detection.mp4.overview.jpg",
+    "person-bicycle-car-detection.mp4.overview.jpg"
+  ],
+  "reviewed_date": "2026-11-27",
+  "review_method": "Manual visual inspection of regularly sampled contact sheets; no model inference, no synthetic frame rearrangement.",
+  "downloads": [
+    {
+      "file": "data/candidate-videos/intel-samples/car-detection.mp4",
+      "bytes": 2811553,
+      "sha256": "d31e0ebf194cc16e50eea784e7c3b0b1bb7976a4fb9b3fec26cb92a6704cca34",
+      "container_probe": "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/candidate-videos/intel-samples/car-detection.mp4':\n  Metadata:\n    major_brand     : mp42\n    minor_version   : 0\n    compatible_brands: mp42mp41\n    creation_time   : 2018-04-19T22:46:00.000000Z\n  Duration: 00:00:30.16, start: 0.000000, bitrate: 745 kb/s\n  Stream #0:0[0x1](eng): Video: h264 (Baseline) (avc1 / 0x31637661), yuv420p(tv, smpte170m, progressive), 768x432, 614 kb/s, 12.50 fps, 12.50 tbr, 25k tbn (default)\n    Metadata:\n      creation_time   : 2018-04-19T22:46:00.000000Z\n      handler_name    : ?Mainconcept Video Media Handler\n      encoder         : AVC Coding\n  Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 125 kb/s (default)\n    Metadata:\n      creation_time   : 2018-04-19T22:46:00.000000Z\n      handler_name    : #Mainconcept MP4 Sound Media Handler\nAt least one output file must be specified\n"
+    },
+    {
+      "file": "data/candidate-videos/intel-samples/person-bicycle-car-detection.mp4",
+      "bytes": 6031199,
+      "sha256": "452b11b7e0efbd019f1d9570d0c790e90416ad4ad29eec6003872d08443140ef",
+      "container_probe": "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'data/candidate-videos/intel-samples/person-bicycle-car-detection.mp4':\n  Metadata:\n    major_brand     : mp42\n    minor_version   : 0\n    compatible_brands: mp42mp41\n    creation_time   : 2018-05-07T23:16:25.000000Z\n  Duration: 00:00:53.92, start: 0.000000, bitrate: 894 kb/s\n  Stream #0:0[0x1](eng): Video: h264 (Baseline) (avc1 / 0x31637661), yuv420p(tv, smpte170m, progressive), 768x432, 765 kb/s, 12 fps, 12 tbr, 24k tbn (default)\n    Metadata:\n      creation_time   : 2018-05-07T23:16:25.000000Z\n      handler_name    : ?Mainconcept Video Media Handler\n      encoder         : AVC Coding\n  Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 125 kb/s (default)\n    Metadata:\n      creation_time   : 2018-05-07T23:16:25.000000Z\n      handler_name    : #Mainconcept MP4 Sound Media Handler\nAt least one output file must be specified\n"
+    }
+  ]
+}

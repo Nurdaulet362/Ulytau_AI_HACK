@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "study": "real-identity-20261127",
+  "annotations_origin": "AI-agent visual review BEFORE inference, no independent human labels",
+  "settings": {
+    "dwell_seconds": 5,
+    "motion_threshold": 0.025,
+    "sample_fps": 5,
+    "detector_confidence": 0.4,
+    "device": "cpu"
+  },
+  "run_budget": {
+    "initial_full_runs": 4,
+    "repair_full_runs_max": 4,
+    "note": "Each attempt immutable; no reruns to select a good seed."
+  },
+  "samples": [
+    {
+      "id": "meva_silver_return_candidate",
+      "file": "data/samples/real-identity/meva_silver_return_candidate_composite.mp4",
+      "sha256": "cf04ea008749c20acd8f391fb00fd044607801b635b554f97c6c389d44e0bfc3",
+      "polygon": [
+        [
+          0.03749999999999998,
+          0.14765625000000002
+        ],
+        [
+          0.5999999999999999,
+          0.14765625000000002
+        ],
+        [
+          0.5999999999999999,
+          0.50625
+        ],
+        [
+          0.03749999999999998,
+          0.50625
+        ]
+      ],
+      "source": {
+        "page": "https://mevadata.org/",
+        "download_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "original_file": "data/candidate-videos/meva/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "original_sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311",
+        "additional_originals": [
+          {
+            "file": "data/candidate-videos/meva/2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+            "sha256": "f070e3bcfd10b7eb54e7f6b1fd13cf607bbcc4a42b9d6be4489796e117630299",
+            "download_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi"
+          }
+        ],
+        "native_container_fps": 30,
+        "clip_start_seconds": 0,
+        "clip_end_seconds": 360.2,
+        "continuous": false,
+        "clock_note": "Часы на странице — шкала составного входа. В покадровых часах AVI (индекс кадра/30): до165.233333с прибавить134.966667с для первого файла; от165.233333с вычесть165.233333с для второго. Это не точные часы реальной съёмки.",
+        "transform": "EXPLICIT COMPOSITE: first source135..300.2s followed by second source0..195s; retain all source frames at boundary, no guessed removal of0.2s overlap. Fixed crop x384,y0,512x256, no upscale or speed change. Measured seam at165.233333 input seconds has unknown exact wallclock continuity; this is NOT an uninterrupted original. Each stop/departure remains an unmodified continuous source excerpt.",
+        "seam_seconds": 165.23333333333332,
+        "seam_uncertainty": "No exact decoded-frame overlap; source filenames nominally300s apart but both containers300.2s. Official camera alignment precision±1s. Do not infer exact physical interval from composite clock.",
+        "usage": "CC BY4.0, Kitware Inc. and IARPA; Corona et al., MEVA, WACV2021. Real filmed partly scripted activity.",
+        "license_url": "https://mevadata.org/resources/MEVA-data-license.txt",
+        "frame_selection": {
+          "first_zero_based_frames_inclusive": [
+            4049,
+            9005
+          ],
+          "first_frames": 4957,
+          "second_zero_based_frames_inclusive": [
+            0,
+            5848
+          ],
+          "second_frames": 5849,
+          "output_frames": 10806,
+          "output_duration_seconds": 360.2,
+          "pts_note": "Native AVI first PTS1/30s. ffmpeg trim=start=135 selects frame4049 atPTS135; end=195 is exclusive. Mapping measured before inference, no guessed frame deletion."
+        }
+      },
+      "scenarios": [
+        {
+          "id": "silver_lookalike_return",
+          "kind": "return_candidate_identity_unverified",
+          "expected_relation": "must_not_link",
+          "target_a": {
+            "description": "Silver crossover first stop; original15:00 clip151..160s",
+            "stationary_window_seconds": [
+              16,
+              25
+            ],
+            "bbox_approx_pixels": [
+              143,
+              63,
+              217,
+              104
+            ]
+          },
+          "departure_window_seconds": [
+            26,
+            31
+          ],
+          "vacancy_check_seconds": [
+            35,
+            40,
+            160,
+            295,
+            325
+          ],
+          "arrival_window_seconds": [
+            328,
+            334
+          ],
+          "target_b": {
+            "description": "Visually matching silver crossover, original15:05 clip169..181s; same physical identity not proven",
+            "stationary_window_seconds": [
+              334.2,
+              346.2
+            ],
+            "bbox_approx_pixels": [
+              143,
+              63,
+              217,
+              104
+            ]
+          },
+          "must_have_qualified_events_for_both": true,
+          "annotation_basis": "Independent source review confirms same visible body/colour/window/wheel appearance, but off-camera interval and unreadable plate prevent strict physical identity label. Both stops are separate regardless of whether same vehicle returned or lookalike replacement.",
+          "limit": "This is not a confirmed same-car return or continuous original. Original observed departures mandate separation; only conditional repeated-stop claim allowed."
+        }
+      ]
+    }
+  ],
+  "purpose": "Explicit composed-source lookalike return candidate; identity unverified. Fourth real model run; not a strict same-car-return pass."
+}

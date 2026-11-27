@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-11-27T06:16:49.809921+00:00",
+  "phase": "baseline-meva-replacement",
+  "model_result_reviewed": false,
+  "frozen_plan_preserved": true,
+  "valid_scenario": "meva_same_area_different_cars",
+  "withdrawn_scenario": "meva_dark_car_second_stop",
+  "reason": "Dense original frames194..210 reveal two distinct cars: burgundy sedan leaves left at197..199 while dark SUV arrives from left at200..203. They are not the same car. Earlier sparse contact sheet inferred a turn incorrectly. The auxiliary repeated-stop hypothesis is invalid and will not be scored as a return.",
+  "reviewed_by": [
+    "event_research independent source review",
+    "root source frames194..210"
+  ],
+  "source_evidence": "data/candidate-videos/meva/dark-transition-194-210.jpg",
+  "timing": "Correction made during inference after source-only review; parameters and frozen plan unmodified; report results not inspected."
+}

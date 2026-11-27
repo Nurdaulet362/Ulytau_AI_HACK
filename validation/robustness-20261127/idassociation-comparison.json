@@ -1,0 +1,840 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-11-27",
+  "baseline_phase": "after",
+  "new_phase": "after-idassociation",
+  "baseline_was_frozen": true,
+  "baseline_code_directory": "data/outputs/robustness-20261127/pre-idassociation-code/ylg",
+  "plan_path": "validation/robustness-20261127/idassociation-plan.json",
+  "plan_sha256": "3b55b9d5b968809fdf4249cba9acfaf088ed12b399aec313c6ada6d8add1dd73",
+  "new_model_inference_attempt_count": 3,
+  "new_completed_attempt_count": 3,
+  "new_failed_attempt_count": 0,
+  "new_processed_frames_total": 691,
+  "new_decoded_frames_total": 3431,
+  "old_wall_seconds_total": 136.9,
+  "new_wall_seconds_total": 165.26,
+  "semantic_raw_event_comparison_excludes": [
+    "thumbnail_path",
+    "clip_* (generated evidence assets; new raw-events are saved before group clips are created)"
+  ],
+  "runs": [
+    {
+      "sample_id": "slovenia_road",
+      "new_attempt_status": "completed",
+      "is_new_model_inference": true,
+      "same_input_model_and_observation_checks": {
+        "source_sha256_equal": true,
+        "full_model_metadata_equal": true,
+        "model_weights_sha256_equal": true,
+        "configuration_equal": true,
+        "observations_bytes_identical": true,
+        "all_observation_rows_equal": true,
+        "all_raw_track_rows_equal": true,
+        "camera_quality_equal": true,
+        "raw_event_semantics_equal": true,
+        "closed_observations_equal": true,
+        "processed_frames_equal": true,
+        "decoded_frames_equal": true
+      },
+      "source_sha256": "a022c1adc52d5693704fd695bf4c66c3b4571229409dc5eaedd3cac3046764b6",
+      "model": {
+        "name": "RF-DETR Nano",
+        "package": "rfdetr",
+        "version": "1.12.1",
+        "device": "cpu",
+        "classes": {
+          "3": "car",
+          "4": "motorcycle",
+          "6": "bus",
+          "8": "truck"
+        },
+        "weights": "rf-detr-nano.pth",
+        "source": "https://github.com/roboflow/rf-detr",
+        "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+      },
+      "config": {
+        "polygon": [
+          [
+            0,
+            0.47
+          ],
+          [
+            0.76,
+            0.45
+          ],
+          [
+            0.86,
+            0.95
+          ],
+          [
+            0,
+            0.95
+          ]
+        ],
+        "dwell_seconds": 5.0,
+        "motion_threshold": 0.025,
+        "sample_fps": 5.0,
+        "detector_confidence": 0.4,
+        "lost_grace_seconds": 1.0,
+        "device": "cpu"
+      },
+      "old_analysis_version": "0.2.0",
+      "new_analysis_version": "0.3.0",
+      "code_fingerprints": {
+        "old_report": {
+          "pipeline.py": "a118238ab6079ef3026653bb21004238ece1636d3cfaf47f905db8a7b2bab7eb",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882"
+        },
+        "new_report": {
+          "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+          "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7"
+        },
+        "new_attempt_at_start": {
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+          "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+          "api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+          "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0"
+        }
+      },
+      "counts": {
+        "old_events": 8,
+        "new_raw_events": 8,
+        "new_associated_groups": 2,
+        "processed_frames": 531,
+        "decoded_frames": 2651,
+        "observation_rows": 531
+      },
+      "timing": {
+        "old_wall_seconds": 100.87,
+        "new_wall_seconds": 126.88,
+        "wall_delta_seconds": 26.01,
+        "old_processing_seconds": 100.82,
+        "new_processing_seconds": 126.82,
+        "comparison_is_single_run_not_performance_benchmark": true
+      },
+      "duration_seconds": 106.04,
+      "quality": {
+        "status": "limited",
+        "issues": [
+          {
+            "code": "background_unverifiable",
+            "message": "Не удалось надёжно сопоставить фон с опорным кадром: участок не оценивался.",
+            "start_seconds": 45.2,
+            "end_seconds": 45.4
+          }
+        ],
+        "evaluated_seconds": 105.84,
+        "excluded_seconds": 0.2,
+        "reference_seconds": 0.0,
+        "zone_invalid_after_camera_move": false,
+        "sampling_fps": 5.0,
+        "displacement_limit": 0.02,
+        "step_limit": 0.004,
+        "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+      },
+      "groups": [
+        {
+          "id": "event-0001",
+          "start_seconds": 0.2,
+          "end_seconds": 99.0,
+          "duration_seconds": 98.8,
+          "observed_stationary_seconds": 86.0,
+          "raw_track_ids": [
+            0,
+            3,
+            14,
+            18
+          ],
+          "segments": [
+            {
+              "id": "event-0001",
+              "track_id": 0,
+              "start_seconds": 0.2,
+              "end_seconds": 5.4,
+              "observed_stationary_seconds": 5.2,
+              "has_observation_gaps": true,
+              "closed_reason": "motion_resumed"
+            },
+            {
+              "id": "event-0003",
+              "track_id": 3,
+              "start_seconds": 6.4,
+              "end_seconds": 44.4,
+              "observed_stationary_seconds": 37.2,
+              "has_observation_gaps": true,
+              "closed_reason": "motion_resumed"
+            },
+            {
+              "id": "event-0006",
+              "track_id": 14,
+              "start_seconds": 53.8,
+              "end_seconds": 90.4,
+              "observed_stationary_seconds": 36.6,
+              "has_observation_gaps": false,
+              "closed_reason": "motion_resumed"
+            },
+            {
+              "id": "event-0008",
+              "track_id": 18,
+              "start_seconds": 91.2,
+              "end_seconds": 99.0,
+              "observed_stationary_seconds": 7.0,
+              "has_observation_gaps": true,
+              "closed_reason": "motion_resumed"
+            }
+          ],
+          "observation_gaps": [
+            {
+              "start_seconds": 5.4,
+              "end_seconds": 6.4
+            },
+            {
+              "start_seconds": 44.4,
+              "end_seconds": 53.8
+            },
+            {
+              "start_seconds": 90.4,
+              "end_seconds": 91.2
+            }
+          ],
+          "association": {
+            "method": "fixed_camera_appearance_v1",
+            "status": "appearance_supported",
+            "links": [
+              {
+                "anchor_event_id": "event-0001",
+                "from_event_id": "event-0001",
+                "to_event_id": "event-0003",
+                "accepted": true,
+                "reason": "appearance_bridge",
+                "visible_bridge_frames": 7,
+                "occluded_bridge_frames": 3,
+                "longest_occluded_seconds": 0.6,
+                "endpoint_matching_tiles": 11
+              },
+              {
+                "anchor_event_id": "event-0001",
+                "from_event_id": "event-0003",
+                "to_event_id": "event-0006",
+                "accepted": true,
+                "reason": "appearance_bridge",
+                "visible_bridge_frames": 32,
+                "occluded_bridge_frames": 20,
+                "longest_occluded_seconds": 1.8,
+                "endpoint_matching_tiles": 12
+              },
+              {
+                "anchor_event_id": "event-0001",
+                "from_event_id": "event-0006",
+                "to_event_id": "event-0008",
+                "accepted": true,
+                "reason": "appearance_bridge",
+                "visible_bridge_frames": 7,
+                "occluded_bridge_frames": 2,
+                "longest_occluded_seconds": 0.4,
+                "endpoint_matching_tiles": 10
+              }
+            ]
+          },
+          "span_seconds_not_continuous_observation": 98.8,
+          "uncredited_within_span_seconds": 12.8,
+          "segment_observed_seconds_sum_verified": true
+        },
+        {
+          "id": "event-0002",
+          "start_seconds": 0.2,
+          "end_seconds": 93.8,
+          "duration_seconds": 93.6,
+          "observed_stationary_seconds": 81.0,
+          "raw_track_ids": [
+            0,
+            1,
+            5,
+            15
+          ],
+          "segments": [
+            {
+              "id": "event-0002",
+              "track_id": 1,
+              "start_seconds": 0.2,
+              "end_seconds": 5.6,
+              "observed_stationary_seconds": 5.4,
+              "has_observation_gaps": false,
+              "closed_reason": "motion_resumed"
+            },
+            {
+              "id": "event-0004",
+              "track_id": 0,
+              "start_seconds": 7.0,
+              "end_seconds": 37.2,
+              "observed_stationary_seconds": 30.2,
+              "has_observation_gaps": false,
+              "closed_reason": "motion_resumed"
+            },
+            {
+              "id": "event-0005",
+              "track_id": 5,
+              "start_seconds": 38.2,
+              "end_seconds": 44.6,
+              "observed_stationary_seconds": 6.4,
+              "has_observation_gaps": false,
+              "closed_reason": "motion_resumed"
+            },
+            {
+              "id": "event-0007",
+              "track_id": 15,
+              "start_seconds": 54.0,
+              "end_seconds": 93.8,
+              "observed_stationary_seconds": 39.0,
+              "has_observation_gaps": true,
+              "closed_reason": "motion_resumed"
+            }
+          ],
+          "observation_gaps": [
+            {
+              "start_seconds": 5.6,
+              "end_seconds": 7.0
+            },
+            {
+              "start_seconds": 37.2,
+              "end_seconds": 38.2
+            },
+            {
+              "start_seconds": 44.6,
+              "end_seconds": 54.0
+            }
+          ],
+          "association": {
+            "method": "fixed_camera_appearance_v1",
+            "status": "appearance_supported",
+            "links": [
+              {
+                "anchor_event_id": "event-0002",
+                "from_event_id": "event-0002",
+                "to_event_id": "event-0004",
+                "accepted": true,
+                "reason": "appearance_bridge",
+                "visible_bridge_frames": 8,
+                "occluded_bridge_frames": 4,
+                "longest_occluded_seconds": 0.8,
+                "endpoint_matching_tiles": 12
+              },
+              {
+                "anchor_event_id": "event-0002",
+                "from_event_id": "event-0004",
+                "to_event_id": "event-0005",
+                "accepted": true,
+                "reason": "appearance_bridge",
+                "visible_bridge_frames": 6,
+                "occluded_bridge_frames": 4,
+                "longest_occluded_seconds": 0.8,
+                "endpoint_matching_tiles": 12
+              },
+              {
+                "anchor_event_id": "event-0002",
+                "from_event_id": "event-0005",
+                "to_event_id": "event-0007",
+                "accepted": true,
+                "reason": "appearance_bridge",
+                "visible_bridge_frames": 31,
+                "occluded_bridge_frames": 21,
+                "longest_occluded_seconds": 1.8,
+                "endpoint_matching_tiles": 12
+              }
+            ]
+          },
+          "span_seconds_not_continuous_observation": 93.6,
+          "uncredited_within_span_seconds": 12.6,
+          "segment_observed_seconds_sum_verified": true
+        }
+      ],
+      "artifacts": {
+        "report.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/slovenia_road/report.json",
+          "sha256": "7dd1487493d741e72fb7a999cb32b420b8cfb054758510b163cf84381a964480",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/slovenia_road/report.json"
+        },
+        "raw-events.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/slovenia_road/raw-events.json",
+          "sha256": "67b8d7b8fa6fcb451b2dad6e63e63480b1a2f6338224305a9868b7828a2c77b1",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/slovenia_road/raw-events.json"
+        },
+        "association.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/slovenia_road/association.json",
+          "sha256": "5041c499681f11920655cbeb303fb451ae58a84446548e1b3c4f8d7484a2cfbd",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/slovenia_road/association.json"
+        },
+        "observations.jsonl": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/slovenia_road/observations.jsonl",
+          "sha256": "54f9db7dff6362d2a78c23ddcef8f32d10e3cbc9867d6101cb16ed2fa9010038",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/slovenia_road/observations.jsonl"
+        },
+        "attempt.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/slovenia_road/attempt.json",
+          "sha256": "266e7db97f44d391313f2ed8b113dd2977da4e19d2a3f2e6848d04b5378309fc",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/slovenia_road/attempt.json"
+        }
+      },
+      "old_report_sha256": "2a445f462b9b242760898aa442d4a8bea39be74e739548c6773c0a093531e9b2",
+      "old_observations_sha256": "54f9db7dff6362d2a78c23ddcef8f32d10e3cbc9867d6101cb16ed2fa9010038",
+      "ui_import": {
+        "job_id": "7dd1487493d741e72fb7a999cb32b420",
+        "url": "/?job=7dd1487493d741e72fb7a999cb32b420",
+        "report_sha256": "7dd1487493d741e72fb7a999cb32b420b8cfb054758510b163cf84381a964480",
+        "is_new_inference": false,
+        "absolute_url": "http://127.0.0.1:8780/?job=7dd1487493d741e72fb7a999cb32b420"
+      }
+    },
+    {
+      "sample_id": "ljubljana_street",
+      "new_attempt_status": "completed",
+      "is_new_model_inference": true,
+      "same_input_model_and_observation_checks": {
+        "source_sha256_equal": true,
+        "full_model_metadata_equal": true,
+        "model_weights_sha256_equal": true,
+        "configuration_equal": true,
+        "observations_bytes_identical": true,
+        "all_observation_rows_equal": true,
+        "all_raw_track_rows_equal": true,
+        "camera_quality_equal": true,
+        "raw_event_semantics_equal": true,
+        "closed_observations_equal": true,
+        "processed_frames_equal": true,
+        "decoded_frames_equal": true
+      },
+      "source_sha256": "acfda42b65cd1ccd2d77049122add732b9416d99662b25096b1db84d3ef288d1",
+      "model": {
+        "name": "RF-DETR Nano",
+        "package": "rfdetr",
+        "version": "1.12.1",
+        "device": "cpu",
+        "classes": {
+          "3": "car",
+          "4": "motorcycle",
+          "6": "bus",
+          "8": "truck"
+        },
+        "weights": "rf-detr-nano.pth",
+        "source": "https://github.com/roboflow/rf-detr",
+        "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+      },
+      "config": {
+        "polygon": [
+          [
+            0.02,
+            0.42
+          ],
+          [
+            0.98,
+            0.42
+          ],
+          [
+            0.98,
+            0.98
+          ],
+          [
+            0.02,
+            0.98
+          ]
+        ],
+        "dwell_seconds": 5.0,
+        "motion_threshold": 0.025,
+        "sample_fps": 5.0,
+        "detector_confidence": 0.4,
+        "lost_grace_seconds": 1.0,
+        "device": "cpu"
+      },
+      "old_analysis_version": "0.2.0",
+      "new_analysis_version": "0.3.0",
+      "code_fingerprints": {
+        "old_report": {
+          "pipeline.py": "a118238ab6079ef3026653bb21004238ece1636d3cfaf47f905db8a7b2bab7eb",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882"
+        },
+        "new_report": {
+          "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+          "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7"
+        },
+        "new_attempt_at_start": {
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+          "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+          "api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+          "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0"
+        }
+      },
+      "counts": {
+        "old_events": 0,
+        "new_raw_events": 0,
+        "new_associated_groups": 0,
+        "processed_frames": 82,
+        "decoded_frames": 408,
+        "observation_rows": 82
+      },
+      "timing": {
+        "old_wall_seconds": 16.79,
+        "new_wall_seconds": 17.66,
+        "wall_delta_seconds": 0.87,
+        "old_processing_seconds": 16.78,
+        "new_processing_seconds": 17.63,
+        "comparison_is_single_run_not_performance_benchmark": true
+      },
+      "duration_seconds": 16.32,
+      "quality": {
+        "status": "limited",
+        "issues": [
+          {
+            "code": "low_visibility",
+            "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+            "start_seconds": 0.0,
+            "end_seconds": 0.4
+          },
+          {
+            "code": "camera_shake",
+            "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+            "start_seconds": 0.8,
+            "end_seconds": 1.6
+          },
+          {
+            "code": "camera_moved",
+            "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+            "start_seconds": 1.6,
+            "end_seconds": 16.32
+          }
+        ],
+        "evaluated_seconds": 0.4,
+        "excluded_seconds": 15.92,
+        "reference_seconds": 0.4,
+        "zone_invalid_after_camera_move": true,
+        "sampling_fps": 5.0,
+        "displacement_limit": 0.02,
+        "step_limit": 0.004,
+        "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+      },
+      "groups": [],
+      "artifacts": {
+        "report.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/ljubljana_street/report.json",
+          "sha256": "af14ab4c886442ad4f97d1d4d936acea7c375d0751b5f1992c4c62acbc782f7e",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/ljubljana_street/report.json"
+        },
+        "raw-events.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/ljubljana_street/raw-events.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/ljubljana_street/raw-events.json"
+        },
+        "association.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/ljubljana_street/association.json",
+          "sha256": "88ec44055d96b039ae9eb21eaf0ed13a502cb26ea1e48e8a1f7ce0cc6b405f4a",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/ljubljana_street/association.json"
+        },
+        "observations.jsonl": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/ljubljana_street/observations.jsonl",
+          "sha256": "5952d2cae70ec92f9b694827807148c477a6ba4c90d043933709352fc5b8e83a",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/ljubljana_street/observations.jsonl"
+        },
+        "attempt.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/ljubljana_street/attempt.json",
+          "sha256": "2dca1f851f3dcdcda48193961caaaf9cd532e6bfbd5825c69e0919a7906cd7f5",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/ljubljana_street/attempt.json"
+        }
+      },
+      "old_report_sha256": "23c602da84ad2bf0a375cdca5d9dfcbbae5d89966e5a557952497b538fdaa5f1",
+      "old_observations_sha256": "5952d2cae70ec92f9b694827807148c477a6ba4c90d043933709352fc5b8e83a",
+      "ui_import": {
+        "job_id": "af14ab4c886442ad4f97d1d4d936acea",
+        "url": "/?job=af14ab4c886442ad4f97d1d4d936acea",
+        "report_sha256": "af14ab4c886442ad4f97d1d4d936acea7c375d0751b5f1992c4c62acbc782f7e",
+        "is_new_inference": false,
+        "absolute_url": "http://127.0.0.1:8780/?job=af14ab4c886442ad4f97d1d4d936acea"
+      }
+    },
+    {
+      "sample_id": "cologne_night",
+      "new_attempt_status": "completed",
+      "is_new_model_inference": true,
+      "same_input_model_and_observation_checks": {
+        "source_sha256_equal": true,
+        "full_model_metadata_equal": true,
+        "model_weights_sha256_equal": true,
+        "configuration_equal": true,
+        "observations_bytes_identical": true,
+        "all_observation_rows_equal": true,
+        "all_raw_track_rows_equal": true,
+        "camera_quality_equal": true,
+        "raw_event_semantics_equal": true,
+        "closed_observations_equal": true,
+        "processed_frames_equal": true,
+        "decoded_frames_equal": true
+      },
+      "source_sha256": "f15a2299b70fe4f43b87e411ccc05641d34e4dd74139c3247acf61f630e3b3c0",
+      "model": {
+        "name": "RF-DETR Nano",
+        "package": "rfdetr",
+        "version": "1.12.1",
+        "device": "cpu",
+        "classes": {
+          "3": "car",
+          "4": "motorcycle",
+          "6": "bus",
+          "8": "truck"
+        },
+        "weights": "rf-detr-nano.pth",
+        "source": "https://github.com/roboflow/rf-detr",
+        "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+      },
+      "config": {
+        "polygon": [
+          [
+            0.02,
+            0.3
+          ],
+          [
+            0.98,
+            0.3
+          ],
+          [
+            0.98,
+            0.98
+          ],
+          [
+            0.02,
+            0.98
+          ]
+        ],
+        "dwell_seconds": 5.0,
+        "motion_threshold": 0.025,
+        "sample_fps": 5.0,
+        "detector_confidence": 0.4,
+        "lost_grace_seconds": 1.0,
+        "device": "cpu"
+      },
+      "old_analysis_version": "0.2.0",
+      "new_analysis_version": "0.3.0",
+      "code_fingerprints": {
+        "old_report": {
+          "pipeline.py": "a118238ab6079ef3026653bb21004238ece1636d3cfaf47f905db8a7b2bab7eb",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882"
+        },
+        "new_report": {
+          "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0",
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+          "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7"
+        },
+        "new_attempt_at_start": {
+          "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+          "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+          "api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+          "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7",
+          "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+          "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+          "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0"
+        }
+      },
+      "counts": {
+        "old_events": 0,
+        "new_raw_events": 0,
+        "new_associated_groups": 0,
+        "processed_frames": 78,
+        "decoded_frames": 372,
+        "observation_rows": 78
+      },
+      "timing": {
+        "old_wall_seconds": 19.24,
+        "new_wall_seconds": 20.72,
+        "wall_delta_seconds": 1.48,
+        "old_processing_seconds": 19.22,
+        "new_processing_seconds": 20.69,
+        "comparison_is_single_run_not_performance_benchmark": true
+      },
+      "duration_seconds": 15.5,
+      "quality": {
+        "status": "limited",
+        "issues": [
+          {
+            "code": "low_visibility",
+            "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+            "start_seconds": 0.0,
+            "end_seconds": 1.208
+          },
+          {
+            "code": "camera_shake",
+            "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+            "start_seconds": 3.208,
+            "end_seconds": 3.417
+          },
+          {
+            "code": "camera_moved",
+            "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+            "start_seconds": 3.417,
+            "end_seconds": 15.5
+          }
+        ],
+        "evaluated_seconds": 2.0,
+        "excluded_seconds": 13.5,
+        "reference_seconds": 1.208,
+        "zone_invalid_after_camera_move": true,
+        "sampling_fps": 5.0,
+        "displacement_limit": 0.02,
+        "step_limit": 0.004,
+        "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+      },
+      "groups": [],
+      "artifacts": {
+        "report.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/cologne_night/report.json",
+          "sha256": "f2a564eace2f4161bd5de62a05e23ce070c75faf0966e32d35a85cdcf3bbb1f8",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/cologne_night/report.json"
+        },
+        "raw-events.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/cologne_night/raw-events.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/cologne_night/raw-events.json"
+        },
+        "association.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/cologne_night/association.json",
+          "sha256": "88ec44055d96b039ae9eb21eaf0ed13a502cb26ea1e48e8a1f7ce0cc6b405f4a",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/cologne_night/association.json"
+        },
+        "observations.jsonl": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/cologne_night/observations.jsonl",
+          "sha256": "e2b1d6bae4b3e37e37a82d92225241cda759b9a0fba396c7470211b913ebbc05",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/cologne_night/observations.jsonl"
+        },
+        "attempt.json": {
+          "path": "data/outputs/robustness-20261127/after-idassociation/cologne_night/attempt.json",
+          "sha256": "494fb8b117f7b57e4462709fa3dca50e0faee0ddf23d37c712bfbc09b34db035",
+          "url": "http://127.0.0.1:8780/outputs/robustness-20261127/after-idassociation/cologne_night/attempt.json"
+        }
+      },
+      "old_report_sha256": "473ce7840850e2c39a51059568503b96240dd90125ba454c73ee0d8f0a6b78e8",
+      "old_observations_sha256": "e2b1d6bae4b3e37e37a82d92225241cda759b9a0fba396c7470211b913ebbc05",
+      "ui_import": {
+        "job_id": "f2a564eace2f4161bd5de62a05e23ce0",
+        "url": "/?job=f2a564eace2f4161bd5de62a05e23ce0",
+        "report_sha256": "f2a564eace2f4161bd5de62a05e23ce070c75faf0966e32d35a85cdcf3bbb1f8",
+        "is_new_inference": false,
+        "absolute_url": "http://127.0.0.1:8780/?job=f2a564eace2f4161bd5de62a05e23ce0"
+      }
+    }
+  ],
+  "intermediate_replays": [
+    {
+      "path": "data/outputs/robustness-20261127/idassociation-replay-v1.json",
+      "sha256": "863a5debd03bd3ccbd4fc0ec221f0cc0e4d7fa3641b9f7a606c64b70d78a2e81",
+      "kind": "association_replay_using_existing_observations_and_source_pixels",
+      "is_new_model_inference": false,
+      "raw_event_count": 8,
+      "resulting_group_count": 5,
+      "accepted_candidate_links": 7,
+      "explicit_type_label_in_original_file": null
+    },
+    {
+      "path": "data/outputs/robustness-20261127/idassociation-replay-v2.json",
+      "sha256": "6401cc0b39d484ba2d16cafbc4dd310a9474fbba743b052a694700a78eb22d9d",
+      "kind": "association_replay_using_existing_observations_and_source_pixels",
+      "is_new_model_inference": false,
+      "raw_event_count": 8,
+      "resulting_group_count": 7,
+      "accepted_candidate_links": 1,
+      "explicit_type_label_in_original_file": null
+    },
+    {
+      "path": "data/outputs/robustness-20261127/idassociation-replay-v3.json",
+      "sha256": "69b7b7c4e45d779239799f860d8cef8b46ca88784360f9228b4be1efd5179db3",
+      "kind": "association_replay_using_existing_observations_and_source_pixels",
+      "is_new_model_inference": false,
+      "raw_event_count": 8,
+      "resulting_group_count": 7,
+      "accepted_candidate_links": 1,
+      "explicit_type_label_in_original_file": null
+    },
+    {
+      "path": "data/outputs/robustness-20261127/idassociation-replay-v4.json",
+      "sha256": "5e053e3dc939a8cd5189e480264de49c70af6aa042b589ef4afcbad73c73c47a",
+      "kind": "association_replay_using_existing_observations_and_source_pixels",
+      "is_new_model_inference": false,
+      "raw_event_count": 8,
+      "resulting_group_count": 3,
+      "accepted_candidate_links": 8,
+      "explicit_type_label_in_original_file": null
+    },
+    {
+      "path": "data/outputs/robustness-20261127/idassociation-replay-v5.json",
+      "sha256": "62f6019398e74a011341c17c56ea67aea627b5561d98f87fef4bc17e79ed4ed3",
+      "kind": "association_replay_using_existing_observations_and_source_pixels",
+      "is_new_model_inference": false,
+      "raw_event_count": 8,
+      "resulting_group_count": 4,
+      "accepted_candidate_links": 6,
+      "explicit_type_label_in_original_file": null
+    },
+    {
+      "path": "data/outputs/robustness-20261127/idassociation-replay-v6.json",
+      "sha256": "e4e624aec1d8a16e79775dd896d702d2207fe0ea7ddeede309ea5ea192b2f4c9",
+      "kind": "association_replay_using_existing_observations_and_source_pixels",
+      "is_new_model_inference": false,
+      "raw_event_count": 8,
+      "resulting_group_count": 3,
+      "accepted_candidate_links": 8,
+      "explicit_type_label_in_original_file": null
+    },
+    {
+      "path": "data/outputs/robustness-20261127/idassociation-replay-v7.json",
+      "sha256": "9bef6da977411ac86eb674d4d957312901c3619b2133a801558a44eaff1af60c",
+      "kind": "association_replay_using_existing_observations_and_source_pixels",
+      "is_new_model_inference": false,
+      "raw_event_count": 8,
+      "resulting_group_count": 2,
+      "accepted_candidate_links": 11,
+      "explicit_type_label_in_original_file": "association replay using saved RF-DETR observations; no new model inference"
+    }
+  ],
+  "test_evidence": {
+    "targeted_command": ".venv/bin/python -m pytest -q tests/test_association.py tests/test_pipeline.py::test_pipeline_links_id_change_and_keeps_original_fragments",
+    "targeted_passed": 31,
+    "association_cases": 30,
+    "pipeline_integration_cases": 1,
+    "targeted_seconds": 7.47,
+    "total_suite_collected": 98,
+    "collect_seconds": 0.51,
+    "full_suite_reexecuted_by_this_comparison": false,
+    "model_inference_in_these_tests": false,
+    "tests_sha256": {
+      "tests/test_association.py": "5a683cb6b6df7d2fe6cec63cce9621d0e1ce7748f443c6cb76c383885af2aa00",
+      "tests/test_pipeline.py": "606603f1aee46b40e67bcdb46ca0794e483da96e7fa1111e2fc66a97ca9d2745"
+    }
+  },
+  "interpretation_limits": [
+    "Groups are appearance-supported associations, not verified vehicle identities or legal violations.",
+    "No stationary time was added for gaps; sums use original qualified event segments only.",
+    "Raw source annotations were AI visual assessment, not independent human expert ground truth.",
+    "The reviewed sources and synthetic fixtures became regression inputs during development; no held-out precision/recall or city-pilot claim.",
+    "An indistinguishable replacement or repeat stop wholly hidden within an accepted <=2 s occlusion cannot be ruled out.",
+    "Departure/replacement entirely between sampled 5 fps frames cannot be ruled out.",
+    "The 2 s cap applies to a contiguous blind interval, not total time between event segments; visible supporting observations may bridge a longer event gap.",
+    "Ljubljana and Cologne retain insufficient usable coverage for a success claim from zero events.",
+    "Wall timing includes inference, image association, encoding and I/O under local machine load; it does not isolate association overhead."
+  ]
+}

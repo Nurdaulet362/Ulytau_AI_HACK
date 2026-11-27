@@ -1,0 +1,63 @@
+{
+  "phase": "diagnostic-meva-crop",
+  "status": "passed_separation",
+  "diagnostic": true,
+  "raw_events": [
+    {
+      "id": "event-0004",
+      "track_id": 8,
+      "start_seconds": 16.4,
+      "end_seconds": 26.6,
+      "duration_seconds": 10.2,
+      "observed_stationary_seconds": 9.8,
+      "detected_at_seconds": 21.4,
+      "status": "pending",
+      "observation_status": "closed",
+      "closed_reason": "motion_resumed",
+      "reason": "stationary_in_configured_zone",
+      "has_observation_gaps": true,
+      "bbox": [
+        142.87747192382812,
+        63.038917541503906,
+        217.119873046875,
+        104.00238800048828
+      ],
+      "class_id": 3,
+      "detection_confidence": 0.9,
+      "ignored_motion_outliers": 1,
+      "thumbnail_path": "thumbnails/event-0004.jpg"
+    },
+    {
+      "id": "event-0011",
+      "track_id": 4,
+      "start_seconds": 50.6,
+      "end_seconds": 59.8,
+      "duration_seconds": 9.2,
+      "observed_stationary_seconds": 9.2,
+      "detected_at_seconds": 55.6,
+      "status": "pending",
+      "observation_status": "closed",
+      "closed_reason": "motion_resumed",
+      "reason": "stationary_in_configured_zone",
+      "has_observation_gaps": true,
+      "bbox": [
+        155.35617065429688,
+        69.13382720947266,
+        223.49154663085938,
+        104.39131927490234
+      ],
+      "class_id": 3,
+      "detection_confidence": 0.793,
+      "ignored_motion_outliers": 0,
+      "thumbnail_path": "thumbnails/event-0011.jpg"
+    }
+  ],
+  "final_ids": [
+    "event-0004",
+    "event-0011"
+  ],
+  "bbox_iou": 0.6546135343716011,
+  "candidate_gate": 0.85,
+  "target_pair_in_candidate_audit": false,
+  "note": "Targets confidently detected after explicit crop. Geometry gate excludes pair; no endpoint appearance comparison for this pair. Full-frame failure preserved. Other17cards not GT-labelled."
+}

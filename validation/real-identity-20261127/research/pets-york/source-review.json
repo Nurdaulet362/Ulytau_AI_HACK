@@ -1,0 +1,22 @@
+{
+  "source_url": "https://vision.eecs.yorku.ca/research/visual-tracking/",
+  "download_url": "https://vision.eecs.yorku.ca/research/visual-tracking/PETSVideoAndGroundTruth.zip",
+  "source_credit": "PETS2001; research mirror by York Vision Lab",
+  "license": "No separate media license located in page or README.",
+  "fps": null,
+  "review": "90 greyscale frames, person walks; parked cars remain stationary in sampled overview. Does not establish any vehicle departure/return.",
+  "decision": "reject_for_return_test",
+  "evidence": [
+    "overview.jpg",
+    "README_PETS.txt"
+  ],
+  "reviewed_date": "2026-11-27",
+  "review_method": "Manual visual inspection of regularly sampled contact sheets; no model inference, no synthetic frame rearrangement.",
+  "downloads": [
+    {
+      "file": "data/candidate-videos/pets-york/PETSVideoAndGroundTruth.zip",
+      "bytes": 6027253,
+      "sha256": "057addb3bdeb24c2347e8f4072aef4506b48bf6928528421559a2f530898a361"
+    }
+  ]
+}

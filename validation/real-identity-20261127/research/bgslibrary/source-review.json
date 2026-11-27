@@ -1,0 +1,45 @@
+{
+  "source_url": "https://github.com/andrewssobral/bgslibrary",
+  "commit": "5acc575246716005fc911384e9ca0ab25ea52de5",
+  "license": "Repository MIT applies to Software; separate original media provenance/license not established.",
+  "review": "demo.avi is a 3.4s low-resolution highway sample; video/video02/video03 and gui mfc video show road/highway traffic rather than repeated stopped parking. No two-stop same-place return is established in sampled frames.",
+  "decision": "reject_for_return_test",
+  "evidence": [
+    "overview.jpg",
+    "mfc-overview.jpg"
+  ],
+  "reviewed_date": "2026-11-27",
+  "review_method": "Manual visual inspection of regularly sampled contact sheets; no model inference, no synthetic frame rearrangement.",
+  "downloads": [
+    {
+      "file": "data/candidate-videos/bgslibrary/demo.avi",
+      "bytes": 355840,
+      "sha256": "39e79e09c5ebcd5b0fa2b1d68ed8e2102bb1964110e7e3e8a782d3e649fac660",
+      "container_probe": "Input #0, avi, from 'data/candidate-videos/bgslibrary/demo.avi':\n  Duration: 00:00:03.40, start: 0.000000, bitrate: 837 kb/s\n  Stream #0:0: Video: rawvideo, bgr24, 48x48, 846 kb/s, 15 fps, 15 tbr, 15 tbn\n    Metadata:\n      title           : demo.avi\nAt least one output file must be specified\n"
+    },
+    {
+      "file": "data/candidate-videos/bgslibrary/video.avi",
+      "bytes": 1693692,
+      "sha256": "3962dd341495322a8d3bf988f6edb461ed8a0696502011a6b2293027a99fc38d",
+      "container_probe": "Input #0, avi, from 'data/candidate-videos/bgslibrary/video.avi':\n  Metadata:\n    software        : Lavf53.19.0\n  Duration: 00:00:12.47, start: 0.000000, bitrate: 1086 kb/s\n  Stream #0:0: Video: msmpeg4v2 (MP42 / 0x3234504D), yuv420p, 640x360, 1038 kb/s, SAR 1:1 DAR 16:9, 30 fps, 30 tbr, 30 tbn\n  Stream #0:1: Audio: mp3 (mp3float) (U[0][0][0] / 0x0055), 44100 Hz, stereo, fltp, 256 kb/s\nAt least one output file must be specified\n"
+    },
+    {
+      "file": "data/candidate-videos/bgslibrary/video02.avi",
+      "bytes": 983040,
+      "sha256": "64dd421c7a5430ba9f2b6876a4d97c2bb599c2023f42f8e3af4ac6e00dbe81a2",
+      "container_probe": "Input #0, avi, from 'data/candidate-videos/bgslibrary/video02.avi':\n  Duration: 00:00:30.00, start: 0.000000, bitrate: 262 kb/s\n  Stream #0:0: Video: mpeg4 (Advanced Simple Profile) (XVID / 0x44495658), yuv420p, 320x240 [SAR 1:1 DAR 4:3], 257 kb/s, 25 fps, 25 tbr, 25 tbn\nAt least one output file must be specified\n"
+    },
+    {
+      "file": "data/candidate-videos/bgslibrary/video03.avi",
+      "bytes": 3629056,
+      "sha256": "c0f046cd08c1c44a87a54c674793f1f6168bdbbb83d5526c22377fe262a2522a",
+      "container_probe": "Input #0, avi, from 'data/candidate-videos/bgslibrary/video03.avi':\n  Duration: 00:00:28.33, start: 0.000000, bitrate: 1024 kb/s\n  Stream #0:0: Video: mpeg4 (Advanced Simple Profile) (XVID / 0x44495658), yuv420p, 320x240 [SAR 1:1 DAR 4:3], 1012 kb/s, 60 fps, 60 tbr, 60 tbn\nAt least one output file must be specified\n"
+    },
+    {
+      "file": "data/candidate-videos/bgslibrary/mfc-video.avi",
+      "bytes": 1049784,
+      "sha256": "4763e3d18a21ce72600be76ee1238f0b2496179c662bc2539b5543a94a75589b",
+      "container_probe": "Input #0, avi, from 'data/candidate-videos/bgslibrary/mfc-video.avi':\n  Duration: 00:00:12.47, start: 0.000000, bitrate: 673 kb/s\n  Stream #0:0: Video: mpeg4 (Advanced Simple Profile) (XVID / 0x44495658), yuv420p, 320x176 [SAR 1:1 DAR 20:11], 665 kb/s, 30 fps, 30 tbr, 30 tbn\nAt least one output file must be specified\n"
+    }
+  ]
+}

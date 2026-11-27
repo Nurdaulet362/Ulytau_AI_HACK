@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-27",
+  "source_url": "https://changedetection.vitalab.usherbrooke.ca/dataset2014/",
+  "download_url": "https://changedetection.vitalab.usherbrooke.ca/static/dataset/intermittentObjectMotion/streetLight.zip",
+  "archive_bytes": 64606494,
+  "sha256": "397f4b3aa271986967faa8dfb353d150b17cfee0527073dbc0534439ca0bcdea",
+  "input_frames": 3200,
+  "dimensions": [
+    320,
+    240
+  ],
+  "author_fps_metadata": null,
+  "burned_in_frame_rate_label": "27 fps",
+  "burned_in_clock_first_frame": "2009-07-14 10:20:54.77",
+  "burned_in_clock_frame_3200": "2009-07-14 10:22:53.11",
+  "decision": "no_same_place_replacement_verified",
+  "visual_observation": "Static camera; motorway foreground is continuously moving. Cars in a distant queue on the overpass stop for a long period then depart. Overview frames sampled each 100 frames plus frame 1 show no second stationary occupancy of the same spot after departure. Vehicles are tiny in source pixels. Not a verified identity replacement example.",
+  "review": "AI assistant sparse visual overview, not exhaustive frame ground truth",
+  "evidence": "overview-frames.jpg",
+  "usage": "Official CDnet website invites academic/industry benchmark research and requests citation; no explicit standard open redistribution licence found.",
+  "legal_event_claim": false
+}

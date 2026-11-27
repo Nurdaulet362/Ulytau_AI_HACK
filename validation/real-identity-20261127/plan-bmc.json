@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "study": "real-identity-20261127",
+  "annotations_origin": "AI-agent visual review BEFORE inference, no independent human labels",
+  "settings": {
+    "dwell_seconds": 5,
+    "motion_threshold": 0.025,
+    "sample_fps": 5,
+    "detector_confidence": 0.4,
+    "device": "cpu"
+  },
+  "run_budget": {
+    "initial_full_runs": 4,
+    "repair_full_runs_max": 4,
+    "note": "Each attempt immutable; no reruns to select a good seed."
+  },
+  "samples": [
+    {
+      "id": "bmc001_replacement",
+      "file": "data/samples/real-identity/bmc001_replacement_70-740.mp4",
+      "sha256": "5f22213c19a83a58a021bdb54519468b7a7c6f51adfc4326ab0b939a165e7e53",
+      "polygon": [
+        [
+          0.55,
+          0.52
+        ],
+        [
+          0.99,
+          0.52
+        ],
+        [
+          0.99,
+          0.8
+        ],
+        [
+          0.55,
+          0.8
+        ]
+      ],
+      "source": {
+        "page": "https://backgroundmodelschallenge.eu/",
+        "download_url": "https://backgroundmodelschallenge.eu/data/real/Video_001.zip",
+        "original_file": "data/candidate-videos/bmc-001/Video_001/Video_001/Video_001.avi",
+        "original_sha256": "f506cfc937d9e08e904f4026046ab5a97fe10a2d303bc1545ead39957a6adbd1",
+        "native_container_fps": 25,
+        "clip_start_seconds": 70,
+        "clip_end_seconds": 740,
+        "transform": "Contiguous original frames; trim70..740, H264 CRF16, no spatial resize or timeline speed change; no audio. Times refer to supplied AVI presentation clock.",
+        "usage": "Author-provided benchmark material; citation A.Vacavant,T.Chateau,A.Wilhelm,L.Lequievre: A benchmark dataset for outdoor foreground/background extraction, BMC/ACCV2012. No general redistribution license asserted."
+      },
+      "scenarios": [
+        {
+          "id": "same_bay_different_cars",
+          "kind": "replacement",
+          "expected_relation": "must_not_link",
+          "target_a": {
+            "description": "Dark car between blue bins and white van",
+            "stationary_window_seconds": [
+              0,
+              10
+            ],
+            "bbox_approx_pixels": [
+              210,
+              136,
+              252,
+              171
+            ]
+          },
+          "departure_window_seconds": [
+            10,
+            18
+          ],
+          "vacancy_check_seconds": [
+            30,
+            170,
+            350,
+            550,
+            630
+          ],
+          "arrival_window_seconds": [
+            630,
+            645
+          ],
+          "target_b": {
+            "description": "Light small hatchback now in same bay between bin and van",
+            "stationary_window_seconds": [
+              650,
+              669
+            ],
+            "bbox_approx_pixels": [
+              210,
+              143,
+              252,
+              177
+            ]
+          },
+          "annotation_basis": "Root visual review of original source contact sheets/transitions before model output; no license plate identity needed because clearly different colours/shapes.",
+          "must_have_qualified_events_for_both": true,
+          "limit": "Small heavily occluded vehicles; failed detection or quality gate is inconclusive, not anti-merge pass."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "study": "real-identity-20261127",
+  "annotations_origin": "AI-agent visual review BEFORE inference, no independent human labels",
+  "settings": {
+    "dwell_seconds": 5,
+    "motion_threshold": 0.025,
+    "sample_fps": 5,
+    "detector_confidence": 0.4,
+    "device": "cpu"
+  },
+  "run_budget": {
+    "initial_full_runs": 4,
+    "repair_full_runs_max": 4,
+    "note": "Each attempt immutable; no reruns to select a good seed."
+  },
+  "samples": [
+    {
+      "id": "meva_g340_replacement_crop",
+      "file": "data/samples/real-identity/meva_g340_replacement_135-225_crop512.mp4",
+      "sha256": "81d9e5b09de2c453918d3ebcb64d0f0fd2f130b561af531966d23e7108c597f0",
+      "polygon": [
+        [
+          0.03749999999999998,
+          0.14765625000000002
+        ],
+        [
+          0.5999999999999999,
+          0.14765625000000002
+        ],
+        [
+          0.5999999999999999,
+          0.50625
+        ],
+        [
+          0.03749999999999998,
+          0.50625
+        ]
+      ],
+      "source": {
+        "page": "https://mevadata.org/",
+        "download_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "original_file": "data/candidate-videos/meva/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "original_sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311",
+        "native_container_fps": 30,
+        "clip_start_seconds": 135,
+        "clip_end_seconds": 225,
+        "transform": "Diagnostic AFTER full-frame detector miss: same contiguous135..225 source seconds; fixed spatial crop x384,y0,width512,height256; no spatial upscale or timeline change, H264 CRF16. This is a different input, not a repaired full-frame result.",
+        "usage": "CC BY4.0, Kitware Inc. and IARPA; Corona et al., MEVA: A Large-Scale Multiview, Multimodal Video Dataset for Activity Detection, WACV2021. Real filmed, partially scripted activities, not natural pilot.",
+        "license_url": "https://mevadata.org/resources/MEVA-data-license.txt",
+        "diagnostic_parent_file": "data/samples/real-identity/meva_g340_replacement_135-225.mp4"
+      },
+      "scenarios": [
+        {
+          "id": "meva_same_area_different_cars",
+          "kind": "replacement",
+          "expected_relation": "must_not_link",
+          "target_a": {
+            "description": "Silver crossover behind white pickup, facing right",
+            "stationary_window_seconds": [
+              15,
+              24
+            ],
+            "bbox_approx_pixels": [
+              141,
+              60,
+              240,
+              105
+            ]
+          },
+          "departure_window_seconds": [
+            26,
+            31
+          ],
+          "vacancy_check_seconds": [
+            35,
+            40,
+            45
+          ],
+          "arrival_window_seconds": [
+            48,
+            53
+          ],
+          "target_b": {
+            "description": "Dark sedan behind same pickup; different body shape and colour",
+            "stationary_window_seconds": [
+              53,
+              59
+            ],
+            "bbox_approx_pixels": [
+              153,
+              66,
+              258,
+              107
+            ]
+          },
+          "annotation_basis": "Root viewed native source154 and unmodified source crops147..212; independent agent checked dense1sec frames before inference. Author activity IDs are not physical identity.",
+          "must_have_qualified_events_for_both": true,
+          "limit": "Diagnostic zoom by native crop changes model scale and perspective-normalized motion. Original full-frame failure remains. No threshold tuning. Both target episodes still required."
+        }
+      ]
+    }
+  ],
+  "purpose": "Post-failure input-scale diagnostic; not independent unseen evaluation. All raw attempts retained."
+}

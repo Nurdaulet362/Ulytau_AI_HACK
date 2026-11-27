@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-27",
+  "reviewer": "AI assistant event_research; independent visual review of source pixels relative to other agent, not independent human-expert ground truth",
+  "review_method": "Read the downloaded source AVI, inspect original full frame154s and source crops sampled each1s for148–164s and184–199s, plus170,180,200,204,208,212. No detection model or model output used.",
+  "source_file": "../meva/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+  "source_sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311",
+  "source_url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-15/15/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+  "source_primary_page": "https://mevadata.org/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "licensor": "Kitware Inc. and IARPA",
+  "primary_license_url": "https://mevadata.org/resources/MEVA-data-license.txt",
+  "original_source_processing": "Official r13 transcoded release. Recorded using real cameras with actors, including scripted and non-scripted scenarios. Not a natural-world enforcement dataset and not an original-camera bitstream.",
+  "local_source_changes": "None. Review sheets crop x450:670,y15:135, enlarge2x nearest-neighbour and label source seconds/frame index.",
+  "container": {
+    "fps": 30.0,
+    "frames": 9006,
+    "width": 1920,
+    "height": 1080
+  },
+  "decision": "visually_supported_different_vehicle_replacement_in_same_image_patch",
+  "stationary_intervals_conservative": [
+    {
+      "object": "A",
+      "description": "Silver crossover/SUV facing image-right, partly hidden by white pickup",
+      "start_seconds": 151,
+      "end_seconds": 160,
+      "duration_lower_bound_seconds": 9,
+      "source_zero_based_frames": [
+        4530,
+        4800
+      ]
+    },
+    {
+      "object": "B",
+      "description": "Dark burgundy/maroon sedan facing image-left, partly hidden by the same white pickup",
+      "start_seconds": 188,
+      "end_seconds": 194,
+      "duration_lower_bound_seconds": 6,
+      "source_zero_based_frames": [
+        5640,
+        5820
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "source_seconds": [
+        148,
+        151
+      ],
+      "observation": "A approaches from image-left and comes to rest behind the white pickup."
+    },
+    {
+      "source_seconds": [
+        161,
+        164
+      ],
+      "observation": "A visibly moves away to image-right, passing behind the white pickup; the visible portion of its previous footprint becomes empty."
+    },
+    {
+      "source_seconds": [
+        170,
+        184
+      ],
+      "observation": "Visible portion of the patch is empty in checked frames170,180,184. The area directly behind the occluder cannot be observed."
+    },
+    {
+      "source_seconds": [
+        185,
+        188
+      ],
+      "observation": "B appears from image-right and stops in substantially the same visible ground/image patch."
+    },
+    {
+      "source_seconds": [
+        195,
+        199
+      ],
+      "observation": "B visibly departs image-left; its sedan body becomes more visible and is clearly different in colour and shape from A."
+    },
+    {
+      "source_seconds": [
+        200,
+        212
+      ],
+      "observation": "A third dark SUV then arrives and is seen stopped farther left/adjacent at204,208,212. Do not treat this clip as containing only two vehicles or only two stationary events."
+    }
+  ],
+  "scene_constraints": [
+    "Camera appears fixed; no cuts or view changes in sampled source frames. Sparse visual review does not prove absence of every source acquisition discontinuity.",
+    "The two stops occupy an overlapping image patch behind a persistent pickup; this is not a verified painted parking bay or curb violation.",
+    "Occluder hides parts of each vehicle and roadway. No claim of an entirely visible exact physical footprint.",
+    "Real actor dataset; scenario may be scripted, while pixels/vehicle motion are camera-recorded, not synthetic.",
+    "Different action IDs in MEVA annotations are not globally consistent physical vehicle IDs.",
+    "Approximate event boundaries have at least1s visual sampling uncertainty; conservative stop interiors establish the >=5s requirement.",
+    "Only this same source scene counted once across agents/camera views."
+  ],
+  "evidence": [
+    "g340-full154.jpg",
+    "g340-silver-stop.jpg",
+    "g340-dark-stop.jpg"
+  ]
+}

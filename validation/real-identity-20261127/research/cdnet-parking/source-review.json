@@ -1,0 +1,139 @@
+{
+  "source": "CDnet 2014 / intermittentObjectMotion / parking",
+  "verified_on": "2026-11-27",
+  "primary_page": "https://changedetection.vitalab.usherbrooke.ca/dataset2014/",
+  "download_url": "https://changedetection.vitalab.usherbrooke.ca/static/dataset/intermittentObjectMotion/parking.zip",
+  "downloaded_file": "parking.zip",
+  "size_bytes": 72597654,
+  "sha256": "b1130dc1e9024df05975c45bbbe5fd29bcbc1a82debbb7adbeb6ecd1410a45aa",
+  "frame_count": 2500,
+  "first_frame": "in000001.jpg",
+  "last_frame": "in002500.jpg",
+  "dimensions": [
+    320,
+    240
+  ],
+  "archive_metadata_files": [
+    "parking/temporalROI.txt"
+  ],
+  "temporal_roi": [
+    1100,
+    2500
+  ],
+  "author_attribution": "CDnet dataset authors: Nil Goyette, Pierre-Marc Jodoin, Fatih Porikli, Janusz Konrad, Prakash Ishwar (2012); expanded benchmark Yi Wang et al. (2014). Individual parking camera operator not specified.",
+  "citation": "N. Goyette et al., changedetection.net: A new change detection benchmark dataset, CVPR Workshops 2012; Y. Wang et al., CDnet 2014: An Expanded Change Detection Benchmark Dataset, CVPR Workshops 2014.",
+  "usage_terms": {
+    "primary_url": "https://www.changedetection.net/",
+    "observed_terms": "The project explicitly invites researchers from academia and industry to benchmark algorithms and report methodology/results, and requests acknowledgement and paper citation.",
+    "spdx_license": null,
+    "open_redistribution_license_verified": false,
+    "public_hackathon_video_redistribution_permission_verified": false,
+    "research_download_available": true,
+    "notice": "Public download / benchmark invitation does not establish a Creative Commons redistribution license. Do not inherit the license of the MERL paper or third-party code."
+  },
+  "timing": {
+    "fps_metadata": null,
+    "encoded_timebase_available": false,
+    "burned_in_clock_verified": true,
+    "clock_first_frame": "09:56:14",
+    "clock_frame_100": "09:56:17",
+    "clock_frame_1000": "09:56:47",
+    "clock_frame_1400": "09:57:01",
+    "clock_last_frame": "09:57:37",
+    "clock_resolution_seconds": 1,
+    "fps_inferred_from_burned_clock_approximately": 30,
+    "fps_inference_is_container_metadata": false,
+    "absolute_seconds_not_assigned_to_every_frame": true
+  },
+  "visual_review": {
+    "reviewer": "AI agent, not independent human expert",
+    "model_inference": false,
+    "fixed_camera": "Background/building/parking positions stable throughout reviewed frames",
+    "continuity": "Sequential numbered source frames and steadily advancing burned clock; no cuts evident in reviewed overview. Not every original frame inspected.",
+    "overview_frames": [
+      1,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1100,
+      1200,
+      1300,
+      1400,
+      1500,
+      1600,
+      1700,
+      1800,
+      1900,
+      2000,
+      2100,
+      2200,
+      2300,
+      2400,
+      2500
+    ],
+    "departure_frames": [
+      1100,
+      1200,
+      1300,
+      1350,
+      1400,
+      1450,
+      1500,
+      1550,
+      1600,
+      1650,
+      1700,
+      1750,
+      1800,
+      1850,
+      2000,
+      2500
+    ],
+    "vehicle": "Light beige/silver sedan near centre, initially facing the camera; backs out/turns into lane and leaves to the right.",
+    "stationary_before_departure_source_clock": [
+      "09:56:14",
+      "09:56:59"
+    ],
+    "departure_manoeuvre_approx_frames": [
+      1350,
+      1850
+    ],
+    "departure_manoeuvre_source_clock": [
+      "09:56:59",
+      "09:57:16"
+    ],
+    "parking_spot_empty_at_frames": [
+      1600,
+      1700,
+      1800,
+      1900,
+      2000,
+      2100,
+      2200,
+      2300,
+      2400,
+      2500
+    ],
+    "replacement_confirmed": false,
+    "new_car_stationary_in_same_spot_after_departure": false,
+    "qualifies_requested_replacement_case": false,
+    "useful_as": "A genuine visible-departure and vacancy counterexample, not replacement or return."
+  },
+  "artifacts": [
+    {
+      "path": "contact-overview.jpg",
+      "sha256": "cade7356a1ef7e89eda5f1ba200f43609c50f9f05aa6d80bb925d3bd9003c9e8"
+    },
+    {
+      "path": "contact-departure.jpg",
+      "sha256": "8d7b21304fe23bcda1be17b86cd0972ca8e9b5b104ed2caa6c6a81f578a1da46"
+    }
+  ]
+}

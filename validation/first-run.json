@@ -1,0 +1,125 @@
+{
+  "validated_on": "2026-11-27",
+  "source_sha256": "b00c02724b94d4e6a1e5ade81ef2d1bfe1d404909fb2d8dc800d080ea655ef49",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Road_traffic_%E2%80%93_cobblestone_road.webm",
+  "model": {
+    "name": "RF-DETR Nano",
+    "package": "rfdetr",
+    "version": "1.12.1",
+    "device": "cpu",
+    "classes": {
+      "3": "car",
+      "4": "motorcycle",
+      "6": "bus",
+      "8": "truck"
+    },
+    "weights": "rf-detr-nano.pth",
+    "source": "https://github.com/roboflow/rf-detr",
+    "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+  },
+  "config": {
+    "polygon": [
+      [
+        0.0,
+        0.47
+      ],
+      [
+        0.76,
+        0.45
+      ],
+      [
+        0.86,
+        0.95
+      ],
+      [
+        0.0,
+        0.95
+      ]
+    ],
+    "dwell_seconds": 5.0,
+    "motion_threshold": 0.025,
+    "sample_fps": 5.0,
+    "detector_confidence": 0.4,
+    "lost_grace_seconds": 1.0,
+    "device": "cpu"
+  },
+  "run_id": "457b0846e30d4076b7640bf67549b430",
+  "duration_seconds": 20.0,
+  "decoded_frames": 500,
+  "inference_frames": 100,
+  "processing_seconds": 21.75,
+  "events": [
+    {
+      "id": "event-0001",
+      "track_id": 10,
+      "start_seconds": 13.8,
+      "end_seconds": 19.8,
+      "observed_stationary_seconds": 6.0,
+      "bbox": [
+        0.3571319580078125,
+        260.1407470703125,
+        242.7267608642578,
+        385.40838623046875
+      ]
+    },
+    {
+      "id": "event-0002",
+      "track_id": 11,
+      "start_seconds": 14.0,
+      "end_seconds": 19.8,
+      "observed_stationary_seconds": 5.8,
+      "bbox": [
+        228.8117218017578,
+        277.64984130859375,
+        436.80792236328125,
+        369.9283752441406
+      ]
+    }
+  ],
+  "negative_zone_replay": {
+    "polygon": [
+      [
+        0.55,
+        0.58
+      ],
+      [
+        0.95,
+        0.58
+      ],
+      [
+        0.95,
+        0.95
+      ],
+      [
+        0.55,
+        0.95
+      ]
+    ],
+    "same_saved_inference": true,
+    "event_count": 0
+  },
+  "api_checks": {
+    "upload_real_mp4": "passed",
+    "preview": "passed",
+    "video_range_request": "passed",
+    "cancel_real_job": "passed",
+    "server_after_cancel": "passed"
+  },
+  "browser_checks": {
+    "load_sample": "passed",
+    "default_polygon": "passed",
+    "manual_keyboard_polygon": "passed",
+    "run_real_model": "passed",
+    "playable_preview_and_clip": "passed",
+    "confirm_reject_persist_after_reload": "passed",
+    "review_restored_to_pending": "passed",
+    "mobile_454px_no_horizontal_overflow": "passed",
+    "desktop_1280px": "passed"
+  },
+  "limitations": [
+    "One educational recording, not an independent camera benchmark.",
+    "Negative region is a replay of the same model observations, not a second inference run.",
+    "Different track IDs can fragment the same parked vehicle.",
+    "No legal violation labels; manual zone is a simulation."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "reviewer": "AI assistant source-first sparse visual review, not human-expert frame GT",
+  "clips": [
+    {
+      "source": "2018-03-07.16-50-01.16-55-01.school.G328.r13.avi",
+      "status": "not_verified_same_place_replacement",
+      "finding": "White SUV backs out of parking row around66–74s and drives away by85s; later grey sedan stops around270s in the access lane, not the vacated parking spot. The SUV only briefly pauses in that lane; >=5s stopped there not verified.",
+      "evidence": [
+        "2018-03-07.16-50-01.16-55-01.school.G328.r13.overview.jpg",
+        "g328-earlier.jpg",
+        "g328-later.jpg"
+      ]
+    },
+    {
+      "source": "2018-03-11.16-20-04.16-25-04.school.G300.r13.avi",
+      "status": "single_arrival_no_replacement",
+      "finding": "One grey sedan arrives around190s and remains stopped to300s EOF. No earlier vehicle occupies then vacates this stopping place in the reviewed source overview.",
+      "evidence": [
+        "2018-03-11.16-20-04.16-25-04.school.G300.r13.overview.jpg"
+      ]
+    },
+    {
+      "source": "2018-03-11.11-30-04.11-35-04.school.G300.r13.avi",
+      "status": "not_verified_same_place_replacement",
+      "finding": "Red sedan stops around65–69s near right/top side of road. Similar red sedan later stops around135–175s farther left on opposite side/orientation. Locations differ substantially and two distinct physical identities are not established. First guaranteed interior observed65–69s only4s; exact stop may be longer and is not asserted <5s.",
+      "evidence": [
+        "2018-03-11.11-30-04.11-35-04.school.G300.r13.overview.jpg"
+      ]
+    }
+  ],
+  "model_inference_used": false
+}

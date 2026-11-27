@@ -1,0 +1,93 @@
+{
+  "reviewer": "AI assistant visual review; not independent human expert annotation",
+  "date": "2026-11-27",
+  "source_file": "Video_001/Video_001/Video_001.avi",
+  "source_sha256": "f506cfc937d9e08e904f4026046ab5a97fe10a2d303bc1545ead39957a6adbd1",
+  "timebase": {
+    "fps": 25.0,
+    "source": "native AVI read with OpenCV",
+    "seconds_are_source_timeline": true,
+    "frame_index_convention": "zero-based floor/nearest t*25; half-second requests may land ±0.02s"
+  },
+  "task": "Check alleged departure and return of the light car immediately right of the white panel van, source 230–450 s",
+  "decision": "rejected_as_verified_return",
+  "findings": [
+    {
+      "interval_seconds": [
+        200,
+        390
+      ],
+      "observation": "The light/silver hatchback immediately to the right of the white van remains in the same background parking location in reviewed samples. Around 230–238 s its side appearance changes, consistent with a door/occupant change; no visible departure or vacated footprint is established. Door interpretation is uncertain because native resolution is only 320x240."
+    },
+    {
+      "interval_seconds": [
+        393.5,
+        405
+      ],
+      "observation": "A different beige/light-coloured car moves into the nearer space in front of the original light hatchback and beside the white van. Both the original background car and the newly arriving car are visible simultaneously; this is not evidence that the original car returned."
+    },
+    {
+      "interval_seconds": [
+        405,
+        450
+      ],
+      "observation": "The newly arriving car remains in the nearer position in reviewed samples. The background light car remains visible behind it."
+    }
+  ],
+  "review_sampling": [
+    {
+      "interval": [
+        200,
+        450
+      ],
+      "step_seconds": 10,
+      "sheet": "return-candidate-200-450.jpg"
+    },
+    {
+      "interval": [
+        218,
+        240
+      ],
+      "step_seconds": 1,
+      "sheet": "detail-218-240.jpg"
+    },
+    {
+      "interval": [
+        230,
+        270
+      ],
+      "step_seconds": 2,
+      "sheet": "detail-230-270.jpg"
+    },
+    {
+      "interval": [
+        270,
+        390
+      ],
+      "step_seconds": 5,
+      "sheet": "detail-270-390.jpg"
+    },
+    {
+      "interval": [
+        389,
+        406
+      ],
+      "step_seconds": 0.5,
+      "sheet": "detail-389-406.jpg"
+    },
+    {
+      "interval": [
+        390,
+        450
+      ],
+      "step_seconds": 3,
+      "sheet": "detail-390-450.jpg"
+    }
+  ],
+  "limitations": [
+    "Sparse source-first visual review, not complete frame-level identity ground truth.",
+    "No model inference or model outputs used.",
+    "No licence change claimed; provenance and research terms remain in source.json.",
+    "Native low resolution makes make/model and fine identity details uncertain."
+  ]
+}

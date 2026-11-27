@@ -1,0 +1,20 @@
+{
+  "name": "winterDriveway",
+  "checked_date": "2026-11-27",
+  "source_url": "https://changedetection.vitalab.usherbrooke.ca/dataset2014/",
+  "download_url": "https://changedetection.vitalab.usherbrooke.ca/static/dataset/intermittentObjectMotion/winterDriveway.zip",
+  "dataset_description_url": "https://changedetection.vitalab.usherbrooke.ca/datasetOverview/",
+  "archive_sha256": "0a5a40ffc01bcd7a35fbd73448df720579da042b35ee02c709ec65a692a2a4ad",
+  "archive_bytes": 35629665,
+  "original_input_frame_count": 2500,
+  "original_fps": null,
+  "seconds_verified": false,
+  "metadata_files": [
+    "winterDriveway/temporalROI.txt"
+  ],
+  "decision": "rejected_for_departure_and_return",
+  "visual_observation": "The left vehicle remains at its initial place through the overview; departure occurs between approximately frames 1800 and 1900. It backs up toward the road and leaves to the right near frames 2400-2500. The initial place remains empty; no return to it is observed. Dense review of frames 1700..2500 in steps of 50 corroborates the departure.",
+  "timing_limitation": "No original FPS/timestamps are provided in the downloaded archive; no seconds were invented and no video was reconstructed.",
+  "usage": "Official site invites academic and industry researchers to benchmark and asks users to acknowledge changedetection.net and cite the CDnet overview paper. No explicit standard license or unrestricted redistribution grant was found on inspected official pages or in this archive.",
+  "evidence": "overview-frames.jpg contains selected, ordered, unmodified source frames resized only by original dimensions plus frame labels; it is a review sheet, not a test recording."
+}

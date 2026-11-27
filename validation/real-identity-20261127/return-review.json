@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0",
+  "reviewed_at": "2026-11-27T06:33:58.926450+00:00",
+  "reviewer": "Independent AI-agent read-only review; no independent human ground-truth labels",
+  "phase": "return-candidate-composite",
+  "sample_id": "meva_silver_return_candidate",
+  "run_status": "completed",
+  "scope": {
+    "new_inference": false,
+    "runtime_changed": false,
+    "assessment_changed": false,
+    "generator_changed": false,
+    "requested_checks": [
+      "target A/B raw and final mapping",
+      "candidate association audit",
+      "no raw/final spanning the two target stops",
+      "composite seam limitations"
+    ]
+  },
+  "conclusion": {
+    "status": "separate_stops_with_second_stop_fragmented",
+    "target_stops_have_qualified_raw_events": true,
+    "target_stop_separation_pass": true,
+    "strict_same_vehicle_return_verified": false,
+    "physical_identity_test_pass": null,
+    "direct_cross_stop_association_tested": false,
+    "second_stop_fragmentation_remaining": true,
+    "summary_ru": "Обе серебристые цели получили события длительностью не менее5с. Первая остановка и оба фрагмента второй принадлежат разным итоговым группам; события через весь промежуток между остановками нет. Однако прямой проверки связи первой и второй остановки не было: рамки не проходят геометрический порог кандидатов. Вторая остановка осталась в двух карточках. Это ограниченная проверка разделения двух наблюдаемых остановок, не доказательство возврата той же физической машины и не полная успешная оценка файла."
+  },
+  "provenance": {
+    "source": {
+      "path": "data/samples/real-identity/meva_silver_return_candidate_composite.mp4",
+      "sha256": "cf04ea008749c20acd8f391fb00fd044607801b635b554f97c6c389d44e0bfc3"
+    },
+    "plan": {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/plan.json",
+      "sha256": "1d309feac61be20190c5965fe282fa7fbcc46271bb06b3c3e03847e075846756"
+    },
+    "attempt": {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/attempt.json",
+      "sha256": "1ac1ddb12d6cf9ee5ccaaf5ce341ff45ff87258bf1e02967de1983444fcb4de8"
+    },
+    "report": {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/report.json",
+      "sha256": "e78ebcf99d19e91b013cba9dd33126f60231be0736928448aea40ab75308464f"
+    },
+    "association": {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/association.json",
+      "sha256": "c6a8a9dcc5789040e930707986379d0b3d5e0261a92a9f9f564ca2c3766e9704"
+    },
+    "raw_events": {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/raw-events.json",
+      "sha256": "04593249cc8d7877d86ef43f44743e39c1ecedf9afe8f8b96764f9e67ede4e20"
+    },
+    "observations": {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/observations.jsonl",
+      "sha256": "349ae350ebe5e9d4b819c724bb18b35c7c7e6244d803302fc38f37607a19c5a0"
+    },
+    "source_hash_matches_run_and_plan": true,
+    "plan_hash_matches_attempt": true,
+    "association_code_hash_matches_run": true,
+    "original_files": [
+      {
+        "path": "data/candidate-videos/meva/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "sha256": "1ad6831bca8ae09c32c8ce2208183652db36e110a8200448649b05e2232ee311"
+      },
+      {
+        "path": "data/candidate-videos/meva/2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+        "sha256": "f070e3bcfd10b7eb54e7f6b1fd13cf607bbcc4a42b9d6be4489796e117630299"
+      }
+    ]
+  },
+  "input_clock_and_continuity": {
+    "continuous_original": false,
+    "duration_seconds": 360.2,
+    "source_fps": 30.0,
+    "sample_fps": 5.0,
+    "seam_seconds": 165.23333333333332,
+    "clock_note": "Часы на странице — шкала составного входа. В покадровых часах AVI (индекс кадра/30): до165.233333с прибавить134.966667с для первого файла; от165.233333с вычесть165.233333с для второго. Это не точные часы реальной съёмки.",
+    "transform": "EXPLICIT COMPOSITE: first source135..300.2s followed by second source0..195s; retain all source frames at boundary, no guessed removal of0.2s overlap. Fixed crop x384,y0,512x256, no upscale or speed change. Measured seam at165.233333 input seconds has unknown exact wallclock continuity; this is NOT an uninterrupted original. Each stop/departure remains an unmodified continuous source excerpt.",
+    "seam_uncertainty": "No exact decoded-frame overlap; source filenames nominally300s apart but both containers300.2s. Official camera alignment precision±1s. Do not infer exact physical interval from composite clock.",
+    "frame_selection": {
+      "first_zero_based_frames_inclusive": [
+        4049,
+        9005
+      ],
+      "first_frames": 4957,
+      "second_zero_based_frames_inclusive": [
+        0,
+        5848
+      ],
+      "second_frames": 5849,
+      "output_frames": 10806,
+      "output_duration_seconds": 360.2,
+      "pts_note": "Native AVI first PTS1/30s. ffmpeg trim=start=135 selects frame4049 atPTS135; end=195 is exclusive. Mapping measured before inference, no guessed frame deletion."
+    },
+    "source_frame_clock_mapping": [
+      {
+        "input_start_seconds": 0,
+        "input_end_seconds_exclusive": 165.23333333333332,
+        "file": "data/candidate-videos/meva/2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+        "source_frame_clock_equals_input_plus_seconds": 134.96666666666667
+      },
+      {
+        "input_start_seconds": 165.23333333333332,
+        "input_end_seconds_exclusive": 360.2,
+        "file": "data/candidate-videos/meva/2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+        "source_frame_clock_equals_input_minus_seconds": 165.23333333333332
+      }
+    ],
+    "caution_ru": "Это шкалы индекса кадра/30, не точное реальное время съёмки. Неизвестная непрерывность шва исключает строгий вывод о непрерывном наблюдении и точном физическом интервале между остановками."
+  },
+  "run_counts": {
+    "raw_events": 45,
+    "final_groups": 44,
+    "processed_frames": 1801,
+    "decoded_frames": 10806,
+    "observation_rows": 1801,
+    "processing_seconds": 200.07,
+    "all_raw_events_have_exactly_one_final_group": true
+  },
+  "quality": {
+    "status": "limited",
+    "issues": [
+      {
+        "code": "background_unverifiable",
+        "message": "Не удалось надёжно сопоставить фон с опорным кадром: участок не оценивался.",
+        "start_seconds": 123.0,
+        "end_seconds": 125.0
+      }
+    ],
+    "evaluated_seconds": 358.2,
+    "excluded_seconds": 2.0,
+    "reference_seconds": 0.0,
+    "zone_invalid_after_camera_move": false,
+    "sampling_fps": 5.0,
+    "displacement_limit": 0.02,
+    "step_limit": 0.004,
+    "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+  },
+  "target_a": {
+    "label": "First silver crossover stop",
+    "frozen_input_stationary_window_seconds": [
+      16,
+      25
+    ],
+    "raw_events": [
+      {
+        "id": "event-0006",
+        "track_id": 8,
+        "class_id": 3,
+        "start_seconds": 17.0,
+        "end_seconds": 26.8,
+        "duration_seconds": 9.8,
+        "observed_stationary_seconds": 9.8,
+        "detected_at_seconds": 22.0,
+        "bbox": [
+          142.8015899658203,
+          62.921173095703125,
+          217.14915466308594,
+          103.97348022460938
+        ],
+        "detection_confidence": 0.9021,
+        "closed_reason": "motion_resumed",
+        "has_observation_gaps": true,
+        "thumbnail_path": "thumbnails/event-0006.jpg",
+        "final_group_ids": [
+          "event-0006"
+        ]
+      }
+    ],
+    "window_observations": {
+      "sampled_frames": 46,
+      "quality_usable_frames": 46,
+      "track_id_in_selected_window": 8,
+      "track_records": 46,
+      "records_meeting_confidence_gate": 46,
+      "confidence_min": 0.8990438580513,
+      "confidence_max": 0.9304507374763489
+    },
+    "source_frame_clock_event_interval_seconds": [
+      151.96666666666667,
+      161.76666666666668
+    ]
+  },
+  "target_b": {
+    "label": "Second lookalike silver crossover stop; physical identity unverified",
+    "frozen_input_stationary_window_seconds": [
+      334.2,
+      346.2
+    ],
+    "raw_events": [
+      {
+        "id": "event-0043",
+        "track_id": 42,
+        "class_id": 3,
+        "start_seconds": 333.6,
+        "end_seconds": 339.6,
+        "duration_seconds": 6.0,
+        "observed_stationary_seconds": 6.0,
+        "detected_at_seconds": 338.6,
+        "bbox": [
+          176.05206298828125,
+          63.31005096435547,
+          228.11837768554688,
+          103.49784088134766
+        ],
+        "detection_confidence": 0.7876,
+        "closed_reason": "motion_resumed",
+        "has_observation_gaps": true,
+        "thumbnail_path": "thumbnails/event-0043.jpg",
+        "final_group_ids": [
+          "event-0042"
+        ]
+      },
+      {
+        "id": "event-0044",
+        "track_id": 42,
+        "class_id": 3,
+        "start_seconds": 340.0,
+        "end_seconds": 347.4,
+        "duration_seconds": 7.4,
+        "observed_stationary_seconds": 7.4,
+        "detected_at_seconds": 345.0,
+        "bbox": [
+          175.67800903320312,
+          63.378570556640625,
+          228.35153198242188,
+          103.77154541015625
+        ],
+        "detection_confidence": 0.8017,
+        "closed_reason": "motion_resumed",
+        "has_observation_gaps": true,
+        "thumbnail_path": "thumbnails/event-0044.jpg",
+        "final_group_ids": [
+          "event-0044"
+        ]
+      }
+    ],
+    "window_observations": {
+      "sampled_frames": 61,
+      "quality_usable_frames": 61,
+      "track_id_in_selected_window": 42,
+      "track_records": 61,
+      "records_meeting_confidence_gate": 61,
+      "confidence_min": 0.7823095321655273,
+      "confidence_max": 0.8214583396911621
+    },
+    "sum_observed_stationary_seconds": 13.4,
+    "model_fragment_gap_seconds": [
+      339.6,
+      340.0
+    ],
+    "gap_duration_seconds": 0.4,
+    "gap_credited_to_observed_time": false,
+    "source_frame_clock_event_intervals_seconds": [
+      [
+        168.3666666666667,
+        174.3666666666667
+      ],
+      [
+        174.76666666666668,
+        182.16666666666666
+      ]
+    ],
+    "caution_ru": "Два фрагмента одной второй остановки не равны двум автомобилям или доказанным двум отдельным остановкам. Сумма наблюдаемого времени13.4с исключает разрыв0.4с."
+  },
+  "cross_stop_association": {
+    "candidate_count": 0,
+    "candidates": [],
+    "raw_bbox_iou_A_to_B": {
+      "event-0043": 0.47283609186981745,
+      "event-0044": 0.4779790964616639
+    },
+    "candidate_bbox_iou_min": 0.85,
+    "code_evidence": "ylg/association.py:219 skips non-overlap-time/class-mismatch/bbox IoU<0.85 before constructing an audit candidate; code SHA matches saved attempt.",
+    "inference_ru": "Одинаковый class3 и раздельные интервалы проходят первые условия, но IoU≈0.473/0.478 меньше0.85. Поэтому здесь нет ни подтверждённого сравнения внешности между остановками, ни решения observed_departure для их пары."
+  },
+  "second_stop_fragment_association": {
+    "bbox_iou": 0.9801308462587754,
+    "candidates": [
+      {
+        "from_event_id": "event-0043",
+        "to_event_id": "event-0044",
+        "accepted": false,
+        "reason": "different_or_unverifiable_appearance",
+        "visible_bridge_frames": 0,
+        "occluded_bridge_frames": 0,
+        "longest_occluded_seconds": 0.0,
+        "endpoint_matching_tiles": 8,
+        "bridge_frame_records": 0
+      }
+    ],
+    "endpoint_tiles_required": 10,
+    "total_tiles": 12,
+    "gallery_source_seconds": {
+      "event-0006": [
+        19.0,
+        21.8,
+        24.8
+      ],
+      "event-0043": [
+        334.8,
+        336.6,
+        337.2
+      ],
+      "event-0044": [
+        342.4,
+        344.0,
+        346.0
+      ]
+    },
+    "summary_ru": "raw0043→raw0044 отклонено: different_or_unverifiable_appearance;8 совпавших тайлов при требовании10. Мост не проверялся (0 записей кадров). Это оставшаяся фрагментация, а не надёжное различение двух машин."
+  },
+  "spanning_checks": {
+    "raw_events_spanning_both_target_windows": [],
+    "final_groups_spanning_both_target_windows": [],
+    "raw_events_crossing_composite_seam": [
+      {
+        "id": "event-0024",
+        "track_id": 21,
+        "class_id": 3,
+        "start_seconds": 125.2,
+        "end_seconds": 180.6,
+        "duration_seconds": 55.4,
+        "observed_stationary_seconds": 55.4,
+        "detected_at_seconds": 130.2,
+        "bbox": [
+          0.10614204406738281,
+          60.46937561035156,
+          63.76062774658203,
+          109.94161987304688
+        ],
+        "detection_confidence": 0.7453,
+        "closed_reason": "motion_resumed",
+        "has_observation_gaps": true,
+        "thumbnail_path": "thumbnails/event-0024.jpg",
+        "final_group_ids": [
+          "event-0023"
+        ]
+      },
+      {
+        "id": "event-0026",
+        "track_id": 23,
+        "class_id": 8,
+        "start_seconds": 125.6,
+        "end_seconds": 186.2,
+        "duration_seconds": 60.6,
+        "observed_stationary_seconds": 59.8,
+        "detected_at_seconds": 130.6,
+        "bbox": [
+          187.34246826171875,
+          58.30180740356445,
+          295.530029296875,
+          114.15901184082031
+        ],
+        "detection_confidence": 0.5304,
+        "closed_reason": "observation_gap",
+        "has_observation_gaps": true,
+        "thumbnail_path": "thumbnails/event-0026.jpg",
+        "final_group_ids": [
+          "event-0025"
+        ]
+      }
+    ],
+    "summary_ru": "Ни одно raw или final событие не пересекает оба целевых окна. Но два события других припаркованных машин, raw0024 иraw0026, пересекают искусственный шов165.233333с. Для них непрерывное физическое наблюдение через шов не установлено; нельзя заявлять, что ни одно событие не проходит через соединение файлов."
+  },
+  "source_visual_evidence": [
+    {
+      "path": "data/candidate-videos/meva/ranked-return-crops.jpg",
+      "reviewed": "first source150/154/158s silver crossover and162s departure;166s target spot cleared"
+    },
+    {
+      "path": "data/candidate-videos/meva/source1505-overview.jpg",
+      "reviewed": "second source166s arrival;170/174/178/182s silver crossover partly occluded by parked white pickup;190s gone"
+    },
+    {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/thumbnails/event-0006.jpg",
+      "reviewed": "model box inspected on the target silver crossover, not the adjacent white pickup"
+    },
+    {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/thumbnails/event-0043.jpg",
+      "reviewed": "model box inspected on the target silver crossover, not the adjacent white pickup"
+    },
+    {
+      "path": "data/outputs/real-identity-20261127/return-candidate-composite/meva_silver_return_candidate/thumbnails/event-0044.jpg",
+      "reviewed": "model box inspected on the target silver crossover, not the adjacent white pickup"
+    },
+    {
+      "input_video": "data/samples/real-identity/meva_silver_return_candidate_composite.mp4",
+      "exact_zero_based_frame_indices": [
+        660,
+        10194,
+        10350
+      ],
+      "input_seconds": [
+        22.0,
+        339.8,
+        345.0
+      ],
+      "reviewed": "Decoded unchanged input frames inspected without overlays; second stop is farther right/partly occluded compared with first. Temporary stills only; source/results were not changed."
+    }
+  ],
+  "limits": [
+    "Самостоятельно просмотрены исходные кадры и существующие контактные листы; это AI-review, без независимой человеческой разметки.",
+    "Между двумя серебристыми появлениями машина отсутствует в поле зрения; читаемый номер и строгая физическая идентичность отсутствуют. Допустим только термин «кандидат возврата / внешне похожая машина».",
+    "Вторая машина стоит в той же области, но правее и сильнее перекрыта пикапом; совпадение места и рамок не точное.",
+    "Границы frozen stationary windows приблизительные; ручной покадровый эталон начала/конца стояния не создан.",
+    "45raw/44final не являются числом уникальных машин, подтверждённых нарушений или полной точностью системы.",
+    "Quality limited:2с123–125 исключены. Проверка камеры не подтверждает физическую непрерывность исходников на шве.",
+    "Новые прогоны, пересчёт внешности и исправления runtime не выполнялись. Проверялись сохранённые наблюдения и решения."
+  ]
+}

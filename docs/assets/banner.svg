@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="350" viewBox="0 0 1280 350" role="img" aria-labelledby="title desc">
+  <title id="title">Yellow Line Guard</title>
+  <desc id="desc">Локальный AI-прототип для проверки остановок в заданной зоне. Ulytau AI Hackathon 2026.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#19151f"/><stop offset="1" stop-color="#101011"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#8847ef"/><stop offset="1" stop-color="#bc90ff"/></linearGradient>
+  </defs>
+  <rect width="1280" height="350" rx="22" fill="#101011"/>
+  <rect x="1" y="1" width="1278" height="348" rx="21" fill="url(#panel)" stroke="#302b39"/>
+  <g fill="#8847ef" transform="translate(53 52) rotate(16)"><rect width="10" height="51" rx="5"/><rect x="18" width="10" height="34" rx="5"/></g>
+  <text x="100" y="74" fill="#bea4e6" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" letter-spacing="3">ULYTAU AI HACKATHON / 2026</text>
+  <text x="52" y="158" fill="#f5f3f7" font-family="Arial,Helvetica,sans-serif" font-size="61" font-weight="700" letter-spacing="-2">Yellow Line Guard</text>
+  <text x="54" y="204" fill="#b4afbc" font-family="Arial,Helvetica,sans-serif" font-size="22">Видео. Зона. Событие. Проверка.</text>
+  <rect x="54" y="257" width="143" height="35" rx="17.5" fill="#2c203f" stroke="#543777"/>
+  <circle cx="73" cy="274.5" r="4" fill="#ad79ff"/>
+  <text x="86" y="280" fill="#d9c7f6" font-family="Arial,Helvetica,sans-serif" font-size="13">LOCAL INFERENCE</text>
+  <text x="219" y="280" fill="#8e8798" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="1">RF-DETR NANO · HUMAN REVIEW</text>
+  <g transform="translate(925 47)">
+    <rect width="294" height="256" rx="21" fill="#121115" stroke="#36303f"/>
+    <path d="M29 23h23M29 23v23M265 23h-23M265 23v23M29 233h23M29 233v-23M265 233h-23M265 233v-23" fill="none" stroke="#8854c7" stroke-width="2"/>
+    <path d="M83 44v168M211 44v168" stroke="#3d3549" stroke-width="2"/>
+    <path d="M147 40v28m0 23v28m0 23v28m0 23v24" stroke="#62526e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M55 203h183" stroke="#edc653" stroke-width="5" stroke-linecap="round"/>
+    <rect x="94" y="68" width="109" height="119" rx="14" fill="#8847ef" fill-opacity=".07" stroke="#a877f8" stroke-width="2"/>
+    <g fill="none" stroke="#e4d9f5" stroke-width="2.5" stroke-linejoin="round">
+      <rect x="120" y="83" width="57" height="86" rx="13"/>
+      <path d="m127 105 5-12h33l5 12-2 33h-38l-3-33Z"/>
+      <path d="M128 149h41M117 105h-6m69 0h6M117 148h-6m69 0h6" stroke-linecap="round"/>
+    </g>
+    <circle cx="201" cy="68" r="17" fill="url(#accent)"/>
+    <path d="m194 68 5 5 9-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

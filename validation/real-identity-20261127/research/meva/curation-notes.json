@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-27",
+  "review_basis": "Official activity/geometry metadata plus source frames; no detector/association output inspected for selection.",
+  "metadata_selection": {
+    "evaluation_G340_clips": 33,
+    "training_G340_clips": 60,
+    "training_multiple_stop_clips_with_geometry": 20,
+    "ranking_file": "training-g340-spatial-ranking.json",
+    "warning": "MEVA actor id1 is often specific to one activity, not a persistent physical vehicle identity. Approximate pause estimates pair stop/start boxes, and require visual confirmation.",
+    "dwell_estimate_correction": {
+      "finding": "Preliminary ranking paired vehicle_stops with a later spatially nearby vehicle_starts, but omitted vehicle_reverses. Reversing is motion and terminates a stationary interval. Missing matched starts also cannot justify treating the rest of the clip as stationary.",
+      "affected_files": [
+        "g340-spatial-stop-ranking.json",
+        "training-g340-spatial-ranking.json"
+      ],
+      "meaning": "Historical estimates retained for search provenance only; not ground truth, not verified qualified stops, not evaluation passes.",
+      "required_review": "Inspect all relevant motion activities including reversing/turning and source frames. Require two separately observed stationary intervals >= frozen dwell threshold and a genuine departure/vacancy/return trajectory. A repositioning maneuver is not a strict return case."
+    }
+  },
+  "candidates": [
+    {
+      "file": "2018-03-13.17-30-05.17-35-05.bus.G340.r13.avi",
+      "decision": "not_strict_return",
+      "reason": "Black SUV has two stops in different image locations around196–203 and216–221 seconds; second pause is near the5-second threshold, not conclusively>=5 from sparse frames. Do not count as same-place return."
+    },
+    {
+      "file": "2018-03-12.10-40-01.10-45-01.school.G328.r13.avi",
+      "decision": "not_confirmed_strict_return",
+      "reason": "White SUV turns/drops off around190–203 seconds and drives toward another parking area. No verified return to its prior stopping place in inspected frames."
+    },
+    {
+      "file": "2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+      "decision": "replacement_candidate",
+      "reason": "Silver SUV stops near far curb approximately150–162 seconds; burgundy sedan later stops near same curb approximately185–196 seconds. Root dense source review establishes sedan departs197–199 and a different black SUV arrives200–203; the third stop is NOT the same sedan returning. Earlier possible-third-same-car inference withdrawn.",
+      "evidence": [
+        "ranked-return-transitions.jpg",
+        "ranked-return-crops.jpg"
+      ],
+      "annotation_pairs_frames": [
+        [
+          4457,
+          4534
+        ],
+        [
+          5496,
+          5564
+        ]
+      ],
+      "estimated_pauses_seconds": [
+        10.6,
+        9.3333333333
+      ]
+    },
+    {
+      "file": "2018-03-07.17-00-00.17-05-00.bus.G340.r13.avi",
+      "decision": "repositioning_control_only",
+      "reason": "Large silver SUV stops around88–99 seconds, then rolls forward about1–2 metres near100–102 and stops again. No visible vacancy plus genuine departure/return. Rejected for strict return test.",
+      "evidence": [
+        "return-top1.jpg"
+      ]
+    },
+    {
+      "file": "2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+      "decision": "independent_source_review_pending",
+      "reviewer_task": "event_research",
+      "annotation_pairs_frames": [
+        [
+          2724,
+          2794
+        ],
+        [
+          4945,
+          5037
+        ]
+      ],
+      "estimated_pauses_seconds": [
+        12.3333333333,
+        14.2666666667
+      ],
+      "annotation_bbox_iou": 0.518
+    },
+    {
+      "file": "2018-03-15.15-30-04.15-35-04.bus.G340.r13.avi",
+      "decision": "rejected_strict_return",
+      "reason": "Source210–246s shows a burgundy pickup repeatedly driving forward/backward while parking, with a foreground bus occlusion around223–226s. Target pauses nearframes6402/6775 are not two >=5-second stationary episodes. Do not classify these maneuvers as a qualified departure and return.",
+      "evidence": [
+        "reserve1530-transitions.jpg"
+      ],
+      "official_activity_intervals_frames": {
+        "stop_1": [
+          6402,
+          6476
+        ],
+        "reverse_1": [
+          6485,
+          6676
+        ],
+        "stop_2": [
+          6775,
+          6886
+        ],
+        "reverse_2": [
+          6886,
+          7145
+        ]
+      },
+      "nominal_stop_to_reverse_gaps_seconds": [
+        0.3,
+        0.0
+      ],
+      "preliminary_estimated_dwell_withdrawn": true,
+      "inference_performed": false
+    }
+  ],
+  "ledger_status": "Closed for this research subtask; no additional downloads or model inference. Independent15:05 review delegated to event_research.",
+  "outcome": {
+    "strict_same_car_same_place_return_confirmed_by_this_researcher": false,
+    "valid_replacement_candidate": "2018-03-15.15-00-04.15-05-04.bus.G340.r13.avi",
+    "pending_independent_review": "2018-03-15.15-05-04.15-10-04.bus.G340.r13.avi",
+    "original_clip_download_count": 6,
+    "synthetic_or_edited_loops_created": false
+  }
+}

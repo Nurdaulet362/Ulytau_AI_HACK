@@ -1,0 +1,25 @@
+{
+  "source_url": "https://knowledge.lancashire.ac.uk/id/eprint/7129/",
+  "download_url": "https://knowledge.lancashire.ac.uk/id/eprint/7129/28/Fig%205.8d%20PETS2001%20van.avi",
+  "source_credit": "Peter John Dunne (2012), Tracking moving objects in surveillance video, Fig 5.8d; derived PETS2001 video",
+  "license": "CC BY-NC-SA 3.0 is attached to supplement by repository. Underlying PETS source rights not independently established.",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+  "fps_original": null,
+  "fps_container": 5,
+  "duration_container_seconds": 79.8,
+  "review": "Same white van enters from left, stops near right edge approximately 14-36 container seconds, backs into side driveway and stops approximately 50-72 container seconds, then drives left. Two stops are at different positions. No two >=5-second stops at the same position verified. Video includes axes and tracker trajectory; original timing is not established from the derivative container.",
+  "decision": "reject_for_strict_same_place_return_test",
+  "evidence": [
+    "overview.jpg"
+  ],
+  "reviewed_date": "2026-11-27",
+  "review_method": "Manual visual inspection of regularly sampled contact sheets; no model inference, no synthetic frame rearrangement.",
+  "downloads": [
+    {
+      "file": "data/candidate-videos/pets-lancashire/PETS2001-van.avi",
+      "bytes": 247963136,
+      "sha256": "539f57606ac979fb147a2eb17bfb781d4813cd92e22eed8439cfe00a8722e0f5",
+      "container_probe": "Input #0, avi, from 'data/candidate-videos/pets-lancashire/PETS2001-van.avi':\n  Duration: 00:01:19.80, start: 0.000000, bitrate: 24858 kb/s\n  Stream #0:0: Video: rawvideo, bgr24, 503x411, 24919 kb/s, 5 fps, 5 tbr, 5 tbn\n    Metadata:\n      title           : F:\\Examples_AVI\\PETS_van.avi\nAt least one output file must be specified\n"
+    }
+  ]
+}

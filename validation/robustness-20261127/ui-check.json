@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Almaty",
+  "app_url": "http://127.0.0.1:8780",
+  "real_model_runs_added_by_browser_qa": 0,
+  "python_tests": {
+    "passed": 67
+  },
+  "browser_checks": [
+    "Three actual saved runs opened by job links; correct source, version and quality warnings",
+    "Ljubljana preview at 0.6s loads as 1920x1080; video retains original timeline",
+    "Changing dwell5 to6 marks existing result stale; restore returns5",
+    "Slovenia event3 source clip decodes:42sec; shown interval6.4–44.4sec after decimal-rounding fix",
+    "Sample selection restored to correct source after source-selector fix",
+    "Nine review videos readyState4, no media errors; synchronized source time37.6/7/8sec",
+    "All three annotated previews support HTTP Range206"
+  ],
+  "frontend_fingerprint": {
+    "static/app.js": "25395c5af2aa9afe51f2760ea01dcb66b647a8deca10802de3a64aa43c65d4ee",
+    "static/index.html": "b135103ebc06504bd7c5e9dcef99b64bfe314ef059c500af17ecff950eb336db",
+    "static/styles.css": "88b8ed9d2fb96c6fb1382d566fec6fcb34b99fcc546c5c140b0973e325866171"
+  },
+  "limitations": [
+    "Browser checks are agent-operated, not an operator pilot.",
+    "No held-out quality measurement."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "baseline_phase": "after",
+  "new_phase": "after-idassociation",
+  "date": "2026-11-27",
+  "before_count": [
+    8,
+    0,
+    0
+  ],
+  "budget": "One final real inference pass on the same three inputs; intermediate association diagnostics reuse observations and are labelled replay. Repeat a real pass only on a new reproduced failure.",
+  "requirements": [
+    "No spatial-only or raw-track-ID-only merging",
+    "Observed departure and repeated stop must remain distinct",
+    "Simultaneous neighboring vehicles must remain distinct",
+    "Different appearance at the same place must remain distinct",
+    "Unverifiable identity stays separate; raw fragments and linkage evidence preserved",
+    "Unobserved gaps do not earn stationary time"
+  ],
+  "fingerprint": {
+    "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+    "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+    "api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+    "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+    "pipeline.py": "a118238ab6079ef3026653bb21004238ece1636d3cfaf47f905db8a7b2bab7eb",
+    "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0"
+  }
+}

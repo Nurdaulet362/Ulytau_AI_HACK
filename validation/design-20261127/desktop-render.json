@@ -1,0 +1,39 @@
+{
+  "viewport": "1440x900",
+  "observed_by": "CUA actual browser DOM and screenshot",
+  "empty": "Centered uploadcomposer, neutral dark sidebar, purple primary action. New analysis cleared draft and retained actual completed run.",
+  "loading": "Opening real sample showed preparing status and disabled duplicate actions.",
+  "workspace": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": false,
+    "preview_rect": {
+      "x": 300.7143,
+      "y": 272.7455,
+      "width": 784.5759,
+      "height": 440.6975
+    },
+    "svg_rect_matches": true
+  },
+  "keyboard_zone": {
+    "points": 3,
+    "polygon": "960,540 1152,540 1152,648",
+    "closed": true,
+    "start_enabled": true
+  },
+  "note": "Viewport override compensated existing1.4 browser scale; verified actual CSS innerWidth/innerHeight. No model invocation.",
+  "final_empty": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "overflow": false,
+    "focused": "hero-sample",
+    "focus_outline": "rgb(196,163,255) solid1.78571px",
+    "accent": "#8847ef",
+    "hover": "#8e4df2",
+    "browser_errors": []
+  }
+}

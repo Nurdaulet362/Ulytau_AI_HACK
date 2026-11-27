@@ -1,0 +1,182 @@
+[
+  {
+    "sample_id": "slovenia_road",
+    "phase": "before",
+    "source_filename": "slovenia_road.webm",
+    "source_sha256": "a022c1adc52d5693704fd695bf4c66c3b4571229409dc5eaedd3cac3046764b6",
+    "config": {
+      "dwell_seconds": 5,
+      "motion_threshold": 0.025,
+      "sample_fps": 5,
+      "detector_confidence": 0.4,
+      "device": "cpu",
+      "polygon": [
+        [
+          0,
+          0.47
+        ],
+        [
+          0.76,
+          0.45
+        ],
+        [
+          0.86,
+          0.95
+        ],
+        [
+          0,
+          0.95
+        ]
+      ]
+    },
+    "code_fingerprint": {
+      "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+      "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+      "api.py": "3964fc8059f05f58d0a31ef11cd2d188360c7329a625a2bcd1969d6b8bafc807",
+      "engine.py": "7e0bebc74b38d0be264cabeb16f435e9de229798f5723a54f0d54e5d1c6ee77e",
+      "pipeline.py": "c873adcd4aa8137e3df6ddaab357b4281a2e33727c5b8ef794176552e98cfe13"
+    },
+    "status": "completed",
+    "event_count": 9,
+    "processed_frames": 531,
+    "duration_seconds": 106.04,
+    "model": {
+      "name": "RF-DETR Nano",
+      "package": "rfdetr",
+      "version": "1.12.1",
+      "device": "cpu",
+      "classes": {
+        "3": "car",
+        "4": "motorcycle",
+        "6": "bus",
+        "8": "truck"
+      },
+      "weights": "rf-detr-nano.pth",
+      "source": "https://github.com/roboflow/rf-detr",
+      "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "warnings": [],
+    "quality": null,
+    "wall_seconds": 106.69
+  },
+  {
+    "sample_id": "ljubljana_street",
+    "phase": "before",
+    "source_filename": "ljubljana_street.webm",
+    "source_sha256": "acfda42b65cd1ccd2d77049122add732b9416d99662b25096b1db84d3ef288d1",
+    "config": {
+      "dwell_seconds": 5,
+      "motion_threshold": 0.025,
+      "sample_fps": 5,
+      "detector_confidence": 0.4,
+      "device": "cpu",
+      "polygon": [
+        [
+          0.02,
+          0.42
+        ],
+        [
+          0.98,
+          0.42
+        ],
+        [
+          0.98,
+          0.98
+        ],
+        [
+          0.02,
+          0.98
+        ]
+      ]
+    },
+    "code_fingerprint": {
+      "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+      "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+      "api.py": "3964fc8059f05f58d0a31ef11cd2d188360c7329a625a2bcd1969d6b8bafc807",
+      "engine.py": "7e0bebc74b38d0be264cabeb16f435e9de229798f5723a54f0d54e5d1c6ee77e",
+      "pipeline.py": "c873adcd4aa8137e3df6ddaab357b4281a2e33727c5b8ef794176552e98cfe13"
+    },
+    "status": "completed",
+    "event_count": 0,
+    "processed_frames": 82,
+    "duration_seconds": 16.32,
+    "model": {
+      "name": "RF-DETR Nano",
+      "package": "rfdetr",
+      "version": "1.12.1",
+      "device": "cpu",
+      "classes": {
+        "3": "car",
+        "4": "motorcycle",
+        "6": "bus",
+        "8": "truck"
+      },
+      "weights": "rf-detr-nano.pth",
+      "source": "https://github.com/roboflow/rf-detr",
+      "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "warnings": [],
+    "quality": null,
+    "wall_seconds": 16.55
+  },
+  {
+    "sample_id": "cologne_night",
+    "phase": "before",
+    "source_filename": "cologne_night.webm",
+    "source_sha256": "f15a2299b70fe4f43b87e411ccc05641d34e4dd74139c3247acf61f630e3b3c0",
+    "config": {
+      "dwell_seconds": 5,
+      "motion_threshold": 0.025,
+      "sample_fps": 5,
+      "detector_confidence": 0.4,
+      "device": "cpu",
+      "polygon": [
+        [
+          0.02,
+          0.3
+        ],
+        [
+          0.98,
+          0.3
+        ],
+        [
+          0.98,
+          0.98
+        ],
+        [
+          0.02,
+          0.98
+        ]
+      ]
+    },
+    "code_fingerprint": {
+      "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+      "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+      "api.py": "3964fc8059f05f58d0a31ef11cd2d188360c7329a625a2bcd1969d6b8bafc807",
+      "engine.py": "7e0bebc74b38d0be264cabeb16f435e9de229798f5723a54f0d54e5d1c6ee77e",
+      "pipeline.py": "c873adcd4aa8137e3df6ddaab357b4281a2e33727c5b8ef794176552e98cfe13"
+    },
+    "status": "completed",
+    "event_count": 0,
+    "processed_frames": 78,
+    "duration_seconds": 15.5,
+    "model": {
+      "name": "RF-DETR Nano",
+      "package": "rfdetr",
+      "version": "1.12.1",
+      "device": "cpu",
+      "classes": {
+        "3": "car",
+        "4": "motorcycle",
+        "6": "bus",
+        "8": "truck"
+      },
+      "weights": "rf-detr-nano.pth",
+      "source": "https://github.com/roboflow/rf-detr",
+      "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "warnings": [],
+    "quality": null,
+    "wall_seconds": 19.18
+  }
+]

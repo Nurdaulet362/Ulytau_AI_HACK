@@ -1,0 +1,11 @@
+{
+  "html_status": 200,
+  "video_range_206": 11,
+  "local_links_verified": 199,
+  "duplicate_dom_ids": false,
+  "initial_check_note": "Expected player count corrected from10 to11: return has3target fragments plusinput. No app change required.",
+  "final_local_links_verified": 201,
+  "composite_clocks_labeled": 4,
+  "original_clocks_labeled": 7,
+  "generated_js_syntax": "passed"
+}

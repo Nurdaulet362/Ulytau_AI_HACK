@@ -1,0 +1,266 @@
+[
+  {
+    "sample_id": "slovenia_road",
+    "phase": "after-idassociation",
+    "source_filename": "slovenia_road.webm",
+    "source_sha256": "a022c1adc52d5693704fd695bf4c66c3b4571229409dc5eaedd3cac3046764b6",
+    "config": {
+      "dwell_seconds": 5,
+      "motion_threshold": 0.025,
+      "sample_fps": 5,
+      "detector_confidence": 0.4,
+      "device": "cpu",
+      "polygon": [
+        [
+          0,
+          0.47
+        ],
+        [
+          0.76,
+          0.45
+        ],
+        [
+          0.86,
+          0.95
+        ],
+        [
+          0,
+          0.95
+        ]
+      ]
+    },
+    "code_fingerprint": {
+      "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+      "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+      "api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+      "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7",
+      "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+      "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+      "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0"
+    },
+    "status": "completed",
+    "event_count": 2,
+    "processed_frames": 531,
+    "duration_seconds": 106.04,
+    "model": {
+      "name": "RF-DETR Nano",
+      "package": "rfdetr",
+      "version": "1.12.1",
+      "device": "cpu",
+      "classes": {
+        "3": "car",
+        "4": "motorcycle",
+        "6": "bus",
+        "8": "truck"
+      },
+      "weights": "rf-detr-nano.pth",
+      "source": "https://github.com/roboflow/rf-detr",
+      "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "warnings": [],
+    "quality": {
+      "status": "limited",
+      "issues": [
+        {
+          "code": "background_unverifiable",
+          "message": "Не удалось надёжно сопоставить фон с опорным кадром: участок не оценивался.",
+          "start_seconds": 45.2,
+          "end_seconds": 45.4
+        }
+      ],
+      "evaluated_seconds": 105.84,
+      "excluded_seconds": 0.2,
+      "reference_seconds": 0.0,
+      "zone_invalid_after_camera_move": false,
+      "sampling_fps": 5.0,
+      "displacement_limit": 0.02,
+      "step_limit": 0.004,
+      "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+    },
+    "wall_seconds": 126.88
+  },
+  {
+    "sample_id": "ljubljana_street",
+    "phase": "after-idassociation",
+    "source_filename": "ljubljana_street.webm",
+    "source_sha256": "acfda42b65cd1ccd2d77049122add732b9416d99662b25096b1db84d3ef288d1",
+    "config": {
+      "dwell_seconds": 5,
+      "motion_threshold": 0.025,
+      "sample_fps": 5,
+      "detector_confidence": 0.4,
+      "device": "cpu",
+      "polygon": [
+        [
+          0.02,
+          0.42
+        ],
+        [
+          0.98,
+          0.42
+        ],
+        [
+          0.98,
+          0.98
+        ],
+        [
+          0.02,
+          0.98
+        ]
+      ]
+    },
+    "code_fingerprint": {
+      "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+      "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+      "api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+      "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7",
+      "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+      "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+      "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0"
+    },
+    "status": "completed",
+    "event_count": 0,
+    "processed_frames": 82,
+    "duration_seconds": 16.32,
+    "model": {
+      "name": "RF-DETR Nano",
+      "package": "rfdetr",
+      "version": "1.12.1",
+      "device": "cpu",
+      "classes": {
+        "3": "car",
+        "4": "motorcycle",
+        "6": "bus",
+        "8": "truck"
+      },
+      "weights": "rf-detr-nano.pth",
+      "source": "https://github.com/roboflow/rf-detr",
+      "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "warnings": [],
+    "quality": {
+      "status": "limited",
+      "issues": [
+        {
+          "code": "low_visibility",
+          "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+          "start_seconds": 0.0,
+          "end_seconds": 0.4
+        },
+        {
+          "code": "camera_shake",
+          "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+          "start_seconds": 0.8,
+          "end_seconds": 1.6
+        },
+        {
+          "code": "camera_moved",
+          "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+          "start_seconds": 1.6,
+          "end_seconds": 16.32
+        }
+      ],
+      "evaluated_seconds": 0.4,
+      "excluded_seconds": 15.92,
+      "reference_seconds": 0.4,
+      "zone_invalid_after_camera_move": true,
+      "sampling_fps": 5.0,
+      "displacement_limit": 0.02,
+      "step_limit": 0.004,
+      "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+    },
+    "wall_seconds": 17.66
+  },
+  {
+    "sample_id": "cologne_night",
+    "phase": "after-idassociation",
+    "source_filename": "cologne_night.webm",
+    "source_sha256": "f15a2299b70fe4f43b87e411ccc05641d34e4dd74139c3247acf61f630e3b3c0",
+    "config": {
+      "dwell_seconds": 5,
+      "motion_threshold": 0.025,
+      "sample_fps": 5,
+      "detector_confidence": 0.4,
+      "device": "cpu",
+      "polygon": [
+        [
+          0.02,
+          0.3
+        ],
+        [
+          0.98,
+          0.3
+        ],
+        [
+          0.98,
+          0.98
+        ],
+        [
+          0.02,
+          0.98
+        ]
+      ]
+    },
+    "code_fingerprint": {
+      "detector.py": "a50c322b03d55e474944fc328df2615a925e70418a35016de6d71abfb5a9f882",
+      "__init__.py": "678f5d6e58f3f8720936870ff183b1de95c44bb3da865b57827cbb87ac0c5f57",
+      "api.py": "4a885fdb1afe5d6afb7b88336ed80349d77bdeed6892d9b81fb3af6c612e5747",
+      "association.py": "d2fc220fc18fb1d560115a7b4a020b5b5be1598fd3b0e193f1ef59d2ed1608f7",
+      "engine.py": "628bf9247699466550ee3b9487d4fe2cadb80af4bc3b2cca45e944c415ca0acd",
+      "pipeline.py": "b9fbb3883f700be937647f4fb40eb24117e4453cea6603cbe7db98b99c1a9cc2",
+      "quality.py": "4033210409d2f5b540297e14f87a47b6985a635ddd610694f337781badf9d7c0"
+    },
+    "status": "completed",
+    "event_count": 0,
+    "processed_frames": 78,
+    "duration_seconds": 15.5,
+    "model": {
+      "name": "RF-DETR Nano",
+      "package": "rfdetr",
+      "version": "1.12.1",
+      "device": "cpu",
+      "classes": {
+        "3": "car",
+        "4": "motorcycle",
+        "6": "bus",
+        "8": "truck"
+      },
+      "weights": "rf-detr-nano.pth",
+      "source": "https://github.com/roboflow/rf-detr",
+      "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    },
+    "warnings": [],
+    "quality": {
+      "status": "limited",
+      "issues": [
+        {
+          "code": "low_visibility",
+          "message": "Кадр слишком тёмный или почти однородный: неподвижность не оценивалась.",
+          "start_seconds": 0.0,
+          "end_seconds": 1.208
+        },
+        {
+          "code": "camera_shake",
+          "message": "Обнаружено движение камеры: этот интервал не засчитывается как неподвижность автомобиля.",
+          "start_seconds": 3.208,
+          "end_seconds": 3.417
+        },
+        {
+          "code": "camera_moved",
+          "message": "Камера сместилась относительно опорного кадра. Прежняя зона больше не подтверждена; нужна новая разметка.",
+          "start_seconds": 3.417,
+          "end_seconds": 15.5
+        }
+      ],
+      "evaluated_seconds": 2.0,
+      "excluded_seconds": 13.5,
+      "reference_seconds": 1.208,
+      "zone_invalid_after_camera_move": true,
+      "sampling_fps": 5.0,
+      "displacement_limit": 0.02,
+      "step_limit": 0.004,
+      "method": "Background feature correspondence to fixed reference; interval coverage estimated from sampled frames."
+    },
+    "wall_seconds": 20.72
+  }
+]
