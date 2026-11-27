@@ -11,10 +11,10 @@
   <text x="100" y="74" fill="#bea4e6" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="600" letter-spacing="3">ULYTAU AI HACKATHON / 2026</text>
   <text x="52" y="158" fill="#f5f3f7" font-family="Arial,Helvetica,sans-serif" font-size="61" font-weight="700" letter-spacing="-2">Yellow Line Guard</text>
   <text x="54" y="204" fill="#b4afbc" font-family="Arial,Helvetica,sans-serif" font-size="22">Видео. Зона. Событие. Проверка.</text>
-  <rect x="54" y="257" width="143" height="35" rx="17.5" fill="#2c203f" stroke="#543777"/>
+  <rect x="54" y="257" width="164" height="35" rx="17.5" fill="#2c203f" stroke="#543777"/>
   <circle cx="73" cy="274.5" r="4" fill="#ad79ff"/>
   <text x="86" y="280" fill="#d9c7f6" font-family="Arial,Helvetica,sans-serif" font-size="13">LOCAL INFERENCE</text>
-  <text x="219" y="280" fill="#8e8798" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="1">RF-DETR NANO · HUMAN REVIEW</text>
+  <text x="241" y="280" fill="#8e8798" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="1">RF-DETR NANO · HUMAN REVIEW</text>
   <g transform="translate(925 47)">
     <rect width="294" height="256" rx="21" fill="#121115" stroke="#36303f"/>
     <path d="M29 23h23M29 23v23M265 23h-23M265 23v23M29 233h23M29 233v-23M265 233h-23M265 233v-23" fill="none" stroke="#8854c7" stroke-width="2"/>
