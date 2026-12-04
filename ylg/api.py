@@ -337,23 +337,34 @@ def video_content(video_id: str):
     return FileResponse(meta["path"])
 
 
-@app.post("/api/jobs", status_code=202)
-def create_job(request: JobRequest):
-    meta = video_metadata(request.video_id)
-    if request.dwell_seconds > meta["duration_seconds"]:
-        raise HTTPException(422, "Порог длительности больше длины видео")
+class QueueBusy(RuntimeError):
+    pass
+
+
+def enqueue_job(meta: dict, config: dict) -> str:
     with LOCK:
         if sum(j["status"] in ("queued", "running") for j in JOBS.values()) >= 2:
-            raise HTTPException(409, "Уже выполняется обработка. Дождитесь результата или отмените её.")
+            raise QueueBusy("Уже выполняется обработка. Дождитесь результата или отмените её.")
         job_id = uuid.uuid4().hex
         (OUTPUTS / job_id).mkdir()
-        config = request.model_dump(exclude={"video_id"})
-        job = {"job_id": job_id, "video_id": request.video_id, "status": "queued", "progress": 0,
+        job = {"job_id": job_id, "video_id": meta["video_id"], "status": "queued", "progress": 0,
                "message": "Ожидание обработки", "config": config, "created_at": time.time()}
         JOBS[job_id] = job
         CANCEL[job_id] = threading.Event()
         persist(job)
         EXECUTOR.submit(process_job, job_id, meta, config)
+    return job_id
+
+
+@app.post("/api/jobs", status_code=202)
+def create_job(request: JobRequest):
+    meta = video_metadata(request.video_id)
+    if request.dwell_seconds > meta["duration_seconds"]:
+        raise HTTPException(422, "Порог длительности больше длины видео")
+    try:
+        job_id = enqueue_job(meta, request.model_dump(exclude={"video_id"}))
+    except QueueBusy as exc:
+        raise HTTPException(409, str(exc)) from exc
     return {"job_id": job_id}
 
 
@@ -390,6 +401,135 @@ def review_event(job_id: str, event_id: str, request: ReviewRequest):
         save_json(OUTPUTS / job_id / "result.json", job["result"])
         persist(job)
         return event
+
+
+# ---------------------------------------------------------------- live cameras
+LIVE_DIR = DATA / "live"
+LIVE_SESSIONS: dict = {}
+
+
+def live_source(value: str) -> str:
+    """Map public input to an FFmpeg source; local files only via sample IDs."""
+    from ylg.live import classify_source
+
+    value = value.strip()
+    if value.startswith("sample:"):
+        selected = next((s for s in samples() if s["id"] == value[len("sample:"):]), None)
+        if selected is None:
+            raise HTTPException(404, "Учебный пример не найден")
+        return "file:" + str((SAMPLES / selected["filename"]).resolve())
+    if value.startswith("file:"):
+        raise HTTPException(422, "Локальные файлы загружайте через обычный анализ")
+    try:
+        classify_source(value)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return value
+
+
+def live_ffmpeg() -> str:
+    from ylg.pipeline import ffmpeg_executable
+
+    executable = ffmpeg_executable()
+    if not executable:
+        raise HTTPException(500, "FFmpeg не найден. Выполните ./scripts/setup.sh")
+    return executable
+
+
+class LivePreviewRequest(BaseModel):
+    source: str = Field(min_length=3, max_length=2000)
+
+
+class LiveStartRequest(JobRequest):
+    video_id: str = ""
+    source: str = Field(min_length=3, max_length=2000)
+    segment_seconds: int = Field(default=30, ge=10, le=300)
+
+
+
+@app.post("/api/live/preview")
+def live_preview(request: LivePreviewRequest):
+    from ylg.live import grab_preview
+
+    source = live_source(request.source)
+    target = LIVE_DIR / "previews" / f"{uuid.uuid4().hex}.mp4"
+    try:
+        grab_preview(live_ffmpeg(), source, target)
+    except RuntimeError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    return register_video(target, "Кадр камеры")
+
+
+@app.post("/api/live/sessions", status_code=201)
+def live_start(request: LiveStartRequest):
+    from ylg.live import LiveSession
+
+    if request.dwell_seconds >= request.segment_seconds:
+        raise HTTPException(422, "Порог остановки должен быть меньше длины фрагмента")
+    with LOCK:
+        active = [s for s in LIVE_SESSIONS.values() if s.status in ("starting", "running", "reconnecting")]
+        if len(active) >= 2:
+            raise HTTPException(409, "На одном ноутбуке поддерживается до двух камер одновременно")
+    config = request.model_dump(exclude={"video_id", "source", "segment_seconds"})
+
+    def register(path: Path, name: str) -> dict:
+        return register_video(path, name)
+
+    def submit(meta: dict, cfg: dict) -> str:
+        return enqueue_job(video_metadata(meta["video_id"]), cfg)
+
+    def status(job_id: str) -> dict:
+        with LOCK:
+            return json.loads(json.dumps(get_job(job_id)))
+
+    raw = request.source.strip()
+    label = f"Симуляция камеры: {raw[len('sample:'):]}" if raw.startswith("sample:") else None
+    session = LiveSession(source=live_source(raw), config=config, directory=LIVE_DIR,
+                          ffmpeg=live_ffmpeg(), register=register, submit=submit, job_status=status,
+                          segment_seconds=request.segment_seconds, label=label)
+    with LOCK:
+        LIVE_SESSIONS[session.id] = session
+    session.start()
+    return session.snapshot()
+
+
+@app.get("/api/live/sessions")
+def live_list():
+    return {"sessions": [s.snapshot() for s in LIVE_SESSIONS.values()]}
+
+
+def live_session(session_id: str):
+    session = LIVE_SESSIONS.get(safe_id(session_id))
+    if session is None:
+        raise HTTPException(404, "Наблюдение не найдено")
+    return session
+
+
+@app.get("/api/live/sessions/{session_id}")
+def live_status(session_id: str):
+    return live_session(session_id).snapshot()
+
+
+@app.post("/api/live/sessions/{session_id}/stop")
+def live_stop(session_id: str):
+    session = live_session(session_id)
+    session.stop()
+    return session.snapshot()
+
+
+def _stop_live_sessions():
+    for session in list(LIVE_SESSIONS.values()):
+        session.stop()
+
+
+import atexit  # noqa: E402
+
+atexit.register(_stop_live_sessions)
+
+
+@app.get("/live")
+def live_page():
+    return FileResponse(ROOT / "static" / "live.html")
 
 
 app.mount("/outputs", StaticFiles(directory=OUTPUTS), name="outputs")

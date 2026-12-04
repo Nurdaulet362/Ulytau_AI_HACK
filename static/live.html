@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Yellow Line Guard — камеры в реальном времени</title>
+  <style>
+    :root { --bg:#141414; --panel:#1d1d1f; --soft:#272729; --line:#353537; --text:#eeeeef; --muted:#b3b3ba;
+      --accent:#8847ef; --accent-text:#c4a3ff; --yellow:#e7d65f; --green:#a5cdb1; --red:#f0a89e;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-size:14px; line-height:1.55; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:18px 28px; border-bottom:1px solid #ffffff0d; }
+    header a { color:var(--accent-text); text-decoration:none; }
+    .brand { font-weight:600; font-size:17px; letter-spacing:-.4px; }
+    .brand span { color:var(--accent-text); }
+    main { max-width:1280px; margin:0 auto; padding:24px 28px 60px; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr); gap:24px; }
+    h1 { margin:0 0 4px; font-size:26px; letter-spacing:-.6px; }
+    h2 { margin:0 0 12px; font-size:16px; }
+    p.hint { color:var(--muted); margin:0 0 16px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; }
+    label { display:block; font-size:12px; color:var(--muted); margin:12px 0 6px; }
+    input, select { width:100%; padding:10px 12px; background:var(--soft); color:var(--text); border:1px solid var(--line); border-radius:10px; font:inherit; }
+    .row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    button { font:inherit; cursor:pointer; border-radius:10px; padding:10px 14px; border:1px solid var(--line); background:var(--soft); color:var(--text); }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+    button:disabled { opacity:.4; cursor:not-allowed; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .stage { position:relative; margin-top:14px; background:#0d0d0d; border-radius:12px; overflow:hidden; min-height:220px; display:grid; place-items:center; color:var(--muted); }
+    .stage img { display:block; width:100%; height:auto; }
+    .stage svg { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+    .status { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:3px 10px; border-radius:999px; background:var(--soft); }
+    .status::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--muted); }
+    .status.running::before { background:var(--green); box-shadow:0 0 8px var(--green); }
+    .status.reconnecting::before, .status.starting::before { background:var(--yellow); }
+    .status.failed::before { background:var(--red); }
+    .session { border-top:1px solid var(--line); padding-top:14px; margin-top:14px; }
+    .session:first-child { border-top:0; margin-top:0; padding-top:0; }
+    .meta { color:var(--muted); font-size:12px; word-break:break-all; }
+    .events { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px; margin-top:10px; }
+    .event { background:var(--soft); border-radius:10px; overflow:hidden; text-decoration:none; color:inherit; font-size:12px; }
+    .event img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+    .event div { padding:6px 8px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; margin-top:10px; }
+    td { padding:5px 4px; border-top:1px solid #ffffff0b; color:var(--muted); }
+    td a { color:var(--accent-text); }
+    .notice { padding:10px 12px; border-radius:10px; background:#f0a89e1a; color:var(--red); margin-top:12px; display:none; }
+    .note { font-size:12px; color:var(--muted); margin-top:12px; }
+    @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Yellow Line <span>Guard</span> · Камеры</div>
+    <a href="/">← Анализ записей</a>
+  </header>
+  <main>
+    <section>
+      <h1>Наблюдение в реальном времени</h1>
+      <p class="hint">Подключите городскую IP-камеру (RTSP / HLS), локальную камеру или офлайн-симуляцию потока. Всё обрабатывается локально на этом устройстве.</p>
+      <div class="panel">
+        <h2>1. Источник камеры</h2>
+        <label for="source">Адрес городской камеры (RTSP / HLS / YouTube Live или <code>webcam</code>)</label>
+        <input id="source" placeholder="rtsp://login:password@192.168.1.64:554/Streaming/Channels/101" autocomplete="off">
+        <div class="actions" style="margin-top:8px">
+          <button type="button" id="preset-rtsp">Шаблон RTSP (Hikvision/ONVIF)</button>
+          <button type="button" id="preset-webcam">Камера этого ноутбука (webcam)</button>
+        </div>
+        <label for="sample">или локальная офлайн-симуляция городской камеры (без интернета)</label>
+        <select id="sample"><option value="">— не использовать —</option></select>
+        <div class="actions"><button id="preview-btn">Получить кадр с камеры</button></div>
+        <div class="notice" id="notice"></div>
+
+        <h2 style="margin-top:20px">2. Зона наблюдения</h2>
+        <p class="hint" style="margin:0">Кликайте по кадру, чтобы поставить точки (не меньше трёх), или нажмите «Пример зоны».</p>
+        <div class="stage" id="stage"><span id="stage-empty">Кадр появится здесь</span>
+          <img id="frame" alt="Кадр камеры" hidden>
+          <svg id="zone" hidden></svg>
+        </div>
+        <div class="actions"><button id="undo">Отменить точку</button><button id="reset">Сбросить</button><button id="default-zone" disabled>Пример зоны</button>
+          <span class="meta" id="points" style="align-self:center">0 точек</span></div>
+
+        <h2 style="margin-top:20px">3. Условия</h2>
+        <div class="row">
+          <div><label for="dwell">Остановка дольше, с</label><input id="dwell" type="number" min="1" max="299" value="10"></div>
+          <div><label for="segment">Фрагмент, с</label><input id="segment" type="number" min="10" max="300" value="30"></div>
+          <div><label for="fps">Кадров/с анализа</label><input id="fps" type="number" min="1" max="10" value="3"></div>
+        </div>
+        <div class="actions"><button class="primary" id="start" disabled>Начать наблюдение</button></div>
+        <p class="note">Пароль камеры не сохраняется и не показывается в отчётах. Остановка, попавшая на границу фрагментов, может дать две карточки — фрагмент должен быть заметно длиннее порога.</p>
+      </div>
+    </section>
+    <aside>
+      <div class="panel">
+        <h2>Активные камеры</h2>
+        <div id="sessions"><p class="hint">Пока нет подключённых камер.</p></div>
+      </div>
+    </aside>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let points = [], frameSize = null;
+
+    function notice(text) { $('notice').textContent = text || ''; $('notice').style.display = text ? 'block' : 'none'; }
+    function source() { return $('sample').value ? 'sample:' + $('sample').value : $('source').value.trim(); }
+    async function api(url, options = {}) {
+      const response = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...options });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = Array.isArray(body.detail) ? body.detail.map(d => d.msg).join('; ') : body.detail;
+        throw new Error(detail || `Ошибка ${response.status}`);
+      }
+      return body;
+    }
+    function esc(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function drawZone() {
+      const svg = $('zone');
+      if (!frameSize) return;
+      svg.setAttribute('viewBox', `0 0 ${frameSize.w} ${frameSize.h}`);
+      const pts = points.map(([x, y]) => `${x * frameSize.w},${y * frameSize.h}`).join(' ');
+      const r = Math.max(4, frameSize.w / 160);
+      svg.innerHTML = (points.length > 2 ? `<polygon points="${pts}" fill="#e7d65f33" stroke="#e7d65f" stroke-width="${r / 2}"/>`
+        : `<polyline points="${pts}" fill="none" stroke="#e7d65f" stroke-width="${r / 2}"/>`) +
+        points.map(([x, y]) => `<circle cx="${x * frameSize.w}" cy="${y * frameSize.h}" r="${r}" fill="#e7d65f"/>`).join('');
+      $('points').textContent = `${points.length} точек`;
+      $('start').disabled = points.length < 3;
+    }
+
+    $('zone').addEventListener('click', (event) => {
+      const box = $('zone').getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+      const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+      if (points.length < 24) points.push([+x.toFixed(4), +y.toFixed(4)]);
+      drawZone();
+    });
+    $('undo').onclick = () => { points.pop(); drawZone(); };
+    $('reset').onclick = () => { points = []; drawZone(); };
+    $('default-zone').onclick = () => {
+      if (!frameSize) return;
+      points = [[0.0, 0.47], [0.76, 0.45], [0.86, 0.95], [0.0, 0.95]];
+      drawZone();
+    };
+    $('preset-rtsp').onclick = () => {
+      $('sample').value = '';
+      $('source').value = 'rtsp://admin:password@192.168.1.64:554/Streaming/Channels/101';
+      $('source').focus();
+    };
+    $('preset-webcam').onclick = () => {
+      $('sample').value = '';
+      $('source').value = 'webcam';
+    };
+
+    $('preview-btn').onclick = async () => {
+      if (!source()) return notice('Укажите адрес камеры или выберите симуляцию.');
+      notice(''); $('preview-btn').disabled = true; $('preview-btn').textContent = 'Подключаемся…';
+      try {
+        const meta = await api('/api/live/preview', { method: 'POST', body: JSON.stringify({ source: source() }) });
+        frameSize = { w: meta.width, h: meta.height };
+        $('frame').src = meta.preview_url + '?t=' + Date.now();
+        $('frame').hidden = false; $('zone').hidden = false; $('stage-empty').hidden = true;
+        $('default-zone').disabled = false;
+        points = []; drawZone();
+      } catch (error) { notice(error.message); }
+      finally { $('preview-btn').disabled = false; $('preview-btn').textContent = 'Получить кадр с камеры'; }
+    };
+
+    $('start').onclick = async () => {
+      notice(''); $('start').disabled = true;
+      try {
+        await api('/api/live/sessions', { method: 'POST', body: JSON.stringify({
+          source: source(), polygon: points, dwell_seconds: +$('dwell').value,
+          segment_seconds: +$('segment').value, sample_fps: +$('fps').value }) });
+        refresh();
+      } catch (error) { notice(error.message); }
+      finally { $('start').disabled = points.length < 3; }
+    };
+
+    async function stop(id) { await api(`/api/live/sessions/${id}/stop`, { method: 'POST' }).catch(e => notice(e.message)); refresh(); }
+    window.stopSession = stop;
+
+    const STATUS = { starting: 'Подключение', running: 'В эфире', reconnecting: 'Переподключение', stopped: 'Остановлено', failed: 'Ошибка' };
+    const SEG = { queued: 'в очереди', running: 'анализ…', completed: 'готово', failed: 'ошибка', cancelled: 'отменено', skipped: 'пропущен' };
+
+    async function refresh() {
+      let data;
+      try { data = await api('/api/live/sessions'); } catch { return; }
+      const list = data.sessions.slice().reverse();
+      if (!list.length) { $('sessions').innerHTML = '<p class="hint">Пока нет подключённых камер.</p>'; return; }
+      $('sessions').innerHTML = list.map(s => {
+        const events = s.segments.flatMap(seg => seg.events.map(e => ({ ...e, job: seg.job_id, at: seg.captured_at })));
+        const active = ['starting', 'running', 'reconnecting'].includes(s.status);
+        return `<div class="session">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="status ${s.status}">${STATUS[s.status] || s.status}</span>
+            ${active ? `<button onclick="stopSession('${s.session_id}')">Остановить</button>` : ''}
+          </div>
+          <p class="meta">${esc(s.source)}</p>
+          <p class="meta">${esc(s.message)} · фрагмент ${s.segment_seconds} с · событий: ${s.events_total}${s.dropped_segments ? ` · пропущено фрагментов: ${s.dropped_segments}` : ''}${s.restarts ? ` · переподключений: ${s.restarts}` : ''}</p>
+          ${events.length ? `<div class="events">${events.slice(-12).reverse().map(e => `
+            <a class="event" href="/?job=${e.job}" target="_blank" rel="noopener">
+              ${e.thumbnail_url ? `<img src="${esc(e.thumbnail_url)}" alt="Событие">` : ''}
+              <div>${new Date((e.at + (e.start_seconds || 0)) * 1000).toLocaleTimeString('ru-RU')} · ${Math.round(e.observed_stationary_seconds || 0)} с</div>
+            </a>`).join('')}</div>` : ''}
+          ${s.segments.length ? `<table>${s.segments.slice(-6).reverse().map(seg => `<tr>
+            <td>${new Date(seg.captured_at * 1000).toLocaleTimeString('ru-RU')}</td>
+            <td>${SEG[seg.status] || seg.status}</td><td>${seg.events.length} соб.</td>
+            <td>${seg.job_id && seg.status === 'completed' ? `<a href="/?job=${seg.job_id}" target="_blank" rel="noopener">открыть</a>` : ''}</td></tr>`).join('')}</table>` : ''}
+          ${s.status === 'failed' && s.log.length ? `<p class="meta">${esc(s.log.slice(-2).join(' '))}</p>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    api('/api/samples').then(({ samples }) => {
+      $('sample').innerHTML += samples.map(s => `<option value="${esc(s.id)}">${esc(s.title || s.name || s.filename)}</option>`).join('');
+    }).catch(() => {});
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>
